@@ -1,3 +1,18 @@
+=== entry 61b0ac6d6414
+kind: translation
+rules: setup-pstack, invoke
+intent: The description says the skill writes the project models file, not an always-applied rule. Keep the name, the triggers, and model invocation. The description names both invocations, /setup-pstack and $setup-pstack.
+--- upstream
+---
+name: setup-pstack
+description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+---
+--- patched
+---
+name: setup-pstack
+description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes a project models file that overrides the defaults. Use for /setup-pstack or $setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
+---
+
 === entry 4e4d5475f257
 kind: translation
 rules: setup-pstack, model-role
@@ -16,55 +31,109 @@ Enumerate the model slugs you can pass to a `Task` subagent in this session. Tha
 --- patched
 Call `orchestrator_capabilities`. Each entry in `providers` lists a provider instance's models and each model's effort options (`effort`, or `reasoningEffort` for `codex`). That is the dependable source. A provider whose `canRunChildTask` is false can't run a role, so leave it out. If you cannot detect any, ask the user to paste the models they have access to. Never write a real model you have not confirmed is available. The alias `inherit-parent` is always valid even though it is not a detected model.
 
-=== entry 77990365c1b2
+=== entry cf59bc9fbcaf
 kind: translation
 rules: setup-pstack, model-role
-intent: Loads current choices from the project models file and its `# budget:` line, else the defaults listed in step 5. Keep the retired-role drop.
+intent: Loads current choices from the project models file and its `# budget:` line, else the defaults listed in step 5. Keep the retired-role drop and upstream's examples of retired roles (`hardest tasks`, `architect runners`, `reflect tooling`, `why investigators`), which are all willyskills roles too, so an older willyskills file loses those lines on the next run.
 --- upstream
-The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.cursor/rules/pstack-models.mdc` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how critics`, is from a retired role. Drop it.
+The default role-to-model mapping is the rule shape shown in step 5 below. If `~/.cursor/rules/pstack-models.mdc` already exists, read it and treat its `# budget` line and its role values as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it.
 --- patched
-The defaults are the role entries listed in step 5 below. If that file already exists, read it and treat its `# budget:` line and its role entries as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `how critics`, is from a retired role. Drop it.
+The defaults are the role entries listed in step 5 below. If that file already exists, read it and treat its `# budget:` line and its role entries as the current choices. Otherwise start from those defaults. A line whose role is not in step 5, such as `hardest tasks`, `architect runners`, `reflect tooling`, or `why investigators`, is from a retired role. Drop it.
 
-=== entry 0cf6684b6be5
+=== entry db7c917c5ce0
+kind: translation
+rules: cursor-only, model-role
+intent: Deleted. Upstream migrates old Gemini panel-seat slugs (`gemini-4-*`, `gemini-4-neon-high`) to `gemini-4-neon-xhigh`. willyskills's defaults never had a Gemini seat, and its file's entries are `<provider>/<model> <effort>`, so no willyskills file holds those old defaults. Revisit if models.json ever adds a seat whose default changes.
+--- upstream
+Older defaults put another Gemini model, then `gemini-4-neon-high`, in the panel seat. So in any rule, a `gemini-4-neon-high` entry, or a `gemini-4-*` entry other than `gemini-4-neon-*`, in a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) is an old default. Each one becomes `gemini-4-neon-xhigh`. A Gemini 4 Neon entry at any other level is the user's choice and stays. Tell the user which entries you replaced.
+--- patched
+
+=== entry b9baeb35bcf5
+kind: translation
+rules: setup-pstack, model-role
+intent: Keeps the `# defaults: 3` marker check, because older willyskills files have no marker and their setup offered an `unlimited` budget (every entry at `max`), which the xhigh cap retires. Upstream's other old-default replacements match Cursor slugs only (see the next entry), and older willyskills setups wrote models.json's defaults, which this sync does not change, so the sentence about old defaults among the values is dropped. Keep that the replacement happens before step 3.
+--- upstream
+A rule without the `# defaults: 3` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
+--- patched
+A file without the `# defaults: 3` line comes from an older setup, which offered an `unlimited` budget. Before step 3, a `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
+
+=== entry 2abc5a89ef9d
+kind: translation
+rules: cursor-only, model-role
+intent: Deleted; the one replacement that applies, `unlimited` to `large`, moved into the previous block. The cross-judge Fable/Opus/Gemini list and the `grok-*` migration (`# defaults: 2`) match Cursor slugs from upstream's earlier defaults, which never appear in a willyskills file.
+--- upstream
+- An `arena cross-judge pool` list of exactly one `claude-fable-*` entry, one `claude-opus-*` entry, and one `gemini-*` entry, in any order, takes the role's step 5 list. Fable and Opus are one vendor, so the Fable entry could judge only where the Opus entry also could.
+- A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
+- If the rule has no `# defaults: 2` line either, an old slug is one that matches `grok-*`. An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
+--- patched
+
+=== entry 2d422bf9b030
+kind: translation
+rules: setup-pstack, model-role
+intent: Every value other than the replaced budget stays as the user's choice, `inherit-parent` included; drops `auto` and the old-slug clause, since willyskills has no old-slug migration. Keep "tell the user which values you replaced".
+--- upstream
+Every other value is the user's choice and stays, including an old slug in any other role and every `inherit-parent` or `auto` value. Tell the user which values you replaced.
+--- patched
+Every other value is the user's choice and stays, including every `inherit-parent` value. Tell the user which values you replaced.
+
+=== entry 37ded065fd50
 kind: translation
 rules: ask, setup-pstack
-intent: Asks for the budget in plain text and ends the turn; with no models file, names the budget whose effort matches the defaults instead of hard-coding one. Keep the four exact labels.
+intent: Asks for the budget in plain text and ends the turn. Keep the three exact labels and that `large` matches the defaults (true again now that a budget moves each default's effort by steps).
 --- upstream
-**(a) Ask for a budget.** Prefer AskQuestion over free text. Offer these four options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
+**(a) Ask for a budget.** Prefer AskQuestion over free text. Offer these three options with these exact labels, and name the current budget when the rule records one. With no rule, say that `large` matches the skill defaults.
 --- patched
-**(a) Ask for a budget.** Ask in plain text, then end the turn. Offer these four options with these exact labels, and name the current budget when the file records one. With no models file, name the budget whose effort matches the defaults in step 5.
+**(a) Ask for a budget.** Ask in plain text, then end the turn. Offer these three options with these exact labels, and name the current budget when the file records one. With no models file, say that `large` matches the defaults.
 
-=== entry 6b1ae68d1673
+=== entry 6e7a8f513131
+kind: translation
+rules: setup-pstack, model-role, model-effort, cursor-only
+intent: A budget moves each entry's default effort by steps, capped at `xhigh`, or to the highest effort the model offers below the target. willyskills's panel defaults mix efforts (Claude `high`, Codex `xhigh`), so each entry takes the target of the role's default entry on the same provider, where upstream gives one target per role plus a Gemini exception; that keeps `large` equal to the defaults. Drops slug parsing, families, the `auto` alias, the Opus fast-slug, Fable and Gemini notes, and the slug examples, which become effort-only examples. Keep "keep the user's changed roles on a re-run" and "mark a role needing a choice".
+--- upstream
+**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.
+--- patched
+**(b) Apply it.** Build the working table from the defaults, and on a re-run keep any role you changed by model, list, or alias (`inherit-parent`). Each entry has a target effort, which is the effort of the role's default entry on the same provider (else its first default entry) moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Each budget label names where an `xhigh` default lands. Set the effort of every real entry, panel entries included, to its target. Ignore effort options off that ladder. If the model doesn't offer that effort, use the highest effort it offers below it, else mark the role as needing a choice. `inherit-parent` does not change. So `medium` turns an `xhigh` entry into `high` and a `high` entry into `medium`, and `small` turns them into `medium` and `low`.
+
+=== entry 72eaf27f2813
+kind: translation
+rules: ask, setup-pstack, model-role, cursor-only, same-model-review
+intent: Confirms roles in plain text with `inherit-parent` as the only alias and models offered at `xhigh` or below; drops `auto` and Cursor's Auto. Policy (same-model-review): Arena's judge takes the cross-judge line as written, its first entry, so the vendor filter, the Fable note, and "an alias never judges" go, and the line is still ordered by preference. Keep the panel-list and swarm notes.
+--- upstream
+**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskQuestion over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` or `auto` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+--- patched
+**(c) Show the roles and confirm.** Show every role with its entries, marking any real entry not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` (this role runs on the parent chat model) as the options. Ask in plain text, then end the turn. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge, on its first entry, so order it by preference. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+
+=== entry 0b8cdc69e1b3
 kind: translation
 rules: setup-pstack, model-role
-intent: A budget sets each entry's effort to its level, or the highest that model offers below it; drops slug parsing, the `auto` alias, and the Grok/Claude slug examples. Keep "keep the user's changed roles on a re-run" and "mark a role needing a choice".
+intent: Validation checks each entry's model and effort against what `orchestrator_capabilities` returned, with the effort at `xhigh` or below; drops `auto`. Keep "stop and ask again".
 --- upstream
-**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). `unlimited`, `large`, `medium`, and `small` set the effort token of every real slug, panel entries included, to `max`, `xhigh`, `high`, or `medium`. The effort token is the last token, or the one before a trailing `fast`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `unlimited` turns `claude-opus-5-5-xhigh` into `claude-opus-5-5-max`. Grok slugs top out at `xhigh`, so under `unlimited` the fallback puts Grok at `xhigh` and keeps `grok-4.7-xhigh-fast` as it is. `large` keeps both defaults. `small` turns them into `claude-opus-5-5-medium` and `grok-4.7-medium-fast`.
+Every real slug written must be in the detected set and at `xhigh` or below. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
 --- patched
-**(b) Apply it.** Build the working table from the defaults, and on a re-run keep any role you changed by model, list, or alias (`inherit-parent`). `unlimited`, `large`, `medium`, and `small` set the effort of every real entry, panel entries included, to `max`, `xhigh`, `high`, or `medium`, on the ladder `max` > `xhigh` > `high` > `medium` > `low`. Ignore effort options off that ladder. If the model doesn't offer that effort, use the highest effort it offers below it, else mark the role as needing a choice. `inherit-parent` does not change. So under `unlimited`, a model whose efforts stop at `xhigh` runs at `xhigh`.
+Every real entry written must be a detected model at an effort that model offers, at `xhigh` or below. `inherit-parent` always passes. If a chosen real entry is not available, stop and ask again.
 
-=== entry a866843b1db8
+=== entry 963df20bf6dd
 kind: translation
-rules: ask, setup-pstack, model-role, cursor-only
-intent: Confirms roles in plain text with `inherit-parent` as the only alias; drops `auto` and Cursor's Auto. Keep the panel-list, cross-judge, and swarm notes.
+rules: setup-pstack
+intent: Renames the step from writing a rule to writing the models file.
 --- upstream
-**(c) Show the roles and confirm.** Show every role with its model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskQuestion over free text. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena selects one value from it whose model family differs from the parent's when possible. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+### 5. Write the rule
 --- patched
-**(c) Show the roles and confirm.** Show every role with its entries, marking any real entry not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` (this role runs on the parent chat model) as the options. Ask in plain text, then end the turn. For panel roles (arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena selects one value from it whose model family differs from the parent's when possible. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+### 5. Write the models file
 
-=== entry 123c59674009
-kind: translation
-rules: setup-pstack, model-role
-intent: Writes the project models file with a `# budget:` line and one line per role named as in models.json; drops `alwaysApply`. Keep the whole-file overwrite for idempotent re-runs.
---- upstream
-Write `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, a `# budget` line with the chosen label and its target effort, and one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
---- patched
-Write that file with a `# budget:` line holding the chosen label and its target effort, and one line per role, using the role names below. Create `.agents/` if it is missing. Overwrite the whole file so re-runs stay idempotent. Shape:
-
-=== entry 44feae09a7e5
+=== entry 10edb63fd512
 kind: translation
 rules: setup-pstack, model-role
-intent: Shows the file's shape without frontmatter or model names, then lists every role with its default from models.json. Keep the header comments' meaning and one line per role.
+intent: Writes the project models file with the `# defaults: 3` marker (step 2 and poteto-mode key off it), a `# budget:` line, and one line per role named as in models.json; drops `alwaysApply`. Keep the whole-file overwrite for idempotent re-runs.
+--- upstream
+Write `~/.cursor/rules/pstack-models.mdc` with `alwaysApply: true`, the `# defaults: 3` line, a `# budget` line with the chosen label and the effort that label names, and one line per role, using the same labels poteto-mode uses. Overwrite the whole file so re-runs stay idempotent. Shape:
+--- patched
+Write that file with the `# defaults: 3` line, a `# budget:` line with the chosen label and the effort that label names, and one line per role, using the role names below. Create `.agents/` if it is missing. Overwrite the whole file so re-runs stay idempotent. Shape:
+
+=== entry 2421fa9fa2a9
+kind: translation
+rules: setup-pstack, model-role
+intent: Shows the file's shape without frontmatter or model names, with the `# defaults: 3` marker, then lists upstream's nine roles with their defaults from models.json. The retired roles are left out, so step 2 drops them. Keep the header comments' meaning and one line per role.
 --- upstream
 ```
 ---
@@ -72,30 +141,24 @@ description: pstack per-role model choices (overrides skill defaults)
 alwaysApply: true
 ---
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
-# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model`). Alias entries in a panel list still count toward its fan-out.
+# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.
+# defaults: 3
 # budget: large (xhigh)
-feature, refactoring: grok-4.7-xhigh-fast
-bug-fix: grok-4.7-xhigh-fast
-perf-issue: grok-4.7-xhigh-fast
-hillclimb: grok-4.7-xhigh-fast
-judgment and prose: claude-opus-5-5-xhigh
-hardest tasks: claude-opus-5-5-xhigh
-how explorer: grok-4.7-xhigh-fast
-how explainer: claude-opus-5-5-xhigh
-why investigators: grok-4.7-xhigh-fast
-why synthesizer: claude-opus-5-5-xhigh
-reflect tooling: grok-4.7-xhigh-fast
-reflect judgment, divergent, synthesizer: claude-opus-5-5-xhigh
-arena runners: claude-opus-5-5-xhigh, grok-4.7-xhigh-fast
-arena cross-judge pool: claude-opus-5-5-xhigh, grok-4.7-xhigh-fast
-swarm workers: grok-4.7-xhigh-fast
-architect runners: claude-opus-5-5-xhigh, grok-4.7-xhigh-fast
-interrogate reviewers: claude-opus-5-5-xhigh, grok-4.7-xhigh-fast
+feature, refactoring: claude-opus-5-5-xhigh-fast
+bug-fix: claude-opus-5-5-xhigh-fast
+perf-issue: claude-opus-5-5-xhigh-fast
+hillclimb: claude-opus-5-5-xhigh-fast
+judgment and prose: claude-opus-5-5-xhigh-fast
+arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
+arena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh
+swarm workers: claude-opus-5-5-high-fast
+interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 ```
 --- patched
 ```
 # pstack model configuration. One line per role. Delete a line to fall back to the default.
 # Entry: <provider>/<model> <effort>. `inherit-parent` runs the role on the parent's model (omit `target`). Alias entries in a panel list still count toward its fan-out.
+# defaults: 3
 # budget: <label> (<effort>)
 <role>: <entry>, <entry>, ...
 ```
@@ -107,51 +170,10 @@ The roles, in this order, with their defaults:
 - `perf-issue`: {{model:perf-issue}}
 - `hillclimb`: {{model:hillclimb}}
 - `judgment and prose`: {{model:judgment and prose}}
-- `hardest tasks`: {{model:hardest tasks}}
-- `how explorer`: {{model:how explorer}}
-- `how explainer`: {{model:how explainer}}
-- `why investigators`: {{model:why investigators}}
-- `why synthesizer`: {{model:why synthesizer}}
-- `reflect tooling`: {{model:reflect tooling}}
-- `reflect judgment, divergent, synthesizer`: {{model:reflect judgment, divergent, synthesizer}}
 - `arena runners`: {{model:arena runners}}
 - `arena cross-judge pool`: {{model:arena cross-judge pool}}
 - `swarm workers`: {{model:swarm workers}}
-- `architect runners`: {{model:architect runners}}
 - `interrogate reviewers`: {{model:interrogate reviewers}}
-
-=== entry 61b0ac6d6414
-kind: translation
-rules: setup-pstack, invoke
-intent: The description says the skill writes the project models file, not an always-applied rule. Keep the name, the triggers, and model invocation. The description names both invocations, /setup-pstack and $setup-pstack.
---- upstream
----
-name: setup-pstack
-description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
----
---- patched
----
-name: setup-pstack
-description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes a project models file that overrides the defaults. Use for /setup-pstack or $setup-pstack, "configure pstack models", "pstack budget", or changing pstack's model choices.
----
-
-=== entry 7427877805de
-kind: translation
-rules: setup-pstack, model-role
-intent: Validation checks each entry's model and effort against what `orchestrator_capabilities` returned; drops `auto`. Keep "stop and ask again".
---- upstream
-Every real slug written must be in the detected set. `inherit-parent` and `auto` always pass. If a chosen real slug is not available, stop and ask again.
---- patched
-Every real entry written must be a detected model with an effort that model offers. `inherit-parent` always passes. If a chosen real entry is not available, stop and ask again.
-
-=== entry 963df20bf6dd
-kind: translation
-rules: setup-pstack
-intent: Renames the step from writing a rule to writing the models file.
---- upstream
-### 5. Write the rule
---- patched
-### 5. Write the models file
 
 === entry 651ea5d15f41
 kind: translation
