@@ -71,6 +71,8 @@ fi
 
 # Chat transcripts. Claude Code keeps one folder per working directory under
 # ~/.claude/projects, named after the path with every other character as "-".
+# A session started below the worktree has a longer folder name, which a sibling
+# such as glint-482-r37 can share, so those folders count only by their cwd.
 # Codex records each session's cwd in its rollout files. T3 sets CODEX_HOME for
 # its own Codex, so look in every ~/.codex* home as well.
 claude_projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
@@ -120,6 +122,7 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	last="-"; last_ts=0
 	slug=$(printf '%s' "$wt" | sed 's#[^A-Za-z0-9]#-#g')
 	for f in "$claude_projects/$slug"/*.jsonl \
+		$(for d in "$claude_projects/$slug"-*/; do [ -d "$d" ] && grep -l -F -e "\"cwd\":\"${wt}/" "$d"*.jsonl 2>/dev/null; done) \
 		$([ -s "$codex_rollouts" ] && xargs grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" < "$codex_rollouts" 2>/dev/null); do
 		[ -f "$f" ] || continue
 		ts=$(stat "${stat_fmt[@]}" "$f" 2>/dev/null | awk '{print $1}')
