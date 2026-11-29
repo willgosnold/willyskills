@@ -52,7 +52,7 @@ T3: `delegate_task`, with the whole brief in `task`. Give each spawn its own `cl
 ### agent-brief
 Intent: pstack's named agents are prompt files, not agent types.
 Cursor: `subagent_type: "poteto-agent"`, `subagent_type: "comment-sicko"`.
-T3: no type field. The brief starts: "Read `<abs>/pstack/agents/<name>.md` and act as that agent." For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
+T3: no type field. The brief starts with the pointer to `poteto-mode/worker.md` that poteto-mode requires, then: "Read `<abs>/pstack/agents/<name>.md` and act as that agent." For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
 
 ### general-purpose
 Intent: the default agent needs no field.
@@ -98,21 +98,21 @@ T3: "the `<role>` line in {{snippet:models-file}}, else {{model:<role>}}". Where
 ### model-effort
 Intent: the user's line sets the budget.
 Cursor: "pick the reasoning level and fast or standard speed", raise for hard work, lower for routine, fast only when urgent.
-T3: the line's effort is a ceiling. Lower it for routine work, never raise it. Never set `fastMode`. Where upstream says "Pick each subagent's reasoning level and fast or standard speed for the job", write "Set each subagent's effort for the job, lowering its line's effort for routine work and never raising it.".
+T3: the line's effort is a ceiling. Lower it for routine work, never raise it. Never set `fastMode`. Where upstream says "Pick each subagent's reasoning level and fast or standard speed for the job", or the shorter "Pick each subagent's reasoning level for the job", write "Set each subagent's effort for the job, lowering its line's effort for routine work and never raising it.". The short form has no Cursor term, so the check doesn't flag it, but it still gets an entry: upstream's Subagents section raises effort for hard work.
 
 ### model-unnamed
 Intent: spawns that name no role still get a deliberate model.
-T3: "fast code model" / trivial mechanical edits → `feature, refactoring`. "Strongest judgment model" / hardest changes → `hardest tasks`. "Fast, cheap model" → `how explorer`. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
+T3: trivial mechanical edits and a "fast, cheap model" → `swarm workers`. "Fast code model" → `feature, refactoring`. "Strongest judgment model" / hardest changes → `judgment and prose`, never raising its effort. A reviewer or verifier "on a different model family" or "another vendor's model" → rule `same-model-review`. Anything else → `judgment and prose`.
 
 ### same-model-review
 Kind: policy.
-Intent: a review or verification runs on the same model and effort as the work it checks, unless the user names another. Cross-family runs are only for the panels that compare competing implementations, designs, or reviews (`arena runners`, `architect runners`, `interrogate reviewers`), which list two families on purpose.
-Upstream: a reviewer, verifier, or judge "on a different model family", or the first `arena cross-judge pool` entry whose provider differs from the worker's.
+Intent: a review or verification runs on the same model and effort as the work it checks, unless the user names another. Cross-family runs are only for the panels that compare competing implementations, designs, or reviews (`arena runners`, `interrogate reviewers`), which list two families on purpose.
+Upstream: a reviewer, verifier, or judge "on a different model family" or "another vendor's model", or the first `arena cross-judge pool` entry whose provider differs from the worker's.
 Patched: "on the same model and effort as the worker it checks, unless the user named another". A judge that picks between candidates (arena, eval) takes the `arena cross-judge pool` line as written.
 
 ### setup-pstack
 Intent: `/setup-pstack` writes the project models file.
-T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget sets each entry's effort to its level, or the highest that model offers below it. Tell the user to commit the file if worktrees and other people should see it.
+T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role, the `# defaults: 3` line, and a `# budget:` line. A budget (`large`, `medium`, `small`) moves each entry's effort down from its default by zero, one, or two steps, never above `xhigh`, or to the highest that model offers below it. The Cursor-slug migrations (Grok, Gemini, Fable cross-judge lists) are dropped, since no willyskills file holds those slugs. Tell the user to commit the file if worktrees and other people should see it.
 
 ## Tools the agent uses
 
@@ -216,6 +216,6 @@ Anything that isn't one paragraph is a change in `changes/<name>/CHANGE.md`, app
 
 - **pstack-support-skill**: the subagent briefs and the LICENSE ship in a `pstack` support skill, since the `skills` CLI installs skill folders only.
 - **bun-gitignore**: `node_modules/` is gitignored beside `scripts/package.json`.
-- **check-plan-hourly-tick** and **worktree-audit-t3-chats**: whole-file edits to upstream's scripts. When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
+- **worktree-audit-t3-chats**: a whole-file edit to upstream's script. When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
 
 Only `skills/` ships (`[output]` in `config.toml`). Upstream's `docs/`, `automations/`, `README.md`, and `plugin.json` are for Cursor users. `hooks.ts` holds the checks a pattern can't express: each skill's `name` must be its folder name, because the `skills` CLI names the install folder after it and Codex matches `$name` against it, and `node_modules/` must be gitignored beside each `scripts/package.json`.
