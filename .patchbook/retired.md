@@ -38,6 +38,7 @@ Why: Upstream deleted the Orchestrate playbook (2f87c85). The coordinator layers
 - `850c1a1d2385`: The read-only liveness probe uses `task_status`, which reads state without waking the agent. The Cursor-restart bullet becomes a T3 restart: no rule covers it, so it keeps upstream's recovery steps and drops the local-versus-cloud split, since every child runs on this machine and its worktree and pushed branches outlive the session. Preserve never resuming to check on an agent, the retry-by-mode table, and reattaching by PR and branch rather than agent id.
 - `da6d7e9ea334`: Every child runs in a worktree on this machine, so the lost-work example is a worktree removed or the machine dying, not a cloud VM. Keep the rule that output is externalized the moment it lands, and the three examples of externalizing.
 - `a3856a70a3d4`: Policy: a dedicated verifier runs on its worker's model, not a different family, unless the user names another (rule same-model-review).
+- `46658be16fff`: Reload the orchestrator after auto-compaction. The frontmatter PreToolUse hook records the coordinator's session id once; the project's settings.json SessionStart compact hook (a compact hook in skill frontmatter does not fire) prints a reload directive and the state file for that session only. The Orchestrate playbook names the state file the coordinator keeps current, and references/compact-reload.md holds the settings snippet and script. (Retired with the reload-the-orchestrator-after change above.)
 
 ### skills/poteto-mode/playbooks/multi-phase-plan.md
 
