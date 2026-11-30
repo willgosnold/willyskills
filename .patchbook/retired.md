@@ -2,6 +2,30 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/interrogate/SKILL.md.entries fc18e66f1474
+
+intent: The default table comes from willyskills's `interrogate reviewers` role. The placeholder expands to a list, so one row covers all reviewers in order. Preserve the table form.
+
+Retired at pstack 4d5593e: upstream deleted the reviewer default-model table. Interrogate now reads the `interrogate reviewers` line in place of arena's runner line. The new Fan out entry (396b0b06eb52) gives `{{model:interrogate reviewers}}` as the default.
+
+## skills/interrogate/SKILL.md.entries 2df50e629aaa
+
+intent: Each reviewer is a read-only child sharing the checkout, with `target` from its entry per the model-entry snippet (inherit-parent omits target). Preserve configured-entry-else-default.
+
+Retired at pstack 4d5593e: upstream deleted the block. Adversaries are no longer read-only: they run through arena's Phase B, each in its own worktree where it keeps its repros. Arena's step 3 entry now handles entry-to-`target` mapping, and the Fan out entry (396b0b06eb52) drops upstream's `generalPurpose`.
+
+## skills/interrogate/SKILL.md.entries 6f513b774653
+
+intent: Deleted: the whole block is the rejected-slug and family-prefix fallback, which model-role drops (orchestrator_capabilities lists what exists). If upstream adds non-fallback guidance here, keep that part.
+
+Retired at pstack 4d5593e: upstream deleted the fallback paragraph itself, so no entry is needed to delete it.
+
+## skills/interrogate/SKILL.md.entries 9cd5262f18c2
+
+intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the shared reviewer template.
+
+Retired at pstack 4d5593e: upstream deleted the reviewer-template paragraph and its reference files (`references/reviewer-prompt.md`, `rubric.md`, `code-quality-review.md`). The adversary brief is now inline, and effort follows arena's step 3.
+
 ## skills/figure-it-out/SKILL.md.entries bb548e38e218
 
 intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the rest of the bullet list unchanged.
