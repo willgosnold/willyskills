@@ -2,6 +2,12 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/figure-it-out/SKILL.md.entries bb548e38e218
+
+intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the rest of the bullet list unchanged.
+
+Retired at pstack 4d5593e: upstream dropped "and fast or standard speed", so the bullet now says only "Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill" and has no Cursor term. The T3 version of that Subagents section already makes the role line's effort a ceiling, so the pointer carries the rule unchanged.
+
 ## skills/architect/SKILL.md.entries bcaf34d31ad8
 
 intent: Opens the visible phase list in T3's terms (update_plan in Codex, the reply in Claude Code) and keeps it current. Preserve that it opens before starting, with one entry per phase.
