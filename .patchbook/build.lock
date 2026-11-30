@@ -1,5 +1,5 @@
 100644 c0c25e967ef8b1a5261e9b1a313a2c01904913b4 architect/SKILL.md
-100644 37bce24b17fb30570fe15486acdb3c7d51294848 arena/SKILL.md
+100644 2cafd54ca0ec793dbb633af4d66031cd98f34fa4 arena/SKILL.md
 100644 bbdd0ddd3e4dbfe0e67a17f48ba21e5989020df5 automate-me/SKILL.md
 100644 88546fa684c003625a13d61b975ced97b8fcb90e benchmark-checklist/SKILL.md
 100644 1f5c95140597b8aa42fadf165e1aa0bca01639ff blast-radius/SKILL.md
@@ -37,7 +37,7 @@
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 handoff/LICENSE
 100644 36667b013279112cc9f0cc52890e900d35427bbf handoff/SKILL.md
 100644 6e1d8da121beceddc2f9ec7fa8714c1d914dd11a handoff/agents/openai.yaml
-100644 c91b10138621d739a86f11d33cf30709fd3be621 how/SKILL.md
+100644 27f7db64ca2a675dce78b6f22311c137d005b485 how/SKILL.md
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 implement/LICENSE
 100644 e17e35dbfc0f2d5fc509510649a5cdd968758984 implement/SKILL.md
 100644 f8794dc153b409052a9167baf10858cf01b36175 implement/agents/openai.yaml
@@ -53,16 +53,16 @@
 100644 651b838a7663e027b1b8884491e867f26bb9a021 matt-tdd/agents/openai.yaml
 100644 71cbfee674d93244ce81d1830b930ca9a69200bd matt-tdd/mocking.md
 100644 7ab86479f925a1f9e8ba680af33cb3b12e015381 matt-tdd/tests.md
-100644 9730edb632c214c2d6844cbfb0653d951a997805 no-comments/SKILL.md
-100644 e673ea197ecebcca4e8b00f774905ad6ad4d7b62 poteto-help/SKILL.md
+100644 e8d7d2a1cac8658cc525fd21477010e97e7ce8da no-comments/SKILL.md
+100644 02514288eea60dfa6b0dde887c0be81a33795027 poteto-help/SKILL.md
 100644 28e541a9abcb9e0c772cc3cc8fdcfcefaa4ac7f0 poteto-help/references/prompting.md
 100644 897a01cabf2b01153882c96223285f28a59cf724 poteto-help/references/recipes.md
-100644 b023701c9b5a9df6fde6a965a57d81fc5103e058 poteto-mode/SKILL.md
+100644 44218cd7c5f86f14f28f4decf76b2fbdab3e2c63 poteto-mode/SKILL.md
 100644 4325be8e29e26cebfc8fb359794bf95048bd8093 poteto-mode/playbooks/authoring-a-skill.md
 100644 b31d4033370a8c0d282e8d9ba90646835d81a3af poteto-mode/playbooks/autonomous-run.md
 100644 bc2735b0dfde420070682307abc846fa1164935f poteto-mode/playbooks/autopilot-full.md
 100644 2cca41205ce59089b2a61f9691e0f46c572a0e04 poteto-mode/playbooks/autopilot-stack.md
-100644 0685ac21d6a88edbc77d53dd2e5576ea2e3e6f8a poteto-mode/playbooks/babysit.md
+100644 6fecd8cc9fe11f570fe256a9b65302d89cc547b2 poteto-mode/playbooks/babysit.md
 100644 4ff22878f544a6628609eeaf9e3b6dafc17c3fa0 poteto-mode/playbooks/bug-fix.md
 100644 589ff9770f1683c55db548510fb436a1e829621b poteto-mode/playbooks/eval.md
 100644 2dd9b51a2227d8636a9da5e2f9ebec6b6aad556f poteto-mode/playbooks/feature.md
@@ -97,7 +97,7 @@
 100644 1b53279c7f3e5da55703ed17d6ad0616254c5751 poteto-mode/scripts/watch-pr/types.compile.ts
 100644 60b9abcac983fc0a4319428c1be145dc110a8cc5 poteto-mode/scripts/watch-pr/types.ts
 100755 99807d577c3b006cfe6ee9e149cf2914bfd4afd6 poteto-mode/scripts/watch-pr/watch-pr
-100755 c8f270a62c5d21baf55f618dd93446b4be6dbbed poteto-mode/scripts/worktree-audit.sh
+100755 f9f603d0c710bf5fa13b4c9e00879b0c3b55e00d poteto-mode/scripts/worktree-audit.sh
 100644 213fd63a4a03acf6ddb8a72429f6032b31f9b746 poteto-mode/worker.md
 100644 978066a386273c926748621d9ab2448b90f6b416 poteto-tdd/SKILL.md
 100644 5ee25b02e701ca3e304122248a412d2372ab097c principle-attack-the-premise/SKILL.md
@@ -128,7 +128,7 @@
 100644 1bda1fe8f63c347ae7408a736ec8b35e79114ca9 pstack/SKILL.md
 100644 1965e3d17c60d02b1ff28b3cf19ad96a02c40900 pstack/agents/comment-sicko.md
 100644 c9a87bfd7b18df66e1187fcaf58502670db1b691 pstack/agents/poteto-agent.md
-100644 ea3132553a3b935a3ed659b86ea694611aadc6dd recall/SKILL.md
+100644 1547e97a3968eb7d12a7c7f80532d8c6c17be0d6 recall/SKILL.md
 100644 a4d7b1dade8bcca971ceec547d96519fe6c6a34a reflect/SKILL.md
 100644 9809d459dc82812e3f882c0c94700602c5da6a4e reframe/SKILL.md
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 research/LICENSE
@@ -145,9 +145,9 @@
 100644 1aeb5d04fadd9b7240e3f70dff20a758a1c729ea setup-matt-pocock-skills/issue-tracker-gitlab.md
 100644 0209a19af92c9c485cf3acc3d9e253171517ea17 setup-matt-pocock-skills/issue-tracker-local.md
 100644 5276464244857a3cc29890ff4a978a197b21f3fc setup-matt-pocock-skills/triage-labels.md
-100644 5244c97e40865143833a5f821ad367dea0bf7f78 setup-pstack/SKILL.md
+100644 92792c51e0b7a9984927fb0da5dc784c23d4c6d0 setup-pstack/SKILL.md
 100644 168c094eb4da3165edab28892cb09ea3feb0399b sharpen/SKILL.md
-100644 2cb53242e7dfffd79decb5a8f676a6317d316370 show-me-your-work/SKILL.md
+100644 34611ee705e04d583bae2c0aeb39b4e33553e727 show-me-your-work/SKILL.md
 100644 db220376ecb8c582a6a4f6575a8f26469603a38d show-me-your-work/references/decision-log-template.tsv
 100755 052e53b7e1090579eaec1d3d59f7a1cd2f2e452a show-me-your-work/scripts/log.sh
 100644 cbd0e331e28ce248522873d7912adf4d775b1f9f statechart/SKILL.md
@@ -649,7 +649,7 @@
 100644 f659423d24c489616168096695ecfde1714bf45d statechart/scripts/test/tlc.ts
 100644 9b16905d0a049715f942bdbe4bf3a3a80be02bad statechart/scripts/tsconfig.json
 100644 1d5a1a66ae7080f9ebf81b0f84718c654f4b6061 statechart/scripts/worker.ts
-100644 696e7e3cdfc9bbb01392f64801e0168400c71d3d swarm/SKILL.md
+100644 10be28af4fd876662c0e6a2d9b32ca4ebb453ca2 swarm/SKILL.md
 100644 6146b65c4543af52c2693e844fc0ac4e4c010fae teach/SKILL.md
 100644 6977dd29c5d19e4cdc988e5c99a7127e45c2435b technical-writing/SKILL.md
 100644 e1e5aa7c97ed39c425d60d933a96424a3f14539e typescript-best-practices/SKILL.md
