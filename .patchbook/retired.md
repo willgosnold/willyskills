@@ -2,6 +2,12 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/reflect/references/tooling-reviewer.md.entries 0acd819d8733
+
+intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Retired at pstack 4d5593e: Upstream deleted references/tooling-reviewer.md at pstack 4d5593e when reflect dropped its reviewer and synthesizer subagents; the .entries file is deleted with it.
+
 ## skills/reflect/references/synthesizer.md.entries 859b2e1104e7
 
 intent: The new-skill route label becomes `new skill via skill-creator:`, matching reflect's SKILL.md. Keep every criterion unchanged.
