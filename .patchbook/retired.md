@@ -2,6 +2,12 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/playbooks/runtime-forensics.md.entries 714bc8df35ec
+
+intent: Replaces picking a reasoning level with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Upstream dropped "fast or standard speed", so this block no longer has a Cursor term, but rule model-effort still applies to "pick each subagent's reasoning level", which otherwise reads as permission to raise it. Keep the pointer to the Subagents section and every step unchanged.
+
+Retired at pstack 4d5593e: upstream's sentence now reads "Pick each subagent's reasoning level for the job, per the Subagents section", and that section's entry already makes the role line's effort a ceiling. The other playbooks keep the same sentence unpatched.
+
 ## skills/poteto-mode/playbooks/orchestrate.md.entries 25ab709f3f5f
 
 intent: Coordinator spawns, resumes, and drains agents only through T3's task tools, and sets effort under the role line's ceiling. Workers and verifiers that write default to their own worktree the way upstream defaulted them to cloud, and the list of reasons to stay on this machine becomes a note that every child runs here; the 'cloud agents cannot read the local store' clause becomes 'briefs give the store's absolute path'. The verifier's different model family comes from the cross-judge pool. Preserve the three-layer roles, the never-edits-code rule, the rolling window cap, and one writer per worktree. Policy: verifiers run on their worker's model and effort (rule same-model-review).
