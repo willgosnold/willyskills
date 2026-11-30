@@ -10,11 +10,11 @@ At the end of the run, before handing back, check the log told the truth. Read t
 === entry 6a66e30b7aae
 kind: policy
 rules: same-model-review, delegate, transcripts
-intent: Policy (rule same-model-review): the trail reviewer runs on the worker's model and effort unless the user names another, instead of another vendor's model. Upstream's closing sentence about picking the subagent's reasoning level is dropped, since that policy fixes the effort to the worker's. The reviewer reads the run's transcript through this thread's ID. This block has no Cursor term, but without the change it would send the review to another vendor's model.
+intent: The spawn carries its own request ID and the parent keeps the returned IDs (rule delegate). Policy (rule same-model-review): the trail reviewer runs on the worker's model and effort unless the user names another, instead of another vendor's model. Upstream's closing sentence about picking the subagent's reasoning level is dropped, since that policy fixes the effort to the worker's. The reviewer reads the run's transcript through this thread's ID. This block has no Cursor term, but without the change it would send the review to another vendor's model.
 --- upstream
 Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
 --- patched
-Before handing back, spawn a subagent with `delegate_task` on the same model and effort as the one that did the work, unless the user named another. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript (give it this thread's ID to read with `t3_thread_read`), then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, spawn a subagent with `delegate_task`, with its own `clientRequestId`, on the same model and effort as the one that did the work, unless the user named another. Keep the returned `taskId` and `childThreadId`. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript (give it this thread's ID to read with `t3_thread_read`), then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 === entry 8e56eb83c511
 kind: translation

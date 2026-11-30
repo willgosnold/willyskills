@@ -1,8 +1,8 @@
 === entry a58adc5488ce
 kind: translation
 rules: delegate, general-purpose, read-only, model-unnamed
-intent: The single explorer-explainer is a read-only delegate_task child sharing the checkout. Upstream names no model for it (the `how explorer` and `how explainer` roles are retired), so per model-unnamed it takes the `judgment and prose` line, else willyskills's default. Preserve the one-pass spawn and that it gets the user's question and the quoted brief.
+intent: Calls orchestrator_capabilities before the spawn and gives it a request ID (rules capabilities, delegate). The single explorer-explainer is a read-only delegate_task child sharing the checkout. Upstream names no model for it (the `how explorer` and `how explainer` roles are retired), so per model-unnamed it takes the `judgment and prose` line, else willyskills's default. Preserve the one-pass spawn and that it gets the user's question and the quoted brief.
 --- upstream
 Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
 --- patched
-Spawn one `delegate_task` child with no `isolation` that explores and explains in one pass. Take its model from the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Run `git status` afterward. Give it, in `task`, the user's question, "Do not edit, create, commit, or push files.", and this brief:
+Call `orchestrator_capabilities` once, then spawn one `delegate_task` child with its own `clientRequestId` and no `isolation` that explores and explains in one pass. Keep the returned `taskId` and `childThreadId`. Take its model from the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Run `git status` afterward. Give it, in `task`, the user's question, "Do not edit, create, commit, or push files.", and this brief:
