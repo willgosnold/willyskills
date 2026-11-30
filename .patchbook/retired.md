@@ -2,6 +2,18 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/reflect/references/synthesizer.md.entries 859b2e1104e7
+
+intent: The new-skill route label becomes `new skill via skill-creator:`, matching reflect's SKILL.md. Keep every criterion unchanged.
+
+Retired at pstack 4d5593e: Upstream deleted references/synthesizer.md at pstack 4d5593e when reflect dropped its reviewer and synthesizer subagents; the .entries file is deleted with it.
+
+## skills/reflect/references/synthesizer.md.entries 12906bd834bb
+
+intent: The new-skill row drafts via `skill-creator` and routes as `new skill via skill-creator: <kebab-name>`, matching reflect's SKILL.md. Keep the three row shapes.
+
+Retired at pstack 4d5593e: Upstream deleted references/synthesizer.md at pstack 4d5593e when reflect dropped its reviewer and synthesizer subagents; the .entries file is deleted with it.
+
 ## skills/reflect/references/judgment-reviewer.md.entries 0acd819d8733
 
 intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
