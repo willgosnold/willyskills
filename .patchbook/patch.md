@@ -98,7 +98,7 @@ T3: "the `<role>` line in {{snippet:models-file}}, else {{model:<role>}}". Where
 ### model-effort
 Intent: the user's line sets the budget.
 Cursor: "pick the reasoning level and fast or standard speed", raise for hard work, lower for routine, fast only when urgent.
-T3: the line's effort is a ceiling. Lower it for routine work, never raise it. Never set `fastMode`. Where upstream says "Pick each subagent's reasoning level and fast or standard speed for the job", write "Set each subagent's effort for the job, lowering its line's effort for routine work and never raising it.".
+T3: the line's effort is a ceiling. Lower it for routine work, never raise it. Never set `fastMode`. Where upstream says "Pick each subagent's reasoning level and fast or standard speed for the job", write "Set each subagent's effort for the job, lowering its line's effort for routine work and never raising it.". "Pick each subagent's reasoning level for the job, per the Subagents section" needs no entry: the poteto-mode Subagents section it points to carries the ceiling.
 
 ### model-unnamed
 Intent: spawns that name no role still get a deliberate model.
