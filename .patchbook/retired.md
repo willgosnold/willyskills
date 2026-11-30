@@ -2,6 +2,18 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/playbooks/babysit.md.entries 303f48cdd024
+
+intent: Dropped the sentence about not routing to Cursor's built-in babysit skill; T3 has none. Keep the opening claim and the hand-off to playbooks/shipping.md.
+
+Retired at pstack 4d5593e: Upstream cut the sentence about Cursor's built-in babysit skill, and the hand-off to shipping.md with it. The new opening block names nothing Cursor-only.
+
+## skills/poteto-mode/playbooks/babysit.md.entries e971fea959f8
+
+intent: drive and background run on wakes from watch_pull_request on the frontier plus a 30-minute schedule_task heartbeat (a merge ends the watch without a wake); each wake re-runs the watcher, which stays the source of the verdict. Keep rearm-after-every-push-wave, the no-second-sleep-loop rule, and unwatching before handing work back.
+
+Retired at pstack 4d5593e: Upstream rewrote Babysit as a short bullet list. It no longer names `/loop` or any wake mechanism (`drive` just loops to merge-ready) and dropped `background` mode, so the T3 wake wiring has no block to land on.
+
 ## skills/poteto-mode/SKILL.md.entries 1bec9809dcd4
 
 intent: Drops the cloud-agent URL from Session pickup's sources and the Cursor restart from Pause safely's triggers, and rewrites the quoted user phrase "/loop until X" as "keep going until X". Every playbook name and description otherwise stays verbatim, since routing matches on them.
