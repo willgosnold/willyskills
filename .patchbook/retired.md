@@ -2,6 +2,12 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/playbooks/bug-fix.md.entries f9245a2027b0
+
+intent: Replaces picking a reasoning level with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Upstream dropped "fast or standard speed", so this block no longer has a Cursor term, but rule model-effort still applies to "pick each subagent's reasoning level", which otherwise reads as permission to raise it. Keep the pointer to the Subagents section and the ownership line.
+
+Retired at pstack 4d5593e: upstream's sentence now reads "Pick each subagent's reasoning level for the job, per the Subagents section", and that section's entry already makes the role line's effort a ceiling. The other playbooks keep the same sentence unpatched.
+
 ## skills/poteto-mode/playbooks/babysit.md.entries 303f48cdd024
 
 intent: Dropped the sentence about not routing to Cursor's built-in babysit skill; T3 has none. Keep the opening claim and the hand-off to playbooks/shipping.md.
