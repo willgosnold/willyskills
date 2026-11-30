@@ -2,6 +2,12 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/SKILL.md.entries 1bec9809dcd4
+
+intent: Drops the cloud-agent URL from Session pickup's sources and the Cursor restart from Pause safely's triggers, and rewrites the quoted user phrase "/loop until X" as "keep going until X". Every playbook name and description otherwise stays verbatim, since routing matches on them.
+
+Retired at pstack 4d5593e: upstream replaced the described playbook list with a bare comma-separated list of names, which no longer mentions cloud-agent URLs, a Cursor restart, `/loop until X`, or the Orchestrate playbook. It has no Cursor term, so nothing is left to patch.
+
 ## skills/interrogate/SKILL.md.entries fc18e66f1474
 
 intent: The default table comes from willyskills's `interrogate reviewers` role. The placeholder expands to a list, so one row covers all reviewers in order. Preserve the table form.
