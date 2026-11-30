@@ -2,6 +2,36 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/why/SKILL.md.entries 1dee5fd9349d
+
+intent: Every spawn takes its model from its role line in the project models file, else the role's willyskills default, applied as the model-entry snippet says. Drops the rejected-slug fallbacks; the poteto-mode pointer now only lowers effort within the line's ceiling.
+
+Retired at pstack 4d5593e: upstream reduced why to a single paragraph with no spawns or role lines. It also deleted its references and retired the `why investigators` and `why synthesizer` roles.
+
+## skills/why/SKILL.md.entries 68051d8304d7
+
+intent: Every spawn is a plain `delegate_task` that keeps full tool and MCP access; never narrowing `runtimeMode` replaces "do not use readonly/Ask mode". Keeps the reason (MCP-backed investigators and citation spot-checks) and that investigators write nothing, now enforced by the brief and a `git status` check.
+
+Retired at pstack 4d5593e: why no longer spawns investigators or a synthesizer. The skill now just reads the commit and PR record itself.
+
+## skills/why/SKILL.md.entries e13a8a92d392
+
+intent: The available MCP servers are the MCP tools in this agent's tool list. Drops the available-tools map and the `mcps/` folder.
+
+Retired at pstack 4d5593e: the MCP-listing step went with the investigator fan-out, and nothing replaced it.
+
+## skills/why/SKILL.md.entries 9aad2f123d9c
+
+intent: Investigators spawn as one `delegate_task` per category in a single message, each owning one MCP, with the model from the `why investigators` line, else its willyskills default.
+
+Retired at pstack 4d5593e: upstream removed the per-category investigators and retired the `why investigators` role.
+
+## skills/why/SKILL.md.entries 9ea9cff1882e
+
+intent: The synthesizer takes its model from the `why synthesizer` line, else its willyskills default. The list of what it gets is unchanged.
+
+Retired at pstack 4d5593e: upstream removed the synthesizer, its references (`epistemics.md`, `synthesizer-prompt.md`), and the `why synthesizer` role. None of why's entries apply any longer, so `skills/why/SKILL.md.entries` is deleted.
+
 ## skills/reflect/references/tooling-reviewer.md.entries 0acd819d8733
 
 intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
