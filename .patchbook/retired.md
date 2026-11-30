@@ -2,6 +2,30 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/playbooks/multi-phase-plan.md.entries ef26c450e81f
+
+intent: Explorers are delegate_task children whose brief opens with the poteto-agent read line (absolute paths resolved from this skill's folder), and the effort pick becomes a ceiling taken from the role line, never raised; the plan file's default home is the shared pstack state folder. Keep the explicit model per the Subagents section, the file-pointer return contract, and every other step as written. Step 5 names the technical-writing and unslop skills with no slash.
+
+Retired at pstack 4d5593e: Upstream cut the playbook to five short steps. Explorer subagents (poteto-agent, effort pick), the plan file's home in the agent store, the technical-writing and unslop pass, and the plan checker are all gone, and the new steps name no Cursor term.
+
+## skills/poteto-mode/playbooks/multi-phase-plan.md.entries c8af48ae5edc
+
+intent: The live lanes' model comes from the swarm workers role line in the project models file, else the willyskills default, with no hard-coded slug. Everything else in the verification rule stays verbatim.
+
+Retired at pstack 4d5593e: Upstream dropped the Verification paragraph and its `swarm workers` slug. The new step 4 keeps the unit, live, and perf rule but names no model or lane count.
+
+## skills/poteto-mode/playbooks/multi-phase-plan.md.entries badec09370bc
+
+intent: The control skill is the project's own verification skill when it has one, else T3's preview tools for browser, Electron, and web UIs and the shell for CLIs and TUIs. Keep the per-surface pick, native mobile, two-surface lanes, and the Appendix C risk for an uncontrolled surface.
+
+Retired at pstack 4d5593e: Upstream dropped the Control skill paragraph (`control-ui` / `control-cli` from cursor-team-kit). Step 4 now says only that each live box drives the real surface.
+
+## skills/poteto-mode/playbooks/multi-phase-plan.md.entries a1c6fc6a1a6a
+
+intent: In the plan skeleton: the hourly audit tick is an interval schedule_task (reported nextRunAt, deleted at close); PRs open through origin or gh and are linked with link_pull_request; /deslop is conditional on being installed; live lanes run in their own worktree on this machine and drive the project verification skill, preview tools, or the shell, not a cloud VM. The PR heading placeholder says 'The task' because the bare capitalized word trips the Cursor-term check (no rule covers that). Keep every heading, sub-block, box order, and the tick prompt verbatim. Rule gap: scripts/check-plan.mjs still requires the literal "/loop 1h" marker in Program checklist, so it reports a false problem until the script's marker is patched. The PR mechanics box names the deslop and no-comments skills with no slash.
+
+Retired at pstack 4d5593e: Upstream deleted the plan skeleton (with its `/loop 1h` audit tick, PR tool, `/deslop`, and cloud-VM boot recipe) along with the plan checker. Step 3 now describes the plan's sections in prose with no Cursor term.
+
 ## skills/poteto-mode/playbooks/bug-fix.md.entries f9245a2027b0
 
 intent: Replaces picking a reasoning level with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Upstream dropped "fast or standard speed", so this block no longer has a Cursor term, but rule model-effort still applies to "pick each subagent's reasoning level", which otherwise reads as permission to raise it. Keep the pointer to the Subagents section and the ownership line.
