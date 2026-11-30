@@ -144,7 +144,7 @@ Retired at pstack 4d5593e: upstream deleted the Orchestrate playbook (`skills/po
 
 intent: Policy: a dedicated verifier runs on its worker's model, not a different family, unless the user names another (rule same-model-review).
 
-Retired at pstack 4d5593e: upstream deleted the Orchestrate playbook (`skills/poteto-mode/playbooks/orchestrate.md`), so there is no dedicated verifier left to keep on its worker's model.
+Retired at pstack 4d5593e: upstream deleted the Orchestrate playbook (`skills/poteto-mode/playbooks/orchestrate.md`). Its verifiers now run through the **swarm** skill (as in Autopilot-full step 4), whose model step carries the same-model rule for verifying workers, and poteto-mode's Subagents section says verification runs on the worker's model.
 
 ## skills/poteto-mode/playbooks/orchestrate.md.entries 46658be16fff
 
