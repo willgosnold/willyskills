@@ -1,8 +1,8 @@
 === entry a58adc5488ce
 kind: translation
-rules: delegate, general-purpose, read-only, model-role, model-unnamed
-intent: The one explainer is a read-only `delegate_task` child sharing the checkout: its brief says not to write and the parent runs `git status` afterward. Upstream no longer names a role for it, so per model-unnamed it takes the `judgment and prose` line in the project models file, else willyskills's default. Preserve the one-pass explore-and-explain and the brief that follows.
+rules: delegate, general-purpose, read-only, model-role, model-unnamed, capabilities
+intent: The one explainer is a read-only `delegate_task` child sharing the checkout: its brief says not to write and the parent runs `git status` afterward. Upstream no longer names a role for it, so per model-unnamed it takes the `judgment and prose` line in the project models file, else willyskills's default. It calls `orchestrator_capabilities` once before the spawn (rule capabilities). Preserve the one-pass explore-and-explain and the brief that follows.
 --- upstream
 Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
 --- patched
-Spawn one `delegate_task` child that explores and explains in one pass, with the whole brief in `task`, its own `clientRequestId`, and no `isolation`. Its model is the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Run `git status` after it returns. Give it the user's question, "Do not edit, create, commit, or push files.", and this brief:
+Call `orchestrator_capabilities` once, then spawn one `delegate_task` child that explores and explains in one pass, with the whole brief in `task`, its own `clientRequestId`, and no `isolation`. Its model is the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Run `git status` after it returns. Give it the user's question, "Do not edit, create, commit, or push files.", and this brief:
