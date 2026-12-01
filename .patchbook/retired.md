@@ -2,6 +2,13 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+
+## Block entries in skills/architect/SKILL.md
+Retired at pstack 43fc4fd.
+- `bcaf34d31ad8` (translation; rules: todolist). Intent: Opens the visible phase list in T3's terms (update_plan in Codex, the reply in Claude Code) and keeps it current. Preserve that it opens before starting, with one entry per phase. Why retired: upstream deleted the phases.
+- `67769a2b1c21` (translation; rules: model-role). Intent: Architect's runners come from the `architect runners` line in the project models file, else willyskills's default, replacing the arena runners line; entries apply as in arena's Phase A. The rejected-entry fallback is dropped. Why retired: upstream deleted the block; architect now runs arena, so the `arena runners` line applies.
+- `3ded7fe1302c` (translation; rules: invoke). Intent: The quoted opt-in phrase is what the user types, so it gives both forms. Preserve that the checkpoint is opt-in and pauses for sign-off. Why retired: upstream deleted the checkpoint phase.
+
 ## reload-the-orchestrator-after
 
 Retired at pstack 43fc4fd. Intent: reload the orchestrator after auto-compaction. The poteto-mode frontmatter PreToolUse hook recorded the coordinator's session id once; the project's settings.json SessionStart compact hook printed a reload directive and the state file for that session only. The Orchestrate playbook named the state file the coordinator kept current, and references/compact-reload.md held the settings snippet and script. Why retired: upstream deleted the Orchestrate playbook (playbooks/orchestrate.md), so there is no standing coordinator to reload, and the reload script read that playbook. The frontmatter hook is dropped from the poteto-mode frontmatter entry. If a compaction reload is still wanted for poteto-mode in general, it needs a new change with its own intent.
