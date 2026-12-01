@@ -3,6 +3,11 @@
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
 
+
+## Block entries in skills/figure-it-out/SKILL.md
+Retired at pstack 43fc4fd.
+- `bb548e38e218` (translation; rules: model-effort). Intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the rest of the bullet list unchanged. Why retired: upstream dropped "and fast or standard speed", so the block has no Cursor term left and defers to the poteto-mode Subagents section, whose patched text keeps the effort ceiling.
+
 ## Block entries in skills/architect/SKILL.md
 Retired at pstack 43fc4fd.
 - `bcaf34d31ad8` (translation; rules: todolist). Intent: Opens the visible phase list in T3's terms (update_plan in Codex, the reply in Claude Code) and keeps it current. Preserve that it opens before starting, with one entry per phase. Why retired: upstream deleted the phases.
