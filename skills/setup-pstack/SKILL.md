@@ -25,13 +25,13 @@ Every other value is the user's choice and stays, including every `inherit-paren
 
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** Ask in plain text, then end the turn. Offer these three options with these exact labels, and name the current budget when the file records one. With no models file, say that `large` matches the defaults.
+**(a) Ask for a budget.** Ask in plain text, then end the turn. Offer these three options with these exact labels, and name the current budget when the file records one. With no models file, say that the defaults have no budget, so each role keeps its own effort until one is chosen.
 
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the defaults, and on a re-run keep any role you changed by model, list, or alias (`inherit-parent`). Each default entry has a target effort, which is its own effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Ignore effort options off that ladder. Each budget label names where an `xhigh` default lands. Set every real entry in the role, panel entries included, to its target. If the model doesn't offer that effort, use the highest effort it offers below it, else mark the role as needing a choice. `inherit-parent` does not change. So `medium` turns an `xhigh` default into `high` and a `high` default into `medium`, and `small` turns them into `medium` and `low`.
+**(b) Apply it.** Build the working table from the defaults, and on a re-run keep any role you changed by model, list, or alias (`inherit-parent`). The budget sets the effort of every real entry in every role, panel entries included, to its level: `large` to `xhigh`, `medium` to `high`, and `small` to `medium`. No role runs above `xhigh`. If a model doesn't offer that effort, use the highest effort it offers below it, else mark the role as needing a choice. `inherit-parent` does not change.
 
 **(c) Show the roles and confirm.** Show every role with its entries, marking any real entry not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` effort or below plus `inherit-parent` (this role runs on the parent chat model) as the options. Ask in plain text, then end the turn. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries the entries in list order, so order it by preference. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
@@ -62,6 +62,7 @@ The roles, in this order, with their defaults:
 - `arena cross-judge pool`: `claudeAgent/claude-opus-5-5 high`
 - `swarm workers`: `claudeAgent/claude-haiku-5-5 xhigh`
 - `interrogate reviewers`: `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh`
+- `how explorer`: `claudeAgent/claude-haiku-5-5 xhigh`
 
 ### 6. Confirm
 
