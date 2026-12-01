@@ -5,6 +5,11 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/poteto-mode/SKILL.md
+Retired at pstack 43fc4fd.
+- `1bec9809dcd4` (translation; rules: cursor-only, loop). Intent: Drops the cloud-agent URL from Session pickup's sources and the Cursor restart from Pause safely's triggers, and rewrites the quoted user phrase "/loop until X" as "keep going until X". Every playbook name and description otherwise stays verbatim, since routing matches on them. Why retired: upstream replaced the described playbook list with one line of names: no descriptions, no `/loop`, no cloud agent, no Cursor restart, and Orchestrate is gone.
+
 ## Block entries in skills/interrogate/SKILL.md
 Retired at pstack 43fc4fd.
 - `fc18e66f1474` (translation; rules: model-role). Intent: The default table comes from willyskills's `interrogate reviewers` role. The placeholder expands to a list, so one row covers all reviewers in order. Preserve the table form. Why retired: upstream deleted the default table; adversaries now spawn through the arena skill on the `interrogate reviewers` line.
