@@ -16,6 +16,11 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/reflect/references/tooling-reviewer.md
+Retired at pstack 43fc4fd.
+- `0acd819d8733` (translation; rules: paths, delegate). Intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders. Why retired: upstream deleted the file; the new SKILL.md only says findings route to a skill the session used, with no folder-based definition and no Cursor term.
+
 ## Block entries in skills/reflect/references/synthesizer.md
 Retired at pstack 43fc4fd.
 - `859b2e1104e7` (translation; rules: create-skill). Intent: The new-skill route label becomes `new skill via skill-creator:`, matching reflect's SKILL.md. Keep every criterion unchanged. Why retired: upstream deleted the file; its criteria folded into SKILL.md in shorter form, without the create-skill route.
