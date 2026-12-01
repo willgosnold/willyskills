@@ -10,6 +10,11 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/poteto-mode/playbooks/runtime-forensics.md
+Retired at pstack 43fc4fd.
+- `135b89dd7690` (translation; rules: model-effort). Intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and every step unchanged. Why retired: upstream dropped "and fast or standard speed", so the block has no Cursor term left and defers to the poteto-mode Subagents section, whose patched text keeps the effort ceiling.
+
 ## Block entries in skills/poteto-mode/playbooks/opening-a-pr.md
 Retired at pstack 43fc4fd.
 - `49969656b7a9` (translation; rules: delegate, isolation). Intent: Parallel writers on one branch are `delegate_task` calls with `isolation: "worktree"`, which copies only committed work. Preserves the worktree-off-main rule, the reset alternative, and the dirty and snarled worktree recoveries. Why retired: upstream folded Worktree into one sentence that no longer mentions `Task` or parallel writers.
