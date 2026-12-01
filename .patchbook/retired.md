@@ -9,6 +9,12 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/poteto-mode/playbooks/opening-a-pr.md
+Retired at pstack 43fc4fd.
+- `49969656b7a9` (translation; rules: delegate, isolation). Intent: Parallel writers on one branch are `delegate_task` calls with `isolation: "worktree"`, which copies only committed work. Preserves the worktree-off-main rule, the reset alternative, and the dirty and snarled worktree recoveries. Why retired: upstream folded Worktree into one sentence that no longer mentions `Task` or parallel writers.
+- `a60ae6c65955` (translation; rules: invoke). Intent: The subagent runs the interrogate, deslop, and no-comments skills, named with no slash. Preserve the no-babysitting default and the Autopilot owner exemption. Why retired: upstream deleted the paragraph about subagents that open PRs.
+
 ## Block entries in skills/poteto-mode/playbooks/multi-phase-plan.md
 Retired at pstack 43fc4fd.
 - `ef26c450e81f` (translation; rules: agent-brief, delegate, model-effort, store, invoke). Intent: Explorers are delegate_task children whose brief opens with the poteto-agent read line (absolute paths resolved from this skill's folder), and the effort pick becomes a ceiling taken from the role line, never raised; the plan file's default home is the shared pstack state folder. Keep the explicit model per the Subagents section, the file-pointer return contract, and every other step as written. Step 5 names the technical-writing and unslop skills with no slash. Why retired: upstream cut the steps to five short ones; the explore-in-subagents step, the agent-store plan location, the technical-writing/unslop step and the check-plan step are gone, and the new block has no Cursor term.
