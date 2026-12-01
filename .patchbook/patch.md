@@ -52,7 +52,7 @@ T3: `delegate_task`, with the whole brief in `task`. Give each spawn its own `cl
 ### agent-brief
 Intent: pstack's named agents are prompt files, not agent types.
 Cursor: `subagent_type: "poteto-agent"`, `subagent_type: "comment-sicko"`.
-T3: no type field. The brief starts: "Read `<abs>/pstack/agents/<name>.md` and act as that agent." For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
+T3: no type field. poteto-mode requires every kickoff's first line to be "Read `<abs>/poteto-mode/worker.md` before anything else.", so the brief starts with that line, and its second line is "Read `<abs>/pstack/agents/<name>.md` and act as that agent." For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
 
 ### general-purpose
 Intent: the default agent needs no field.
@@ -216,6 +216,6 @@ Anything that isn't one paragraph is a change in `changes/<name>/CHANGE.md`, app
 
 - **pstack-support-skill**: the subagent briefs and the LICENSE ship in a `pstack` support skill, since the `skills` CLI installs skill folders only.
 - **bun-gitignore**: `node_modules/` is gitignored beside `scripts/package.json`.
-- **check-plan-hourly-tick** and **worktree-audit-t3-chats**: whole-file edits to upstream's scripts. When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
+- **worktree-audit-t3-chats**: a whole-file edit to upstream's worktree-audit script. When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
 
 Only `skills/` ships (`[output]` in `config.toml`). Upstream's `docs/`, `automations/`, `README.md`, and `plugin.json` are for Cursor users. `hooks.ts` holds the checks a pattern can't express: each skill's `name` must be its folder name, because the `skills` CLI names the install folder after it and Codex matches `$name` against it, and `node_modules/` must be gitignored beside each `scripts/package.json`.
