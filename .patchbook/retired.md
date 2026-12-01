@@ -13,6 +13,11 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/reflect/references/divergent-reviewer.md
+Retired at pstack 43fc4fd.
+- `0acd819d8733` (translation; rules: paths, delegate). Intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders. Why retired: upstream deleted the file; the new SKILL.md only says findings route to a skill the session used, with no folder-based definition and no Cursor term.
+
 ## Block entries in skills/reflect/SKILL.md
 Retired at pstack 43fc4fd.
 - `f52fea82398f` (translation; rules: transcripts, capabilities). Intent: The active transcript is this thread: get its ID as `parentThreadId` from `orchestrator_capabilities` instead of finding a transcript file. Keep the warning against reading other threads, which holds private chats from unrelated projects. Why retired: upstream cut reflect to one agent with no subagents and deleted the step that finds the transcript.
