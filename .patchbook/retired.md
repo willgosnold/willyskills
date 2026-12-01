@@ -17,6 +17,15 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/why/SKILL.md
+Retired at pstack 43fc4fd.
+- `1dee5fd9349d` (translation; rules: model-role, model-effort). Intent: Every spawn takes its model from its role line in the project models file, else the role's willyskills default, applied as the model-entry snippet says. Drops the rejected-slug fallbacks; the poteto-mode pointer now only lowers effort within the line's ceiling. Why retired: upstream cut why to one paragraph with no spawns, MCP discovery or model roles; the block is gone and the file has no Cursor term.
+- `68051d8304d7` (translation; rules: delegate, general-purpose, read-only). Intent: Every spawn is a plain `delegate_task` that keeps full tool and MCP access; never narrowing `runtimeMode` replaces "do not use readonly/Ask mode". Keeps the reason (MCP-backed investigators and citation spot-checks) and that investigators write nothing, now enforced by the brief and a `git status` check. Why retired: upstream cut why to one paragraph with no spawns, MCP discovery or model roles; the block is gone and the file has no Cursor term.
+- `e13a8a92d392` (translation; rules: verify-surface). Intent: The available MCP servers are the MCP tools in this agent's tool list. Drops the available-tools map and the `mcps/` folder. Why retired: upstream cut why to one paragraph with no spawns, MCP discovery or model roles; the block is gone and the file has no Cursor term.
+- `9aad2f123d9c` (translation; rules: delegate, model-role). Intent: Investigators spawn as one `delegate_task` per category in a single message, each owning one MCP, with the model from the `why investigators` line, else its willyskills default. Why retired: upstream cut why to one paragraph with no spawns, MCP discovery or model roles; the block is gone and the file has no Cursor term.
+- `9ea9cff1882e` (translation; rules: delegate, model-role). Intent: The synthesizer takes its model from the `why synthesizer` line, else its willyskills default. The list of what it gets is unchanged. Why retired: upstream cut why to one paragraph with no spawns, MCP discovery or model roles; the block is gone and the file has no Cursor term.
+
 ## Block entries in skills/reflect/references/tooling-reviewer.md
 Retired at pstack 43fc4fd.
 - `0acd819d8733` (translation; rules: paths, delegate). Intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders. Why retired: upstream deleted the file; the new SKILL.md only says findings route to a skill the session used, with no folder-based definition and no Cursor term.
