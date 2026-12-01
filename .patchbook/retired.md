@@ -4,6 +4,14 @@ Patches that no longer apply, newest first. Each keeps its intent and says why i
 
 
 
+
+## Block entries in skills/interrogate/SKILL.md
+Retired at pstack 43fc4fd.
+- `fc18e66f1474` (translation; rules: model-role). Intent: The default table comes from willyskills's `interrogate reviewers` role. The placeholder expands to a list, so one row covers all reviewers in order. Preserve the table form. Why retired: upstream deleted the default table; adversaries now spawn through the arena skill on the `interrogate reviewers` line.
+- `2df50e629aaa` (translation; rules: general-purpose, read-only, model-role). Intent: Each reviewer is a read-only child sharing the checkout, with `target` from its entry per the model-entry snippet (inherit-parent omits target). Preserve configured-entry-else-default. Why retired: adversaries are now arena runners that write in their own worktrees, so read-only no longer applies; the general-purpose part is carried into 396b0b06eb52.
+- `6f513b774653` (translation; rules: model-role). Intent: Deleted: the whole block is the rejected-slug and family-prefix fallback, which model-role drops (orchestrator_capabilities lists what exists). If upstream adds non-fallback guidance here, keep that part. Why retired: upstream deleted the block.
+- `9cd5262f18c2` (translation; rules: model-effort). Intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the shared reviewer template. Why retired: upstream deleted the block; effort now comes from arena Phase A step 3.
+
 ## Block entries in skills/figure-it-out/SKILL.md
 Retired at pstack 43fc4fd.
 - `bb548e38e218` (translation; rules: model-effort). Intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the rest of the bullet list unchanged. Why retired: upstream dropped "and fast or standard speed", so the block has no Cursor term left and defers to the poteto-mode Subagents section, whose patched text keeps the effort ceiling.
