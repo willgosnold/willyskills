@@ -93,7 +93,7 @@ T3: `t3_pending_request_read` and `t3_pending_request_respond` with `threadId: <
 ### model-role
 Intent: every spawn's model comes from one place the user controls: per-project lines first, then willyskills's defaults. Skills never hard-code a model.
 Cursor: a slug such as `grok-4.7-xhigh-fast` or `claude-opus-5-5-xhigh`; "the `<role>` line in `~/.cursor/rules/pstack-models.mdc`"; "default X if the rule or line is missing"; `auto` / `inherit-parent`; Task `model`.
-T3: "the `<role>` line in {{snippet:models-file}}, else {{model:<role>}}". Where a skill explains how to apply a line, use {{snippet:model-entry}}. Roles are the names in `models.json`. Drop fallbacks for a rejected slug and the family-prefix rules (`claude-*`, `grok-*`, `composer-*`); `orchestrator_capabilities` lists what exists.
+T3: "the `<role>` line in {{snippet:models-file}}, else {{model:<role>}}". Where a skill explains how to apply a line, use {{snippet:model-entry}}. Roles are the names in `models.json`, which keeps only the roles upstream's setup-pstack still writes. Drop fallbacks for a rejected slug and the family-prefix rules (`claude-*`, `grok-*`, `gemini-*`, `composer-*`); `orchestrator_capabilities` lists what exists. Drop rules about a named model, such as Fable 5.2 running only as an exception, Opus 5.5 always running its `-fast` slug, or the level a Gemini seat runs at: the role lines name the models.
 
 ### model-effort
 Intent: the user's line sets the budget.
@@ -102,17 +102,17 @@ T3: the line's effort is a ceiling. Lower it for routine work, never raise it. N
 
 ### model-unnamed
 Intent: spawns that name no role still get a deliberate model.
-T3: "fast code model" / trivial mechanical edits → `feature, refactoring`. "Strongest judgment model" / hardest changes → `hardest tasks`. "Fast, cheap model" → `how explorer`. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
+T3: "fast code model" / trivial mechanical edits / "fast, cheap model" → `swarm workers`. "Strongest judgment model" / hardest changes → `judgment and prose`, at its line's effort. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
 
 ### same-model-review
 Kind: policy.
-Intent: a review or verification runs on the same model and effort as the work it checks, unless the user names another. Cross-family runs are only for the panels that compare competing implementations, designs, or reviews (`arena runners`, `architect runners`, `interrogate reviewers`), which list two families on purpose.
-Upstream: a reviewer, verifier, or judge "on a different model family", or the first `arena cross-judge pool` entry whose provider differs from the worker's.
+Intent: a review or verification runs on the same model and effort as the work it checks, unless the user names another. Cross-family runs are only for the panels that compare competing implementations, designs, or reviews (`arena runners`, `interrogate reviewers`), which list two families on purpose.
+Upstream: a reviewer, verifier, or judge "on a different model family" or "another vendor's model" (a second opinion), or the first `arena cross-judge pool` entry whose provider differs from the worker's.
 Patched: "on the same model and effort as the worker it checks, unless the user named another". A judge that picks between candidates (arena, eval) takes the `arena cross-judge pool` line as written.
 
 ### setup-pstack
 Intent: `/setup-pstack` writes the project models file.
-T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget sets each entry's effort to its level, or the highest that model offers below it. Tell the user to commit the file if worktrees and other people should see it.
+T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget sets each entry's effort to its level, or the highest that model offers below it. A line whose role is not in `models.json` is a retired role, so drop it and say so. Tell the user to commit the file if worktrees and other people should see it.
 
 ## Tools the agent uses
 
@@ -207,7 +207,7 @@ T3: drop the link and keep the sentence if it still says something on its own; o
 
 ### cursor-only
 Intent: remove steps that cannot happen here, so they don't distract.
-Cursor: automations, cloud agents and their VMs, the agents dashboard, Ask mode and `allow_multiple` question options, workspace-scoped transcript paths, a Cursor restart, Cursor's pull request tool, skill frontmatter keys only Cursor reads.
+Cursor: automations, cloud agents and their VMs, Projects (Project workers and the Project tracker), the agents dashboard, Ask mode and `allow_multiple` question options, workspace-scoped transcript paths, a Cursor restart, Cursor's pull request tool, skill frontmatter keys only Cursor reads.
 T3: delete the step or clause. Bugbot is a GitHub app, so its PR comments can still appear: keep Bugbot triage, but call it Bugbot, not Cursor Bugbot.
 
 ## Changes
@@ -216,6 +216,6 @@ Anything that isn't one paragraph is a change in `changes/<name>/CHANGE.md`, app
 
 - **pstack-support-skill**: the subagent briefs and the LICENSE ship in a `pstack` support skill, since the `skills` CLI installs skill folders only.
 - **bun-gitignore**: `node_modules/` is gitignored beside `scripts/package.json`.
-- **check-plan-hourly-tick** and **worktree-audit-t3-chats**: whole-file edits to upstream's scripts. When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
+- **worktree-audit-t3-chats**: a whole-file edit to upstream's script. When upstream changes the script, sync merges it with ours; a conflict is resolved from the change's intent.
 
 Only `skills/` ships (`[output]` in `config.toml`). Upstream's `docs/`, `automations/`, `README.md`, and `plugin.json` are for Cursor users. `hooks.ts` holds the checks a pattern can't express: each skill's `name` must be its folder name, because the `skills` CLI names the install folder after it and Codex matches `$name` against it, and `node_modules/` must be gitignored beside each `scripts/package.json`.
