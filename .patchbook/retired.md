@@ -11,3 +11,38 @@ intent: The Program checklist must arm an hourly audit tick. The patched plan sk
 edits:
 - file skills/poteto-mode/scripts/check-plan.mjs
 - file skills/poteto-mode/scripts/check-plan.test.ts
+
+## Block entries for skills/poteto-mode/playbooks/orchestrate.md
+
+Retired at upstream pstack 398a438: upstream deleted the Orchestrate playbook (program-scale work now routes to the figure-it-out skill).
+
+- `25ab709f3f5f` (translation): Coordinator spawns, resumes, and drains agents only through T3's task tools, and sets effort under the role line's ceiling. Workers and verifiers that write default to their own worktree the way upstream defaulted them to cloud, and the list of reasons to stay on this machine becomes a note that every child runs here; the 'cloud agents cannot read the local store' clause becomes 'briefs give the store's absolute path'. The verifier's different model family comes from the cross-judge pool. Preserve the three-layer roles, the never-edits-code rule, the rolling window cap, and one writer per worktree. Policy: verifiers run on their worker's model and effort (rule same-model-review).
+- `850c1a1d2385` (translation): The read-only liveness probe uses `task_status`, which reads state without waking the agent. The Cursor-restart bullet becomes a T3 restart: no rule covers it, so it keeps upstream's recovery steps and drops the local-versus-cloud split, since every child runs on this machine and its worktree and pushed branches outlive the session. Preserve never resuming to check on an agent, the retry-by-mode table, and reattaching by PR and branch rather than agent id.
+- `da6d7e9ea334` (translation): Every child runs in a worktree on this machine, so the lost-work example is a worktree removed or the machine dying, not a cloud VM. Keep the rule that output is externalized the moment it lands, and the three examples of externalizing.
+- `a3856a70a3d4` (policy): Policy: a dedicated verifier runs on its worker's model, not a different family, unless the user names another (rule same-model-review).
+- `46658be16fff` (policy): Reload the orchestrator after auto-compaction. The frontmatter PreToolUse hook records the coordinator's session id once; the project's settings.json SessionStart compact hook (a compact hook in skill frontmatter does not fire) prints a reload directive and the state file for that session only. The Orchestrate playbook names the state file the coordinator keeps current, and references/compact-reload.md holds the settings snippet and script.
+
+## Block entries for skills/reflect/references/divergent-reviewer.md
+
+Retired at upstream pstack 398a438: upstream made reflect one short file with no subagents and deleted its reviewer and synthesizer references.
+
+- `0acd819d8733` (translation): A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+## Block entries for skills/reflect/references/judgment-reviewer.md
+
+Retired at upstream pstack 398a438: as above.
+
+- `0acd819d8733` (translation): A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+## Block entries for skills/reflect/references/synthesizer.md
+
+Retired at upstream pstack 398a438: as above.
+
+- `859b2e1104e7` (translation): The new-skill route label becomes `new skill via skill-creator:`, matching reflect's SKILL.md. Keep every criterion unchanged.
+- `12906bd834bb` (translation): The new-skill row drafts via `skill-creator` and routes as `new skill via skill-creator: <kebab-name>`, matching reflect's SKILL.md. Keep the three row shapes.
+
+## Block entries for skills/reflect/references/tooling-reviewer.md
+
+Retired at upstream pstack 398a438: as above.
+
+- `0acd819d8733` (translation): A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
