@@ -4,12 +4,6 @@ description: poteto's agent style for concise, detailed responses, deliberate su
 disable-model-invocation: true
 icon: crown
 color: yellow
-hooks:
-  PreToolUse:
-    - hooks:
-        - type: command
-          once: true
-          command: mkdir -p "$CLAUDE_PROJECT_DIR/.claude" && jq -r .session_id > "$CLAUDE_PROJECT_DIR/.claude/orchestrator-session"
 ---
 
 # Poteto mode
@@ -99,7 +93,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
-**Match the model to the job.** Start from the role's line or default, keep its model, and set the reasoning level (effort) the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Lower any other role one step for judgment, and two or more steps for routine work. Never raise a role's effort, and never set `fastMode`. Verification always runs on the `swarm workers` model, `claudeAgent/claude-haiku-5-5 xhigh` by default. If a model has no effort option at the level you pick, use its nearest level below. `orchestrator_capabilities` lists each model's options.
+**Match the model to the job.** Start from the role's line or default, keep its model, and set the reasoning level (effort) the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Lower any other role one step for judgment, and two or more steps for routine work. Never raise a role's effort, and never set `fastMode`. Verification runs on the same model and effort as the worker it checks, unless the user named another. If a model has no effort option at the level you pick, use its nearest level below. `orchestrator_capabilities` lists each model's options.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on the same model and effort as the worker it checks, unless the user named another.
 

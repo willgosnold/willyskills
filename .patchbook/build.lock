@@ -57,7 +57,7 @@
 100644 1ed1dbb4d6b0ef89abb7cbd7bcaf5faf70437410 poteto-help/SKILL.md
 100644 28e541a9abcb9e0c772cc3cc8fdcfcefaa4ac7f0 poteto-help/references/prompting.md
 100644 897a01cabf2b01153882c96223285f28a59cf724 poteto-help/references/recipes.md
-100644 e6691ae277a3d180e6afa915da1f1443ba910dc7 poteto-mode/SKILL.md
+100644 b9e39d338102b583e14c492a4692a2d6081093f9 poteto-mode/SKILL.md
 100644 4325be8e29e26cebfc8fb359794bf95048bd8093 poteto-mode/playbooks/authoring-a-skill.md
 100644 b31d4033370a8c0d282e8d9ba90646835d81a3af poteto-mode/playbooks/autonomous-run.md
 100644 6b24c94cfa7f18b78771c8eaef64a988cb1101c5 poteto-mode/playbooks/autopilot-full.md
@@ -81,7 +81,6 @@
 100644 bb58a9938f3a5d4c1d9f35df256b448a78cf93dd poteto-mode/playbooks/visual-parity.md
 100644 d5bf58885f4067083050c5c2fd7fc182a2bfd9ee poteto-mode/playbooks/worktree-cleanup.md
 100644 b2fc7d35712783707607cf2f39752885c8d5105c poteto-mode/references/bugbot-triage.md
-100644 3673174dc31c5401c73dff862f47e59c28025a20 poteto-mode/references/compact-reload.md
 100644 c2658d7d1b31848c3b71960543cb0368e56cd4c7 poteto-mode/scripts/.gitignore
 100644 d9c63e2007449a80000abe75ecaf7f2a0bd5826b poteto-mode/scripts/bootstrap.ts
 100644 65f0c662f300a0f72b319ca93ea18f56219c2581 poteto-mode/scripts/bun.lock
