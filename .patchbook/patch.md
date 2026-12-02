@@ -112,7 +112,7 @@ Patched: "on the same model and effort as the worker it checks, unless the user 
 
 ### setup-pstack
 Intent: `/setup-pstack` writes the project models file.
-T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget sets each entry's effort to its level, or the highest that model offers below it. A line whose role is not in `models.json` is a retired role, so drop it and say so. Tell the user to commit the file if worktrees and other people should see it.
+T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget moves each entry's effort down from its default, as upstream's does: `large` keeps it, `medium` lowers it one step and `small` two, on `xhigh` > `high` > `medium` > `low`, never above `xhigh`. If the model doesn't offer the result, use the highest effort it offers below it. A line whose role is not in `models.json` is a retired role, so drop it and say so. Tell the user to commit the file if worktrees and other people should see it.
 
 ## Tools the agent uses
 
