@@ -102,7 +102,7 @@ T3: the line's effort is a ceiling. Lower it for routine work, never raise it. N
 
 ### model-unnamed
 Intent: spawns that name no role still get a deliberate model.
-T3: "fast code model" / trivial mechanical edits / "fast, cheap model" → `swarm workers`. "Strongest judgment model" / hardest changes → `judgment and prose`, at its line's effort. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
+T3: "fast code model" / trivial mechanical edits / "fast, cheap model" → `swarm workers`. Upstream's "fast code model" was the model for trivial mechanical edits, and upstream now routes that work to the `swarm workers` line; ordinary code work reads its playbook's own line (`feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`). "Strongest judgment model" / hardest changes → `judgment and prose`, at its line's effort. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
 
 ### same-model-review
 Kind: policy.
