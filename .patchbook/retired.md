@@ -104,3 +104,9 @@ Retired at upstream pstack 398a438, whose rewrite removed the text each entry ch
 
 - skills/poteto-mode/playbooks/opening-a-pr.md `49969656b7a9` (translation): Parallel writers on one branch are `delegate_task` calls with `isolation: "worktree"`, which copies only committed work. Preserves the worktree-off-main rule, the reset alternative, and the dirty and snarled worktree recoveries. Retired because: upstream's new worktree sentence no longer mentions parallel `Task` calls on one branch or the recoveries, so nothing is left to translate.
 - skills/poteto-mode/playbooks/opening-a-pr.md `a60ae6c65955` (translation): The subagent runs the interrogate, deslop, and no-comments skills, named with no slash. Preserve the no-babysitting default and the Autopilot owner exemption. Retired because: upstream deleted the paragraph about a subagent that opens a PR.
+
+## Block entries for skills/poteto-mode/playbooks/runtime-forensics.md
+
+Retired at upstream pstack 398a438, whose rewrite removed the text each entry changed.
+
+- skills/poteto-mode/playbooks/runtime-forensics.md `135b89dd7690` (translation): Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and every step unchanged. Retired because: upstream 398a438 dropped "and fast or standard speed", so the step list has no Cursor term left, and its effort sentence defers to the Subagents section of the poteto-mode skill, which carries the effort ceiling; the pointer stays as upstream wrote it.
