@@ -82,3 +82,9 @@ Retired at upstream pstack 398a438, whose rewrite removed the text each entry ch
 
 - skills/poteto-mode/playbooks/babysit.md `303f48cdd024` (translation): Dropped the sentence about not routing to Cursor's built-in babysit skill; T3 has none. Keep the opening claim and the hand-off to playbooks/shipping.md. Retired because: upstream rewrote Babysit as a short bullet list and no longer mentions Cursor's built-in babysit skill.
 - skills/poteto-mode/playbooks/babysit.md `e971fea959f8` (translation): drive and background run on wakes from watch_pull_request on the frontier plus a 30-minute schedule_task heartbeat (a merge ends the watch without a wake); each wake re-runs the watcher, which stays the source of the verdict. Keep rearm-after-every-push-wave, the no-second-sleep-loop rule, and unwatching before handing work back. Retired because: upstream dropped the `/loop` dynamic-mode wake and the `background` mode, so status comes only from the watch-pr watcher and no Cursor wake mechanism is left to translate.
+
+## Block entries for skills/poteto-mode/playbooks/bug-fix.md
+
+Retired at upstream pstack 398a438, whose rewrite removed the text each entry changed.
+
+- skills/poteto-mode/playbooks/bug-fix.md `244bab33ef86` (translation): Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the ownership line. Retired because: upstream 398a438 dropped "and fast or standard speed", so the ownership paragraph has no Cursor term left, and its effort sentence defers to the Subagents section of the poteto-mode skill, which carries the effort ceiling; the pointer stays as upstream wrote it.
