@@ -75,3 +75,10 @@ Retired at upstream pstack 398a438, whose rewrite removed the text each entry ch
 Retired at upstream pstack 398a438, whose rewrite removed the text each entry changed.
 
 - skills/poteto-mode/SKILL.md `1bec9809dcd4` (translation): Drops the cloud-agent URL from Session pickup's sources and the Cursor restart from Pause safely's triggers, and rewrites the quoted user phrase "/loop until X" as "keep going until X". Every playbook name and description otherwise stays verbatim, since routing matches on them. Retired because: upstream replaced the described playbook list with a bare list of playbook names, so the cloud-agent URL, the Cursor restart, "/loop until X", and the Orchestrate entry are gone.
+
+## Block entries for skills/poteto-mode/playbooks/babysit.md
+
+Retired at upstream pstack 398a438, whose rewrite removed the text each entry changed.
+
+- skills/poteto-mode/playbooks/babysit.md `303f48cdd024` (translation): Dropped the sentence about not routing to Cursor's built-in babysit skill; T3 has none. Keep the opening claim and the hand-off to playbooks/shipping.md. Retired because: upstream rewrote Babysit as a short bullet list and no longer mentions Cursor's built-in babysit skill.
+- skills/poteto-mode/playbooks/babysit.md `e971fea959f8` (translation): drive and background run on wakes from watch_pull_request on the frontier plus a 30-minute schedule_task heartbeat (a merge ends the watch without a wake); each wake re-runs the watcher, which stays the source of the verdict. Keep rearm-after-every-push-wave, the no-second-sleep-loop rule, and unwatching before handing work back. Retired because: upstream dropped the `/loop` dynamic-mode wake and the `background` mode, so status comes only from the watch-pr watcher and no Cursor wake mechanism is left to translate.
