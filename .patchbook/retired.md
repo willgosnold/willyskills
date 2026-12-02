@@ -69,3 +69,9 @@ Retired at upstream pstack 398a438, whose rewrite removed the text each entry ch
 - skills/interrogate/SKILL.md `2df50e629aaa` (translation): Each reviewer is a read-only child sharing the checkout, with `target` from its entry per the model-entry snippet (inherit-parent omits target). Preserve configured-entry-else-default. Retired because: upstream removed the per-reviewer spawn settings; adversaries now run through arena's Phase B and write repros in their own worktrees, so they are not read-only.
 - skills/interrogate/SKILL.md `6f513b774653` (translation): Deleted: the whole block is the rejected-slug and family-prefix fallback, which model-role drops (orchestrator_capabilities lists what exists). If upstream adds non-fallback guidance here, keep that part. Retired because: upstream removed the rejected-slug fallback paragraph.
 - skills/interrogate/SKILL.md `9cd5262f18c2` (translation): Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the shared reviewer template. Retired because: upstream removed the reviewer-template paragraph; the effort pointer now comes from arena's Phase A step 3.
+
+## Block entries for skills/poteto-mode/SKILL.md
+
+Retired at upstream pstack 398a438, whose rewrite removed the text each entry changed.
+
+- skills/poteto-mode/SKILL.md `1bec9809dcd4` (translation): Drops the cloud-agent URL from Session pickup's sources and the Cursor restart from Pause safely's triggers, and rewrites the quoted user phrase "/loop until X" as "keep going until X". Every playbook name and description otherwise stays verbatim, since routing matches on them. Retired because: upstream replaced the described playbook list with a bare list of playbook names, so the cloud-agent URL, the Cursor restart, "/loop until X", and the Orchestrate entry are gone.
