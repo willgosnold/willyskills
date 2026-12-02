@@ -139,3 +139,21 @@ Retired at upstream pstack 398a438, whose rewrite removed the text each entry ch
 - skills/why/SKILL.md `e13a8a92d392` (translation): The available MCP servers are the MCP tools in this agent's tool list. Drops the available-tools map and the `mcps/` folder. Retired because: upstream cut why to one paragraph that reads the record itself, with no investigators, synthesizer, MCP survey, or `why investigators`/`why synthesizer` roles.
 - skills/why/SKILL.md `9aad2f123d9c` (translation): Investigators spawn as one `delegate_task` per category in a single message, each owning one MCP, with the model from the `why investigators` line, else its willyskills default. Retired because: upstream cut why to one paragraph that reads the record itself, with no investigators, synthesizer, MCP survey, or `why investigators`/`why synthesizer` roles.
 - skills/why/SKILL.md `9ea9cff1882e` (translation): The synthesizer takes its model from the `why synthesizer` line, else its willyskills default. The list of what it gets is unchanged. Retired because: upstream cut why to one paragraph that reads the record itself, with no investigators, synthesizer, MCP survey, or `why investigators`/`why synthesizer` roles.
+
+## reload-the-orchestrator-after
+
+Retired at upstream pstack 398a438: upstream deleted the Orchestrate playbook, so no coordinator keeps the state file this reloads, and compact-reload.md's directive named a playbook that no longer exists. The PreToolUse hook it added to poteto-mode's frontmatter (block entry `9ab9dbbc3978`) wrote `.claude/orchestrator-session` into every project that ran poteto-mode, and is removed with it:
+
+```yaml
+hooks:
+  PreToolUse:
+    - hooks:
+        - type: command
+          once: true
+          command: mkdir -p "$CLAUDE_PROJECT_DIR/.claude" && jq -r .session_id > "$CLAUDE_PROJECT_DIR/.claude/orchestrator-session"
+```
+
+intent: Reload the orchestrator after auto-compaction. The frontmatter PreToolUse hook records the coordinator's session id once; the project's settings.json SessionStart compact hook (a compact hook in skill frontmatter does not fire) prints a reload directive and the state file for that session only. The Orchestrate playbook names the state file the coordinator keeps current, and references/compact-reload.md holds the settings snippet and script.
+
+edits:
+- add skills/poteto-mode/references/compact-reload.md
