@@ -118,13 +118,22 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 
 	# Most recent agent chat that ran in this worktree or below it.
 	last="-"; last_ts=0
+	# Claude Code names a chat's folder after the directory it started in, so a
+	# chat started below the worktree lives in "<slug>-<rest>". The cwd check
+	# keeps glint-482 from matching glint-482-r37's chats.
 	slug=$(printf '%s' "$wt" | sed 's#[^A-Za-z0-9]#-#g')
-	for f in "$claude_projects/$slug"/*.jsonl \
-		$([ -s "$codex_rollouts" ] && xargs grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" < "$codex_rollouts" 2>/dev/null); do
-		[ -f "$f" ] || continue
+	while IFS= read -r f; do
 		ts=$(stat "${stat_fmt[@]}" "$f" 2>/dev/null | awk '{print $1}')
 		[ "${ts:-0}" -gt "$last_ts" ] && last_ts=$ts
-	done
+	done < <(
+		for d in "$claude_projects/$slug" "$claude_projects/$slug"-*; do
+			[ -d "$d" ] || continue
+			find "$d" -maxdepth 1 -name '*.jsonl' -print0 2>/dev/null \
+				| xargs -0 grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" 2>/dev/null
+		done
+		[ -s "$codex_rollouts" ] && tr '\n' '\0' < "$codex_rollouts" \
+			| xargs -0 grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" 2>/dev/null
+	)
 	[ "$last_ts" -gt 0 ] && last=$(fmt_day "$last_ts" 2>/dev/null)
 	recent=$([ "$last_ts" -gt 0 ] 2>/dev/null && [ $(( (now - last_ts) / 86400 )) -le 4 ] && echo yes || echo no)
 
