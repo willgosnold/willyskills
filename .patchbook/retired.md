@@ -54,3 +54,9 @@ Retired at upstream pstack 398a438, whose rewrite removed the text each entry ch
 - skills/architect/SKILL.md `bcaf34d31ad8` (translation): Opens the visible phase list in T3's terms (update_plan in Codex, the reply in Claude Code) and keeps it current. Preserve that it opens before starting, with one entry per phase. Retired because: upstream cut architect to a short single file with no phase list.
 - skills/architect/SKILL.md `67769a2b1c21` (translation): Architect's runners come from the `architect runners` line in the project models file, else willyskills's default, replacing the arena runners line; entries apply as in arena's Phase A. The rejected-entry fallback is dropped. Retired because: upstream retired the `architect runners` role; a large design now runs the arena skill.
 - skills/architect/SKILL.md `3ded7fe1302c` (translation): The quoted opt-in phrase is what the user types, so it gives both forms. Preserve that the checkpoint is opt-in and pauses for sign-off. Retired because: upstream removed the opt-in checkpoint.
+
+## Block entries for skills/figure-it-out/SKILL.md
+
+Retired at upstream pstack 398a438, whose rewrite removed the text each entry changed.
+
+- skills/figure-it-out/SKILL.md `bb548e38e218` (translation): Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the rest of the bullet list unchanged. Retired because: upstream dropped "and fast or standard speed"; the remaining sentence defers to poteto-mode's Subagents section, which carries the effort ceiling, as the eval playbook entry leaves it.
