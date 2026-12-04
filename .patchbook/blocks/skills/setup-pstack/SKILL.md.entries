@@ -186,12 +186,13 @@ A file without the `# defaults: 3` line comes from an older setup. That setup wr
 === entry 2abc5a89ef9d
 kind: translation
 rules: setup-pstack, model-role
-intent: Keeps only the budget migration, which applies to willyskills's older files (its setup offered `unlimited`). The Fable cross-judge list and the Grok old-slug rules migrate Cursor's old default slugs, which willyskills never wrote, and its defaults for the remaining roles did not change, so they are dropped.
+intent: Keeps the budget migration, which applies to willyskills's older files (its setup offered `unlimited`), and turns upstream's cross-judge migration into willyskills's: its old one-entry Claude pool takes the new default list, since arena never judges on the parent's provider. Upstream's Fable cross-judge list and the Grok old-slug rules migrate Cursor's old default slugs, which willyskills never wrote, and its defaults for the remaining roles did not change, so they are dropped.
 --- upstream
 - An `arena cross-judge pool` list of exactly one `claude-fable-*` entry, one `claude-opus-*` entry, and one `gemini-*` entry, in any order, takes the role's step 5 list. Fable and Opus are one vendor, so the Fable entry could judge only where the Opus entry also could.
 - A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
 - If the rule has no `# defaults: 2` line either, an old slug is one that matches `grok-*`. An old slug in `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, or `swarm workers` takes the role's step 5 default. In a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`), a list of exactly one `claude-opus-*` entry and one old slug, in either order, takes the role's step 5 list. In any other list, each old slug becomes `claude-opus-5-5-high-fast`.
 --- patched
+- An `arena cross-judge pool` list of exactly one `claudeAgent/claude-opus-5-5 high` entry, the old default, takes the role's step 5 list. Arena never judges on the parent's provider, so with that list alone a Claude Code parent never gets a judge.
 - A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
 
 === entry 2d422bf9b030
