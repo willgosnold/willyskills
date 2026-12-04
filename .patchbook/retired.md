@@ -2,6 +2,34 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/interrogate/SKILL.md [fc18e66f1474]
+
+kind: translation
+intent: The default table comes from willyskills's `interrogate reviewers` role. The placeholder expands to a list, so one row covers all reviewers in order. Preserve the table form.
+
+Retired at upstream pstack aa9d1df: upstream removed the default reviewer table; the default now sits in the fan-out block.
+
+## skills/interrogate/SKILL.md [2df50e629aaa]
+
+kind: translation
+intent: Each reviewer is a read-only child sharing the checkout, with `target` from its entry per the model-entry snippet (inherit-parent omits target). Preserve configured-entry-else-default.
+
+Retired at upstream pstack aa9d1df: reviewers are now arena runners in worktrees, not read-only children.
+
+## skills/interrogate/SKILL.md [6f513b774653]
+
+kind: translation
+intent: Deleted: the whole block is the rejected-slug and family-prefix fallback, which model-role drops (orchestrator_capabilities lists what exists). If upstream adds non-fallback guidance here, keep that part.
+
+Retired at upstream pstack aa9d1df: upstream removed the rejected-slug fallback block.
+
+## skills/interrogate/SKILL.md [9cd5262f18c2]
+
+kind: translation
+intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the shared reviewer template.
+
+Retired at upstream pstack aa9d1df: upstream deleted the reviewer template files.
+
 ## skills/architect/SKILL.md [bcaf34d31ad8]
 
 kind: translation
