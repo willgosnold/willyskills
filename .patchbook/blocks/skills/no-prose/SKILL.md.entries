@@ -1,0 +1,48 @@
+=== entry 2bb2f1329649
+kind: translation
+rules: invoke
+intent: The description names both invocations, /no-prose for Claude Code and $no-prose for Codex. Everything else stays verbatim.
+--- upstream
+---
+name: no-prose
+description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
+disable-model-invocation: true
+---
+--- patched
+---
+name: no-prose
+description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose or $no-prose."
+disable-model-invocation: true
+---
+
+=== entry 38d72cf093fc
+kind: translation
+rules: paths
+intent: The inventory names where T3 agents read skills (`.agents/skills/`, and `.claude/skills/` for Claude Code). Always-on rules are already covered by `AGENTS.md` and `CLAUDE.md`, so the rules folder has no separate entry. Everything else stays verbatim.
+--- upstream
+List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+--- patched
+List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAUDE.md`, `.agents/skills/**`, `.claude/skills/**`, and architecture or spec docs. For multi-file audits, record each file's byte size and total bytes before and after edits. Classify each individual claim, not just whole files, into restates code or types, mechanically enforceable, or irreducible judgment call.
+
+=== entry 41aea20d89b6
+kind: policy
+rules: same-model-review
+intent: Policy: an eval's judge takes the `arena cross-judge pool` line as written, not a model from another vendor (rule same-model-review). Keep every replicate, condition, transcript-audit and blinding step verbatim.
+--- upstream
+1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
+2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
+3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:
+   - Condition A has the full current instructions and skills.
+   - Condition B has domain-only instructions.
+   - Condition C has minimal root instructions only, with zero skills and zero extra docs.
+4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
+5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.
+--- patched
+1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
+2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
+3. Run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test:
+   - Condition A has the full current instructions and skills.
+   - Condition B has domain-only instructions.
+   - Condition C has minimal root instructions only, with zero skills and zero extra docs.
+4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
+5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from the `arena cross-judge pool` line in {{snippet:models-file}}, else {{model:arena cross-judge pool}}, counterbalancing order for pairwise comparisons.
