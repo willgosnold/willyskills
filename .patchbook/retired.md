@@ -2,6 +2,27 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/architect/SKILL.md [bcaf34d31ad8]
+
+kind: translation
+intent: Opens the visible phase list in T3's terms (update_plan in Codex, the reply in Claude Code) and keeps it current. Preserve that it opens before starting, with one entry per phase.
+
+Retired at upstream pstack aa9d1df: upstream cut architect to one paragraph with no phases.
+
+## skills/architect/SKILL.md [67769a2b1c21]
+
+kind: translation
+intent: Architect's runners come from the `architect runners` line in the project models file, else willyskills's default, replacing the arena runners line; entries apply as in arena's Phase A. The rejected-entry fallback is dropped.
+
+Retired at upstream pstack aa9d1df: upstream retired the architect runners role; architect now runs arena.
+
+## skills/architect/SKILL.md [3ded7fe1302c]
+
+kind: translation
+intent: The quoted opt-in phrase is what the user types, so it gives both forms. Preserve that the checkpoint is opt-in and pauses for sign-off.
+
+Retired at upstream pstack aa9d1df: upstream removed the opt-in checkpoint.
+
 ## skills/reflect/references/synthesizer.md [859b2e1104e7]
 
 kind: translation
