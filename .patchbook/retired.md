@@ -2,6 +2,111 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/reflect/references/synthesizer.md [859b2e1104e7]
+
+kind: translation
+intent: The new-skill route label becomes `new skill via skill-creator:`, matching reflect's SKILL.md. Keep every criterion unchanged.
+
+Retired at upstream pstack aa9d1df: upstream deleted this file; reflect no longer uses subagent briefs.
+
+## skills/reflect/references/synthesizer.md [12906bd834bb]
+
+kind: translation
+intent: The new-skill row drafts via `skill-creator` and routes as `new skill via skill-creator: <kebab-name>`, matching reflect's SKILL.md. Keep the three row shapes.
+
+Retired at upstream pstack aa9d1df: upstream deleted this file; reflect no longer uses subagent briefs.
+
+## skills/reflect/references/tooling-reviewer.md [0acd819d8733]
+
+kind: translation
+intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Retired at upstream pstack aa9d1df: upstream deleted this file; reflect no longer uses subagent briefs.
+
+## skills/reflect/references/judgment-reviewer.md [0acd819d8733]
+
+kind: translation
+intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Retired at upstream pstack aa9d1df: upstream deleted this file; reflect no longer uses subagent briefs.
+
+## skills/reflect/references/divergent-reviewer.md [0acd819d8733]
+
+kind: translation
+intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Retired at upstream pstack aa9d1df: upstream deleted this file; reflect no longer uses subagent briefs.
+
+## skills/reflect/SKILL.md [f52fea82398f]
+
+kind: translation
+intent: The active transcript is this thread: get its ID as `parentThreadId` from `orchestrator_capabilities` instead of finding a transcript file. Keep the warning against reading other threads, which holds private chats from unrelated projects.
+
+Retired at upstream pstack aa9d1df: the block is gone; reading this thread is carried by entry ecfbe482f1ce.
+
+## skills/reflect/SKILL.md [1fcdeb5e787b]
+
+kind: translation
+intent: Deletes the command that lists transcript files. The thread ID from the step above names the transcript directly, so there is nothing to list.
+
+Retired at upstream pstack aa9d1df: upstream removed the command that lists transcript files.
+
+## skills/reflect/SKILL.md [612bf39b7f1c]
+
+kind: translation
+intent: Replaces the transcript-file layouts and the opening-prompt match with how the thread is read: `t3_thread_read` on `parentThreadId`, and a subagent's chat on its `childThreadId`. Keeps the fallback to a tight digest. This block has no Cursor term, but without the change it describes files that no longer exist.
+
+Retired at upstream pstack aa9d1df: upstream removed the transcript layout text; how to read it is carried by entry ecfbe482f1ce.
+
+## skills/reflect/SKILL.md [cb36f987c82e]
+
+kind: translation
+intent: Three reviewers spawn together as three `delegate_task` calls in one message, each with its whole brief and its own `clientRequestId`. Drops the agent type and the `readonly: false` setting (the default), and keeps the reason: reviewers need MCP access to the context the transcript references.
+
+Retired at upstream pstack aa9d1df: upstream removed the three reviewers; reflect is now one pass.
+
+## skills/reflect/SKILL.md [5157161f31ee]
+
+kind: translation
+intent: Each reviewer and the synthesizer take their model from their role line in the project models file, else the default in the table, applied as the model-entry snippet says. Drops the rejected-slug fallbacks, and the poteto-mode pointer now only lowers effort within the line's ceiling.
+
+Retired at upstream pstack aa9d1df: upstream reflect spawns nothing.
+
+## skills/reflect/SKILL.md [ef9be67a1261]
+
+kind: translation
+intent: The default column holds each role's willyskills default from models.json instead of a hard-coded model. Keeps the lens, role line, and template columns as they are.
+
+Retired at upstream pstack aa9d1df: upstream removed the reviewer table.
+
+## skills/reflect/SKILL.md [ec00188f9333]
+
+kind: translation
+intent: The templates go verbatim as each child's `task`, with the thread reference (and how to read it) standing in for the transcript path. Reviewers return findings as their task result; each completion wakes this thread, and synthesis waits until all three have returned.
+
+Retired at upstream pstack aa9d1df: upstream removed the reviewer templates.
+
+## skills/reflect/SKILL.md [b18d28d636f2]
+
+kind: translation
+intent: The synthesizer is one `delegate_task` call with its model from the `reflect judgment, divergent, synthesizer` line, else that role's default. Drops the agent type and `readonly: false`, and keeps the reason it needs MCP: spot-verifying citations.
+
+Retired at upstream pstack aa9d1df: upstream retired the synthesizer and its role.
+
+## skills/reflect/SKILL.md [ff502e4a2467]
+
+kind: translation
+intent: The skill-authoring handoffs go to the `skill-creator` skill, if it is installed, which has the same draft / test / iterate and description-optimization loops. The routing label becomes `new skill via skill-creator:`, matching what the synthesizer template emits. Keep the four routes and the trivial-edit-done-directly rule.
+
+Retired at upstream pstack aa9d1df: upstream removed the routing list; it now only says to tune the description.
+
+## skills/reflect/SKILL.md [bdf8364557df]
+
+kind: translation
+intent: The trigger is what the user types, so it gives both forms. Preserve the skip conditions and that one-offs are not learnings.
+
+Retired at upstream pstack aa9d1df: upstream removed the trigger paragraph.
+
 ## skills/why/SKILL.md [1dee5fd9349d]
 
 kind: translation
