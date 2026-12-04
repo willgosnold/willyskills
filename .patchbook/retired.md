@@ -2,6 +2,27 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/playbooks/opening-a-pr.md [49969656b7a9]
+
+kind: translation
+intent: Parallel writers on one branch are `delegate_task` calls with `isolation: "worktree"`, which copies only committed work. Preserves the worktree-off-main rule, the reset alternative, and the dirty and snarled worktree recoveries.
+
+Retired at upstream pstack aa9d1df: upstream cut the Worktree paragraph; its successor says only "work from a worktree off trunk", with no parallel-writer text to translate.
+
+## skills/poteto-mode/playbooks/opening-a-pr.md [a60ae6c65955]
+
+kind: translation
+intent: The subagent runs the interrogate, deslop, and no-comments skills, named with no slash. Preserve the no-babysitting default and the Autopilot owner exemption.
+
+Retired at upstream pstack aa9d1df: upstream deleted the paragraph about a subagent that opens a PR, with no successor.
+
+## skills/poteto-mode/playbooks/opening-a-pr.md [9a4d7f564f09]
+
+kind: translation
+intent: `/deslop` loses its plugin name and runs only if installed. Preserves the order (deslop before commit, no-comments before review) and the technical-writing and unslop requirements. The deslop, no-comments, technical-writing, and unslop skills are named with no slash.
+
+Retired at upstream pstack aa9d1df: upstream dropped the no-comments, technical-writing and unslop requirements from this file; the deslop part is carried by entry ec7234b3df12.
+
 ## skills/poteto-mode/playbooks/multi-phase-plan.md [ef26c450e81f]
 
 kind: translation
