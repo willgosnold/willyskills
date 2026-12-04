@@ -92,11 +92,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - Trivial mechanical edits: `claudeAgent/claude-haiku-5-5 xhigh`.
 - Diverse review and design panels: one runner per entry of the panel's role, `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh` by default.
 
-**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two runs of the same brief on the role's model failed its check. Say which. Difficulty alone never qualifies.
 
 **Match the model to the job.** Start from the role's line or default, keep its model, and set the effort the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Keep any other role's effort for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Never raise it, and never set `fastMode`. Verification always runs on the `swarm workers` model, `claudeAgent/claude-haiku-5-5 xhigh` by default. If the model has no effort option at that level, use its nearest level below. `orchestrator_capabilities` lists each model's options. A role on `inherit-parent` stays on the parent model.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on the same model and effort, unless the user named another.
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 

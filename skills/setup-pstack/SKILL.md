@@ -19,6 +19,7 @@ The defaults are the role entries listed in step 5 below. If that file already e
 
 A file without the `# defaults: 3` line comes from an older setup. That setup wrote a line for every role, so some of its values are old defaults, not choices. Before step 3, replace these values:
 
+- An `arena cross-judge pool` list of exactly one `claudeAgent/claude-opus-5-5 high` entry, the old default, takes the role's step 5 list. Arena never judges on the parent's provider, so with that list alone a Claude Code parent never gets a judge.
 - A `# budget: unlimited` line becomes `large`, because no role runs above `xhigh`.
 
 Every other value is the user's choice and stays, including every `inherit-parent` value. Tell the user which values you replaced.
