@@ -2,6 +2,13 @@
 
 Patches that no longer apply, newest first. Each keeps its intent and says why it was retired.
 
+## skills/poteto-mode/SKILL.md [1bec9809dcd4]
+
+kind: translation
+intent: Drops the cloud-agent URL from Session pickup's sources and the Cursor restart from Pause safely's triggers, and rewrites the quoted user phrase "/loop until X" as "keep going until X". Every playbook name and description otherwise stays verbatim, since routing matches on them.
+
+Retired at upstream pstack aa9d1df: upstream folded the playbook descriptions into one list of names with no Cursor terms.
+
 ## skills/interrogate/SKILL.md [fc18e66f1474]
 
 kind: translation
