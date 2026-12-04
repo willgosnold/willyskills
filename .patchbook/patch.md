@@ -52,7 +52,7 @@ T3: `delegate_task`, with the whole brief in `task`. Give each spawn its own `cl
 ### agent-brief
 Intent: pstack's named agents are prompt files, not agent types.
 Cursor: `subagent_type: "poteto-agent"`, `subagent_type: "comment-sicko"`.
-T3: no type field. The brief starts: "Read `<abs>/pstack/agents/<name>.md` and act as that agent." For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
+T3: no type field. The brief says: "Read `<abs>/pstack/agents/<name>.md` and act as that agent." Where the poteto-mode skill's rule that every kickoff opens with its `worker.md` line applies, that line comes first and this one follows. For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
 
 ### general-purpose
 Intent: the default agent needs no field.
@@ -112,7 +112,7 @@ Patched: "on the same model and effort as the worker it checks, unless the user 
 
 ### setup-pstack
 Intent: `/setup-pstack` writes the project models file.
-T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget sets each entry's effort to its level, or the highest that model offers below it. Tell the user to commit the file if worktrees and other people should see it. The roles are upstream's, and `models.json` holds willyskills's default for each. When upstream retires a role, drop it from `models.json` and from the patched text, and keep upstream's step that drops the retired line from an existing file.
+T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget moves each entry's default effort down the ladder as upstream says (`large` keeps it, `medium` one step, `small` two, never above `xhigh`), or to the highest effort that model offers below the target. Tell the user to commit the file if worktrees and other people should see it. The roles are upstream's, and `models.json` holds willyskills's default for each. When upstream retires a role, drop it from `models.json` and from the patched text, and keep upstream's step that drops the retired line from an existing file.
 
 ## Tools the agent uses
 
