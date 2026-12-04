@@ -97,3 +97,21 @@ intent: The default models come from willyskills's roles in models.json, never a
 - Prose and judgment: {{model:judgment and prose}}.
 - Trivial mechanical edits: {{model:swarm workers}}.
 - Diverse review and design panels: one runner per entry of the panel's role, {{model:arena runners}} by default.
+
+=== entry ce7bd647a16c
+kind: policy
+rules: model-role
+intent: Fable's escalation trigger names the role's model instead of Opus 5.5 xhigh, since each role's model and effort come from the models file. Keep that Fable runs outside a panel only when the user named it or two runs of the same brief failed, and that difficulty alone never qualifies.
+--- upstream
+**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+--- patched
+**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two runs of the same brief on the role's model failed its check. Say which. Difficulty alone never qualifies.
+
+=== entry 690c716cedc6
+kind: policy
+rules: same-model-review
+intent: Policy: a second opinion is a review, so it runs on the same model and effort as the work, unless the user named another (rule same-model-review). Keep ownership of every subagent's work and writing your own summary.
+--- upstream
+You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+--- patched
+You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on the same model and effort, unless the user named another.
