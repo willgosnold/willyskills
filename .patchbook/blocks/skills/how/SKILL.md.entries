@@ -1,8 +1,8 @@
 === entry a58adc5488ce
 kind: translation
 rules: delegate, general-purpose, read-only, background, model-unnamed
-intent: The one explore-and-explain spawn is a read-only, blocking `delegate_task` child sharing the checkout, on the `judgment and prose` line of the project models file, else willyskills's default (upstream names no role, so rule model-unnamed picks it). Its brief also carries the no-edits line, and the parent checks `git status` afterward.
+intent: On waitTimedOut the parent keeps the taskId and ends the turn (rule background). The one explore-and-explain spawn is a read-only, blocking `delegate_task` child sharing the checkout, on the `judgment and prose` line of the project models file, else willyskills's default (upstream names no role, so rule model-unnamed picks it). Its brief also carries the no-edits line, and the parent checks `git status` afterward.
 --- upstream
 Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
 --- patched
-Spawn one `delegate_task` child with `mode: "wait"`, its own `clientRequestId`, and no `isolation`, that explores and explains in one pass. It runs on the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Put the user's question and this brief in `task`, followed by "Do not edit, create, commit, or push files.", and run `git status` after it returns:
+Spawn one `delegate_task` child with `mode: "wait"`, its own `clientRequestId`, and no `isolation`, that explores and explains in one pass. It runs on the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Put the user's question and this brief in `task`, followed by "Do not edit, create, commit, or push files.", and run `git status` after it returns. On `waitTimedOut`, keep the `taskId`, end the turn, and present the explanation when the child's completion wakes this thread:
