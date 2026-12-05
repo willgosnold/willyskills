@@ -79,7 +79,7 @@ claude_projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
 codex_rollouts=$(mktemp)
 for home in "${CODEX_HOME:-}" "$HOME"/.codex "$HOME"/.codex-*; do
 	[ -n "$home" ] && [ -d "$home/sessions" ] && (cd "$home/sessions" && pwd -P)
-done | sort -u | while read -r sessions; do
+done | sort -u | while IFS= read -r sessions; do
 	find "$sessions" -name 'rollout-*.jsonl' -mtime -30 2>/dev/null
 done > "$codex_rollouts"
 now=$(date +%s)
@@ -125,13 +125,26 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 	# also matches siblings such as glint-482-r37, so those count only when the
 	# transcript records a cwd inside this worktree.
 	slug=$(printf '%s' "$wt" | sed 's#[^A-Za-z0-9]#-#g')
-	for f in "$claude_projects/$slug"/*.jsonl \
-		$(for d in "$claude_projects/$slug"-*/; do [ -d "$d" ] && grep -l -F -e "\"cwd\":\"${wt}/" "$d"*.jsonl 2>/dev/null; done) \
-		$([ -s "$codex_rollouts" ] && xargs grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" < "$codex_rollouts" 2>/dev/null); do
-		[ -f "$f" ] || continue
+	update_last() {
+		local f="$1" ts
+		[ -f "$f" ] || return 0
 		ts=$(stat "${stat_fmt[@]}" "$f" 2>/dev/null | awk '{print $1}')
 		[ "${ts:-0}" -gt "$last_ts" ] && last_ts=$ts
+	}
+	for f in "$claude_projects/$slug"/*.jsonl; do
+		update_last "$f"
 	done
+	for d in "$claude_projects/$slug"-*/; do
+		[ -d "$d" ] || continue
+		while IFS= read -r f; do
+			update_last "$f"
+		done < <(grep -l -F -e "\"cwd\":\"${wt}/" "$d"*.jsonl 2>/dev/null)
+	done
+	if [ -s "$codex_rollouts" ]; then
+		while IFS= read -r f; do
+			update_last "$f"
+		done < <(tr '\n' '\0' < "$codex_rollouts" | xargs -0 grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" 2>/dev/null)
+	fi
 	[ "$last_ts" -gt 0 ] && last=$(fmt_day "$last_ts" 2>/dev/null)
 	recent=$([ "$last_ts" -gt 0 ] 2>/dev/null && [ $(( (now - last_ts) / 86400 )) -le 4 ] && echo yes || echo no)
 

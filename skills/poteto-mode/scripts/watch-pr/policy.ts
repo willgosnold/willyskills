@@ -399,7 +399,10 @@ async function pollUntilTerminal<V>(args: {
           retryInSeconds,
         })
       );
-      if (deadlinePassed(started, args.options, args.dependencies.clock.now()))
+      if (
+        args.options.once ||
+        deadlinePassed(started, args.options, args.dependencies.clock.now())
+      )
         return args.stamp({
           kind: "TIMEOUT",
           terminal: true,
@@ -413,7 +416,8 @@ async function pollUntilTerminal<V>(args: {
     if (result.kind === "sleep") {
       if (
         result.onDeadline !== undefined &&
-        deadlinePassed(started, args.options, args.dependencies.clock.now())
+        (args.options.once ||
+          deadlinePassed(started, args.options, args.dependencies.clock.now()))
       )
         return result.onDeadline();
       await sleep(result.seconds);
@@ -826,7 +830,21 @@ export async function runQueued(args: {
               reason: evaluation.reason,
             })
           );
-        return { kind: "sleep", seconds: args.options.interval };
+        return {
+          kind: "sleep",
+          seconds: args.options.interval,
+          onDeadline: () =>
+            stamp({
+              kind: "TIMEOUT",
+              terminal: true,
+              exitCode: 5,
+              reason: {
+                kind: "queued-stack",
+                frontier: evaluation.frontier,
+                unmergedCount: activeRows(state).length,
+              },
+            }),
+        };
       default: {
         const exhaustive: never = evaluation;
         return exhaustive;
