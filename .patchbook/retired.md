@@ -85,3 +85,15 @@ Why: Upstream rewrote Babysit as a short bullet list. The opening line no longer
 Intent: drive and background run on wakes from watch_pull_request on the frontier plus a 30-minute schedule_task heartbeat (a merge ends the watch without a wake); each wake re-runs the watcher, which stays the source of the verdict. Keep rearm-after-every-push-wave, the no-second-sleep-loop rule, and unwatching before handing work back.
 
 Why: Upstream rewrote Babysit as a short bullet list with no `/loop` dynamic mode and no `background` mode. `drive` now loops through the watch-pr watcher alone, so there is no loop command to translate. The new text has no Cursor term.
+
+## skills/poteto-mode/playbooks/opening-a-pr.md [49969656b7a9] (translation)
+
+Intent: Parallel writers on one branch are `delegate_task` calls with `isolation: "worktree"`, which copies only committed work. Preserves the worktree-off-main rule, the reset alternative, and the dirty and snarled worktree recoveries.
+
+Why: upstream cut the **Worktree.** paragraph down to "Work from a git worktree off trunk, and keep unrelated work out of it." It no longer mentions `Task` calls, subagents sharing a branch, the reset alternative, or the dirty and snarled recoveries, so there is nothing left to translate. The surviving sentence is in entry ec7234b3df12.
+
+## skills/poteto-mode/playbooks/opening-a-pr.md [a60ae6c65955] (translation)
+
+Intent: The subagent runs the interrogate, deslop, and no-comments skills, named with no slash. Preserve the no-babysitting default and the Autopilot owner exemption.
+
+Why: upstream deleted the paragraph about a subagent that opens a PR (interrogate, deslop, no-comments, return without babysitting, the Autopilot owner exemption). Opening a PR now ends with "Opening a PR does not start a babysit." (entry 53f0e8e91cdb), and the subagent-specific text does not appear elsewhere in the new upstream.
