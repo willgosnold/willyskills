@@ -81,20 +81,21 @@ intent: The default list names willyskills's role defaults through `{{model:<rol
 
 === entry ce7bd647a16c
 kind: translation
-rules: model-role, model-effort
-intent: Deleted. It names models by hand, and the guard it sets has nothing to apply to here: every spawn takes its model from a role line or willyskills's default, and effort never rises above the line, so no spawn reaches for a stronger model because the work is hard. A user who wants a particular model names it in the project models file. No rule covers a model-specific exception, so a reviewer may want one.
+rules: model-role
+intent: Keeps the guard on the strongest model: Fable 5.2 runs outside a panel only when the user named it for this task or two runs of the same brief on the role's line failed its check, and difficulty alone never qualifies. The hand-picked "Opus 5.5 xhigh" retry slug becomes the role's line (rule model-role), since skills never pick a model by hand. No rule covers a model-specific exception, so the model name stays as upstream wrote it.
 --- upstream
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 --- patched
+**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two runs of the same brief on the role's line failed its check. Say which. Difficulty alone never qualifies.
 
 === entry 0753d7b8daac
 kind: translation
-rules: model-effort, model-role, invoke
-intent: The role's effort is a ceiling: panel seats keep theirs, other roles keep it for the hardest work and lower it for judgment and routine work, never raise it, and never use fast mode. Preserves that verification runs on the `swarm workers` model and that the role's model is kept. Drops the Opus fast-slug and Gemini-seat sentences and the rejected-slug fallback chain (rule model-role); a model without the wanted effort takes its nearest level below. The setup-pstack skill is named with no slash.
+rules: model-effort, model-role, same-model-review, invoke
+intent: The role's effort is a ceiling: panel seats keep theirs, other roles keep it for the hardest work and lower it for judgment and routine work, never raise it, and never use fast mode. Verification runs on the same model and effort as the worker it checks, unless the user named another (policy same-model-review), and the role's model is kept. Drops the Opus fast-slug and Gemini-seat sentences and the rejected-slug fallback chain (rule model-role); a model without the wanted effort takes its nearest level below. The setup-pstack skill is named with no slash.
 --- upstream
 **Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
 --- patched
-**Match the model to the job.** Start from the role's line or default, keep its model, and set the effort the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Keep any other role's effort for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Never raise it, and never set `fastMode`. Verification always runs on the `swarm workers` model, {{model:swarm workers}} by default. If the model has no effort option at that level, use its nearest level below. `orchestrator_capabilities` lists each model's options.
+**Match the model to the job.** Start from the role's line or default, keep its model, and set the effort the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Keep any other role's effort for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Never raise it, and never set `fastMode`. Verification runs on the same model and effort as the worker it checks, unless the user named another. If the model has no effort option at that level, use its nearest level below. `orchestrator_capabilities` lists each model's options.
 
 === entry 690c716cedc6
 kind: policy
