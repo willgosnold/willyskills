@@ -91,7 +91,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - Trivial mechanical edits: `claudeAgent/claude-haiku-5-5 xhigh`.
 - Diverse review and design panels: one runner per entry of the panel's line, `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh` for `arena runners` and `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh` for `interrogate reviewers`.
 
-**Match the model to the job.** Start from the role's line or default, keep its model, and set the effort the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Keep any other role's effort for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Never raise it, and never set `fastMode`. Verification always runs on the `swarm workers` model, `claudeAgent/claude-haiku-5-5 xhigh` by default. If the model has no effort option at that level, use its nearest level below. `orchestrator_capabilities` lists each model's options.
+**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two runs of the same brief on the role's line failed its check. Say which. Difficulty alone never qualifies.
+
+**Match the model to the job.** Start from the role's line or default, keep its model, and set the effort the job needs. The **setup-pstack** skill's budget sets each role's starting effort, and that effort is a ceiling. Panel seats keep their listed effort. Keep any other role's effort for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. Never raise it, and never set `fastMode`. Verification runs on the same model and effort as the worker it checks, unless the user named another. If the model has no effort option at that level, use its nearest level below. `orchestrator_capabilities` lists each model's options.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on the same model and effort as the worker it checks, unless the user named another.
 

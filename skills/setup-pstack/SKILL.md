@@ -33,7 +33,7 @@ Every other value is the user's choice and stays, including every `inherit-paren
 
 **(b) Apply it.** Build the working table from the defaults, and on a re-run keep any role you changed by model, list, or alias (`inherit-parent`). Each role has a target effort, which is its default's effort moved by the budget, and each entry in a panel role has its own. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Each budget label names where an `xhigh` default lands. Set the effort of every real entry in the role, panel entries included, to its target. Ignore effort options off that ladder. If the model doesn't offer that effort, use the highest effort it offers below it, else mark the role as needing a choice. `inherit-parent` does not change. So `medium` turns `xhigh` into `high` and `high` into `medium`, and `small` turns them into `medium` and `low`.
 
-**(c) Show the roles and confirm.** Show every role with its entries, marking any real entry not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` (this role runs on the parent chat model) as the options. Ask in plain text, then end the turn. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge. It tries only values from a vendor other than the parent's, in list order, so order it by preference. Fable and the other Claude models are one vendor. An `inherit-parent` value never judges. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+**(c) Show the roles and confirm.** Show every role with its entries, marking any real entry not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models at `xhigh` or below plus `inherit-parent` (this role runs on the parent chat model) as the options. Ask in plain text, then end the turn. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena cross-judge pool` is also a list, but Arena runs one judge, on the list's first entry as written, so put the preferred judge first. An `inherit-parent` entry runs the judge on the parent chat model. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
@@ -58,6 +58,7 @@ The roles, in this order, with their defaults:
 - `perf-issue`: `claudeAgent/claude-haiku-5-5 xhigh`
 - `hillclimb`: `claudeAgent/claude-sonnet-5-5 high`
 - `judgment and prose`: `claudeAgent/claude-opus-5-5 high`
+- `how explorer`: `claudeAgent/claude-haiku-5-5 xhigh`
 - `arena runners`: `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh`
 - `arena cross-judge pool`: `claudeAgent/claude-opus-5-5 high`
 - `swarm workers`: `claudeAgent/claude-haiku-5-5 xhigh`
