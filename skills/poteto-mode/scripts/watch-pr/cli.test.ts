@@ -48,6 +48,7 @@ describe("parseArgs", () => {
         timeout: 0,
         maxQueryErrors: 5,
         allowDraft: false,
+        once: false,
       },
     });
   });
@@ -79,6 +80,7 @@ describe("parseArgs", () => {
       timeout: 0,
       maxQueryErrors: 3,
       allowDraft: true,
+      once: false,
     });
     expect(parsed.pretty).toBe(true);
   });
@@ -220,5 +222,59 @@ describe("main", () => {
     expect(await main(["--help"], harness.runtime)).toBe(0);
     expect(harness.stdout.join("")).toContain("JSON (NDJSON while polling)");
     expect(reader.calls).toEqual([]);
+  });
+
+  it("evaluates queued-stack once without sleeping and returns COMPLETE when all PRs merged", async () => {
+    const reader = fakeReader({
+      facts: { state: "MERGED", mergedAt: "2026-07-26T00:00:00Z" },
+    });
+    const harness = testRuntime(reader);
+    const code = await main(
+      [
+        "--owner",
+        "owner",
+        "--repo",
+        "repo",
+        "--queued-stack",
+        "--stack-prs",
+        "1,2",
+        "--once",
+      ],
+      harness.runtime
+    );
+    expect(code).toBe(0);
+    const last: unknown = JSON.parse(harness.stdout.at(-1) ?? "");
+    expect(last).toMatchObject({
+      kind: "COMPLETE",
+      terminal: true,
+      exitCode: 0,
+      mode: "queued-stack",
+    });
+  });
+
+  it("exits with TIMEOUT and zero sleeps under --once when queued-stack is still waiting", async () => {
+    const reader = fakeReader();
+    const harness = testRuntime(reader);
+    const code = await main(
+      [
+        "--owner",
+        "owner",
+        "--repo",
+        "repo",
+        "--queued-stack",
+        "--stack-prs",
+        "1",
+        "--once",
+      ],
+      harness.runtime
+    );
+    expect(code).toBe(5);
+    const last: unknown = JSON.parse(harness.stdout.at(-1) ?? "");
+    expect(last).toMatchObject({
+      kind: "TIMEOUT",
+      terminal: true,
+      exitCode: 5,
+      mode: "queued-stack",
+    });
   });
 });

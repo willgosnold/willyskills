@@ -47,6 +47,14 @@ origin/*) git fetch origin "+refs/heads/${base#origin/}:refs/remotes/$base" --qu
 esac
 git rev-parse --verify --quiet "$base^{commit}" >/dev/null 2>&1 || { echo "error: base ref not found: $base" >&2; exit 1; }
 
+# GNU coreutils (Linux, Homebrew gnubin) reads `stat -f` as file system status
+# and `date -r` as a file, so pick the stat and date flags once.
+if stat -c %Y / >/dev/null 2>&1; then
+	stat_fmt=(-c '%Y %n'); fmt_day() { date -d "@$1" '+%Y-%m-%d'; }
+else
+	stat_fmt=(-f '%m %N'); fmt_day() { date -r "$1" '+%Y-%m-%d'; }
+fi
+
 # PR state by branch, fetched once as [{number, state, head}] with a lowercase
 # state. Origin when its CLI can read this repo's PRs, otherwise gh. Empty when
 # neither can.
@@ -64,14 +72,14 @@ fi
 # Chat transcripts. Claude Code keeps one folder per working directory under
 # ~/.claude/projects, named after the path with every other character as "-".
 # Codex records each session's cwd in its rollout files. T3 sets CODEX_HOME for
-# its own Codex, so look in every ~/.codex* home as well.
-mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null; }
-day() { date -d "@$1" '+%Y-%m-%d' 2>/dev/null || date -r "$1" '+%Y-%m-%d' 2>/dev/null; }
+# its own Codex, so look in every ~/.codex* home as well. Only rollouts from
+# the last 30 days are scanned, which keeps the scan fast and still covers the
+# 4-day recent window; an older Codex chat shows as "-".
 claude_projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
 codex_rollouts=$(mktemp)
 for home in "${CODEX_HOME:-}" "$HOME"/.codex "$HOME"/.codex-*; do
 	[ -n "$home" ] && [ -d "$home/sessions" ] && (cd "$home/sessions" && pwd -P)
-done | sort -u | while read -r sessions; do
+done | sort -u | while IFS= read -r sessions; do
 	find "$sessions" -name 'rollout-*.jsonl' -mtime -30 2>/dev/null
 done > "$codex_rollouts"
 now=$(date +%s)
@@ -112,14 +120,32 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 
 	# Most recent agent chat that ran in this worktree or below it.
 	last="-"; last_ts=0
+	# Claude Code names a session's folder after its starting directory, so a
+	# session started below the worktree is in a "<slug>-*" folder. That prefix
+	# also matches siblings such as glint-482-r37, so those count only when the
+	# transcript records a cwd inside this worktree.
 	slug=$(printf '%s' "$wt" | sed 's#[^A-Za-z0-9]#-#g')
-	for f in "$claude_projects/$slug"/*.jsonl \
-		$([ -s "$codex_rollouts" ] && xargs grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" < "$codex_rollouts" 2>/dev/null); do
-		[ -f "$f" ] || continue
-		ts=$(mtime "$f")
+	update_last() {
+		local f="$1" ts
+		[ -f "$f" ] || return 0
+		ts=$(stat "${stat_fmt[@]}" "$f" 2>/dev/null | awk '{print $1}')
 		[ "${ts:-0}" -gt "$last_ts" ] && last_ts=$ts
+	}
+	for f in "$claude_projects/$slug"/*.jsonl; do
+		update_last "$f"
 	done
-	[ "$last_ts" -gt 0 ] && last=$(day "$last_ts")
+	for d in "$claude_projects/$slug"-*/; do
+		[ -d "$d" ] || continue
+		while IFS= read -r f; do
+			update_last "$f"
+		done < <(grep -l -F -e "\"cwd\":\"${wt}/" "$d"*.jsonl 2>/dev/null)
+	done
+	if [ -s "$codex_rollouts" ]; then
+		while IFS= read -r f; do
+			update_last "$f"
+		done < <(tr '\n' '\0' < "$codex_rollouts" | xargs -0 grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" 2>/dev/null)
+	fi
+	[ "$last_ts" -gt 0 ] && last=$(fmt_day "$last_ts" 2>/dev/null)
 	recent=$([ "$last_ts" -gt 0 ] 2>/dev/null && [ $(( (now - last_ts) / 86400 )) -le 4 ] && echo yes || echo no)
 
 	case "$dirty" in wip:*) bucket=hold-wip ;; *)

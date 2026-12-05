@@ -52,7 +52,7 @@ T3: `delegate_task`, with the whole brief in `task`. Give each spawn its own `cl
 ### agent-brief
 Intent: pstack's named agents are prompt files, not agent types.
 Cursor: `subagent_type: "poteto-agent"`, `subagent_type: "comment-sicko"`.
-T3: no type field. The brief starts: "Read `<abs>/pstack/agents/<name>.md` and act as that agent." For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
+T3: no type field. The brief starts: "Read `<abs>/pstack/agents/<name>.md` and act as that agent.", after poteto-mode's `Read <abs>/poteto-mode/worker.md before anything else.` line when poteto-mode is active, since that line always comes first. For poteto-agent, add "The poteto-mode skill is at `<abs>/poteto-mode/SKILL.md`." The pstack skills sit side by side, so `pstack/` is a sibling of the current skill's folder. Briefs use absolute paths.
 
 ### general-purpose
 Intent: the default agent needs no field.
@@ -67,7 +67,7 @@ T3: the brief says "Do not edit, create, commit, or push files.", and the parent
 ### isolation
 Intent: a worker that writes gets its own checkout. A worker that only reads shares the parent's.
 Cursor: `environment: "cloud"`, `environment: "local"`, `cloud_base_branch: <b>`.
-T3: a writer gets `isolation: "worktree"`, a checkout of the parent's current local commit. Uncommitted edits are not copied, so commit first or name a pushed branch. A reader gets no `isolation` and shares the checkout, with scratch copies in `/tmp`. For a base branch, the brief tells the worker to check out `<b>` first. Every child runs on this machine.
+T3: a writer gets `isolation: "worktree"`, a checkout of the parent's current local commit. Uncommitted edits are not copied, so commit scoped working-tree changes first or name a pushed branch. When the parent must inspect or apply a worktree child's edits (such as Comment Sicko), the child leaves `git status` clean before finishing (committing all edits and reporting the commit SHA, or reporting no commit when it made zero edits), and the parent inspects `git show <sha>` before cherry-picking an accepted commit into its own checkout. A reader gets no `isolation` and shares the checkout, with scratch copies in `/tmp`. For a base branch, the brief tells the worker to check out `<b>` first. Every child runs on this machine.
 
 ### background
 Intent: the parent keeps working, or ends its turn, while the child runs, and is woken when it finishes.
@@ -102,17 +102,17 @@ T3: the line's effort is a ceiling. Lower it for routine work, never raise it. N
 
 ### model-unnamed
 Intent: spawns that name no role still get a deliberate model.
-T3: "fast code model" / trivial mechanical edits → `feature, refactoring`. "Strongest judgment model" / hardest changes → `hardest tasks`. "Fast, cheap model" → `how explorer`. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
+T3: "fast code model" → `feature, refactoring`. Trivial mechanical edits → `swarm workers`. "Fast, cheap model" → `how explorer`. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
 
 ### same-model-review
 Kind: policy.
-Intent: a review or verification runs on the same model and effort as the work it checks, unless the user names another. Cross-family runs are only for the panels that compare competing implementations, designs, or reviews (`arena runners`, `architect runners`, `interrogate reviewers`), which list two families on purpose.
+Intent: a review or verification runs on the same model and effort as the work it checks, unless the user names another. Cross-family runs are only for the panels that compare competing implementations, designs, or reviews (`arena runners`, `interrogate reviewers`), which list two families on purpose.
 Upstream: a reviewer, verifier, or judge "on a different model family", or the first `arena cross-judge pool` entry whose provider differs from the worker's.
 Patched: "on the same model and effort as the worker it checks, unless the user named another". A judge that picks between candidates (arena, eval) takes the `arena cross-judge pool` line as written.
 
 ### setup-pstack
 Intent: `/setup-pstack` writes the project models file.
-T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget sets each entry's effort to its level, or the highest that model offers below it. Tell the user to commit the file if worktrees and other people should see it.
+T3: detect models with `orchestrator_capabilities`. Write {{snippet:models-file}} with one line per role and a `# budget:` line. A budget moves each role's default effort: `large` keeps it, `medium` lowers it one step, `small` two, and no role runs above `xhigh`. A role that is no longer in the list is dropped. Tell the user to commit the file if worktrees and other people should see it.
 
 ## Tools the agent uses
 
@@ -162,7 +162,7 @@ T3: `gh` (or `origin` where the skill says so), then `link_pull_request` with th
 
 ### pr-wait
 Intent: wait for CI, reviews, or comments without polling.
-T3: `watch_pull_request`, then end the turn. It wakes on a failed check, required checks passing, another person's comment or review, or a new conflict. A merge ends the watch without a wake, so pair it with a `schedule_task` heartbeat when waiting for a merge. `scripts/watch-pr` stays the source of the verdict. Call `unwatch_pull_request` before handing work back.
+T3: `watch_pull_request`, then end the turn. It wakes on a failed check, required checks passing, another person's comment or review, or a new conflict. A merge ends the watch without a wake, so pair it with a `schedule_task` heartbeat when waiting for a merge. `scripts/watch-pr/watch-pr --once` stays the source of the verdict on GitHub without sleeping or polling (and `--status-only` stays for `check` mode). Call `unwatch_pull_request` before handing work back.
 
 ## Transcripts and state
 
@@ -216,6 +216,6 @@ Anything that isn't one paragraph is a change in `changes/<name>/CHANGE.md`, app
 
 - **pstack-support-skill**: the subagent briefs and the LICENSE ship in a `pstack` support skill, since the `skills` CLI installs skill folders only.
 - **bun-gitignore**: `node_modules/` is gitignored beside `scripts/package.json`.
-- **check-plan-hourly-tick** and **worktree-audit-t3-chats**: whole-file edits to upstream's scripts. When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
+- **worktree-audit-t3-chats** and **watch-pr-once**: whole-file edits to upstream's scripts (`worktree-audit.sh` reads Claude Code and Codex transcripts instead of Cursor's; `watch-pr` adds `--once` for non-blocking wake checks). When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
 
 Only `skills/` ships (`[output]` in `config.toml`). Upstream's `docs/`, `automations/`, `README.md`, and `plugin.json` are for Cursor users. `hooks.ts` holds the checks a pattern can't express: each skill's `name` must be its folder name, because the `skills` CLI names the install folder after it and Codex matches `$name` against it, and `node_modules/` must be gitignored beside each `scripts/package.json`.
