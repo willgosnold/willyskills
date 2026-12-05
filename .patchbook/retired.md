@@ -205,3 +205,51 @@ Why: Upstream removed the per-MCP investigator fan-out and the `why investigator
 Intent: The synthesizer takes its model from the `why synthesizer` line, else its willyskills default. The list of what it gets is unchanged.
 
 Why: Upstream removed the synthesizer spawn, the `why synthesizer` role, and the references/ epistemics and prompt files it was fed.
+
+## skills/interrogate/SKILL.md [341a35d859a2] (translation)
+
+Intent: Reviewers are delegate_task calls in one message, one per entry on the `interrogate reviewers` line of the project models file, else the defaults below. Preserve the single-message launch and the A, B labeling.
+
+Why: Upstream rewrote interrogate to run arena's Phase A steps 3 and 4 and Phase B with adversaries, so the launch paragraph and the Reviewer A/B labels are gone. Arena's Phase B entry covers the one-message `delegate_task` fan-out, and the new Fan out entry carries the `interrogate reviewers` default.
+
+## skills/interrogate/SKILL.md [fc18e66f1474] (translation)
+
+Intent: The default table comes from willyskills's `interrogate reviewers` role. The placeholder expands to a list, so one row covers all reviewers in order. Preserve the table form.
+
+Why: Upstream deleted the default-model table. The `interrogate reviewers` default now sits in the Fan out paragraph's entry (396b0b06eb52).
+
+## skills/interrogate/SKILL.md [2df50e629aaa] (translation)
+
+Intent: Each reviewer is a read-only child sharing the checkout, with `target` from its entry per the model-entry snippet (inherit-parent omits target). Preserve configured-entry-else-default.
+
+Why: Upstream's adversaries are no longer read-only. Each one runs repros in its own arena worktree, which arena's Phase B entry covers. The model-entry handling now comes from arena's step 3 entry.
+
+## skills/interrogate/SKILL.md [6f513b774653] (translation)
+
+Intent: Deleted: the whole block is the rejected-slug and family-prefix fallback, which model-role drops (orchestrator_capabilities lists what exists). If upstream adds non-fallback guidance here, keep that part.
+
+Why: Upstream deleted the fallback paragraph along with the reviewer table, so nothing is left to remove.
+
+## skills/interrogate/SKILL.md [9cd5262f18c2] (translation)
+
+Intent: Replaces picking a reasoning level and fast or standard speed with the effort ceiling from the role's models-file line: lower it for routine work, never raise it. Keep the pointer to the Subagents section and the shared reviewer template.
+
+Why: Upstream deleted `references/reviewer-prompt.md`, `rubric.md`, and `code-quality-review.md` and replaced the template with an inline adversary brief that has no Cursor term. The effort sentence now comes from arena's step 3, whose entry applies model-effort.
+
+## skills/architect/SKILL.md [bcaf34d31ad8] (translation)
+
+Intent: Opens the visible phase list in T3's terms (update_plan in Codex, the reply in Claude Code) and keeps it current. Preserve that it opens before starting, with one entry per phase.
+
+Why: Upstream cut architect down to two paragraphs with no phases, and the todolist step went with them.
+
+## skills/architect/SKILL.md [67769a2b1c21] (translation)
+
+Intent: Architect's runners come from the `architect runners` line in the project models file, else willyskills's default, replacing the arena runners line; entries apply as in arena's Phase A. The rejected-entry fallback is dropped.
+
+Why: Upstream removed the `architect runners` role: architect now just runs the arena skill for large or contested designs, so it uses arena's runners. setup-pstack lists `architect runners` as retired.
+
+## skills/architect/SKILL.md [3ded7fe1302c] (translation)
+
+Intent: The quoted opt-in phrase is what the user types, so it gives both forms. Preserve that the checkpoint is opt-in and pauses for sign-off.
+
+Why: Upstream deleted the opt-in checkpoint paragraph when it shrank architect to two paragraphs.
