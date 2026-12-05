@@ -84,7 +84,7 @@ Why: Upstream rewrote Babysit as a short bullet list. The opening line no longer
 
 Intent: drive and background run on wakes from watch_pull_request on the frontier plus a 30-minute schedule_task heartbeat (a merge ends the watch without a wake); each wake re-runs the watcher, which stays the source of the verdict. Keep rearm-after-every-push-wave, the no-second-sleep-loop rule, and unwatching before handing work back.
 
-Why: Upstream rewrote Babysit as a short bullet list with no `/loop` dynamic mode and no `background` mode. `drive` now loops through the watch-pr watcher alone, so there is no loop command to translate. The new text has no Cursor term.
+Why: Upstream rewrote Babysit as a short bullet list with no `/loop` dynamic mode and no `background` mode. The wake-based `watch_pull_request` + heartbeat model and non-blocking `watch-pr --once` read now live in the new bullet-list entry `9f86390ce5ff`.
 
 ## skills/poteto-mode/playbooks/opening-a-pr.md [49969656b7a9] (translation)
 
