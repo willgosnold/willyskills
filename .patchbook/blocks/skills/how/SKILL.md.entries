@@ -5,4 +5,4 @@ intent: The one explorer-explainer is a read-only `delegate_task` child sharing 
 --- upstream
 Spawn one Task subagent with `subagent_type: generalPurpose` and `readonly: true` that explores and explains in one pass. Give it the user's question and this brief:
 --- patched
-Spawn one subagent with `delegate_task` that explores and explains in one pass, with its own `clientRequestId` and no `isolation`, on the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}. {{snippet:model-entry}} Its brief says "Do not edit, create, commit, or push files.", and you run `git status` afterward. Put the whole brief in `task`: the user's question and this brief:
+Spawn one subagent with `delegate_task` that explores and explains in one pass, with its own `clientRequestId` and no `isolation`, on the `judgment and prose` line in {{snippet:models-file}}, else {{model:judgment and prose}}, and keep the returned `taskId` and `childThreadId`. {{snippet:model-entry}} Its brief says "Do not edit, create, commit, or push files.", and you run `git status` afterward. Put the whole brief in `task`: the user's question and this brief:
