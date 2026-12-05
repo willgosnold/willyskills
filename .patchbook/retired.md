@@ -97,3 +97,111 @@ Why: upstream cut the **Worktree.** paragraph down to "Work from a git worktree 
 Intent: The subagent runs the interrogate, deslop, and no-comments skills, named with no slash. Preserve the no-babysitting default and the Autopilot owner exemption.
 
 Why: upstream deleted the paragraph about a subagent that opens a PR (interrogate, deslop, no-comments, return without babysitting, the Autopilot owner exemption). Opening a PR now ends with "Opening a PR does not start a babysit." (entry 53f0e8e91cdb), and the subagent-specific text does not appear elsewhere in the new upstream.
+
+## skills/reflect/SKILL.md [1fcdeb5e787b] (translation)
+
+Intent: Deletes the command that lists transcript files. The thread ID from the step above names the transcript directly, so there is nothing to list.
+
+Why: Upstream deleted the locate-the-transcript step and its `ls` command; reflect now just says to read the whole transcript, and the thread-reading instruction is carried onto that block (ecfbe482f1ce).
+
+## skills/reflect/SKILL.md [cb36f987c82e] (translation)
+
+Intent: Three reviewers spawn together as three `delegate_task` calls in one message, each with its whole brief and its own `clientRequestId`. Drops the agent type and the `readonly: false` setting (the default), and keeps the reason: reviewers need MCP access to the context the transcript references.
+
+Why: Upstream removed the three-reviewer fan-out; reflect now mines the transcript itself and spawns no subagents.
+
+## skills/reflect/SKILL.md [5157161f31ee] (translation)
+
+Intent: Each reviewer and the synthesizer take their model from their role line in the project models file, else the default in the table, applied as the model-entry snippet says. Drops the rejected-slug fallbacks, and the poteto-mode pointer now only lowers effort within the line's ceiling.
+
+Why: Upstream removed every reviewer and synthesizer spawn and their role lines, so there is no model to pick.
+
+## skills/reflect/SKILL.md [ef9be67a1261] (translation)
+
+Intent: The default column holds each role's willyskills default from models.json instead of a hard-coded model. Keeps the lens, role line, and template columns as they are.
+
+Why: Upstream deleted the lens / role line / default model / template table along with the reviewer fan-out and the references/ prompt files.
+
+## skills/reflect/SKILL.md [ec00188f9333] (translation)
+
+Intent: The templates go verbatim as each child's `task`, with the thread reference (and how to read it) standing in for the transcript path. Reviewers return findings as their task result; each completion wakes this thread, and synthesis waits until all three have returned.
+
+Why: Upstream deleted the reviewer templates (references/*.md) and the step that passed them to subagents.
+
+## skills/reflect/SKILL.md [b18d28d636f2] (translation)
+
+Intent: The synthesizer is one `delegate_task` call with its model from the `reflect judgment, divergent, synthesizer` line, else that role's default. Drops the agent type and `readonly: false`, and keeps the reason it needs MCP: spot-verifying citations.
+
+Why: Upstream removed the synthesizer subagent; the agent now presents Accepted / Rejected / Backlog itself.
+
+## skills/reflect/SKILL.md [ff502e4a2467] (translation)
+
+Intent: The skill-authoring handoffs go to the `skill-creator` skill, if it is installed, which has the same draft / test / iterate and description-optimization loops. The routing label becomes `new skill via skill-creator:`, matching what the synthesizer template emits. Keep the four routes and the trivial-edit-done-directly rule.
+
+Why: Upstream deleted the routing list that handed edits to Cursor's skill-authoring skill; the new text only says a skill that should have fired gets its description tuned, with no skill-authoring handoff or route labels.
+
+## skills/reflect/SKILL.md [bdf8364557df] (translation)
+
+Intent: The trigger is what the user types, so it gives both forms. Preserve the skip conditions and that one-offs are not learnings.
+
+Why: Upstream deleted the trigger paragraph; the frontmatter description now says only "Use when the user says reflect.", with no `/reflect` to translate.
+
+## skills/reflect/references/divergent-reviewer.md [0acd819d8733] (translation)
+
+Intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Why: Upstream deleted the reviewer prompt files. The folded-in SKILL.md only says a finding must route to "a skill the session used", with no skill-folder paths or Task prompts to translate.
+
+## skills/reflect/references/judgment-reviewer.md [0acd819d8733] (translation)
+
+Intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Why: Upstream deleted the reviewer prompt files. The folded-in SKILL.md only says a finding must route to "a skill the session used", with no skill-folder paths or Task prompts to translate.
+
+## skills/reflect/references/tooling-reviewer.md [0acd819d8733] (translation)
+
+Intent: A skill counts as used when the transcript shows it read from a skill folder, loaded with `Skill` (how Claude Code opens a skill), or named in a `delegate_task` brief. The paths rule gives only the project folders; the user-level folders (`~/.agents/skills/`, `~/.claude/skills/`, `~/.claude/plugins/`, `~/.codex/skills/`) are the closest match for Cursor's user and plugin folders.
+
+Why: Upstream deleted the reviewer prompt files. The folded-in SKILL.md only says a finding must route to "a skill the session used", with no skill-folder paths or Task prompts to translate.
+
+## skills/reflect/references/synthesizer.md [859b2e1104e7] (translation)
+
+Intent: The new-skill route label becomes `new skill via skill-creator:`, matching reflect's SKILL.md. Keep every criterion unchanged.
+
+Why: Upstream deleted the synthesizer prompt and its criteria list; the folded-in SKILL.md keeps the criteria in prose with no `new skill via create-skill:` route label.
+
+## skills/reflect/references/synthesizer.md [12906bd834bb] (translation)
+
+Intent: The new-skill row drafts via `skill-creator` and routes as `new skill via skill-creator: <kebab-name>`, matching reflect's SKILL.md. Keep the three row shapes.
+
+Why: Upstream deleted the synthesizer prompt and its routing table; the new SKILL.md has no `create-skill` route.
+
+## skills/why/SKILL.md [1dee5fd9349d] (translation)
+
+Intent: Every spawn takes its model from its role line in the project models file, else the role's willyskills default, applied as the model-entry snippet says. Drops the rejected-slug fallbacks; the poteto-mode pointer now only lowers effort within the line's ceiling.
+
+Why: Upstream cut why to one paragraph that answers from the commit and PR record itself; it spawns no subagents, so there are no role lines or models to pick.
+
+## skills/why/SKILL.md [68051d8304d7] (translation)
+
+Intent: Every spawn is a plain `delegate_task` that keeps full tool and MCP access; never narrowing `runtimeMode` replaces "do not use readonly/Ask mode". Keeps the reason (MCP-backed investigators and citation spot-checks) and that investigators write nothing, now enforced by the brief and a `git status` check.
+
+Why: Upstream removed every why spawn (investigators and synthesizer), so there is no agent mode or readonly setting to translate.
+
+## skills/why/SKILL.md [e13a8a92d392] (translation)
+
+Intent: The available MCP servers are the MCP tools in this agent's tool list. Drops the available-tools map and the `mcps/` folder.
+
+Why: Upstream removed the MCP-listing step along with the investigator fan-out.
+
+## skills/why/SKILL.md [9aad2f123d9c] (translation)
+
+Intent: Investigators spawn as one `delegate_task` per category in a single message, each owning one MCP, with the model from the `why investigators` line, else its willyskills default.
+
+Why: Upstream removed the per-MCP investigator fan-out and the `why investigators` role (setup-pstack now names it a retired role).
+
+## skills/why/SKILL.md [9ea9cff1882e] (translation)
+
+Intent: The synthesizer takes its model from the `why synthesizer` line, else its willyskills default. The list of what it gets is unchanged.
+
+Why: Upstream removed the synthesizer spawn, the `why synthesizer` role, and the references/ epistemics and prompt files it was fed.
