@@ -67,7 +67,7 @@ T3: the brief says "Do not edit, create, commit, or push files.", and the parent
 ### isolation
 Intent: a worker that writes gets its own checkout. A worker that only reads shares the parent's.
 Cursor: `environment: "cloud"`, `environment: "local"`, `cloud_base_branch: <b>`.
-T3: a writer gets `isolation: "worktree"`, a checkout of the parent's current local commit. Uncommitted edits are not copied, so commit first or name a pushed branch. A reader gets no `isolation` and shares the checkout, with scratch copies in `/tmp`. For a base branch, the brief tells the worker to check out `<b>` first. Every child runs on this machine.
+T3: a writer gets `isolation: "worktree"`, a checkout of the parent's current local commit. Uncommitted edits are not copied, so commit scoped working-tree changes first or name a pushed branch. When the parent must inspect or apply a worktree child's edits (such as Comment Sicko), the child leaves `git status` clean before finishing (committing all edits and reporting the commit SHA, or reporting no commit when it made zero edits), and the parent inspects `git show <sha>` before cherry-picking an accepted commit into its own checkout. A reader gets no `isolation` and shares the checkout, with scratch copies in `/tmp`. For a base branch, the brief tells the worker to check out `<b>` first. Every child runs on this machine.
 
 ### background
 Intent: the parent keeps working, or ends its turn, while the child runs, and is woken when it finishes.
@@ -102,7 +102,7 @@ T3: the line's effort is a ceiling. Lower it for routine work, never raise it. N
 
 ### model-unnamed
 Intent: spawns that name no role still get a deliberate model.
-T3: "fast code model" / trivial mechanical edits → `feature, refactoring`. "Strongest judgment model" / hardest changes → `hardest tasks`. "Fast, cheap model" → `how explorer`. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
+T3: "fast code model" → `feature, refactoring`. Trivial mechanical edits → `swarm workers`. "Fast, cheap model" → `how explorer`. A reviewer or verifier "on a different model family" → rule `same-model-review`. Anything else → `judgment and prose`.
 
 ### same-model-review
 Kind: policy.
@@ -162,7 +162,7 @@ T3: `gh` (or `origin` where the skill says so), then `link_pull_request` with th
 
 ### pr-wait
 Intent: wait for CI, reviews, or comments without polling.
-T3: `watch_pull_request`, then end the turn. It wakes on a failed check, required checks passing, another person's comment or review, or a new conflict. A merge ends the watch without a wake, so pair it with a `schedule_task` heartbeat when waiting for a merge. `scripts/watch-pr` stays the source of the verdict. Call `unwatch_pull_request` before handing work back.
+T3: `watch_pull_request`, then end the turn. It wakes on a failed check, required checks passing, another person's comment or review, or a new conflict. A merge ends the watch without a wake, so pair it with a `schedule_task` heartbeat when waiting for a merge. `scripts/watch-pr/watch-pr --once` stays the source of the verdict on GitHub without sleeping or polling (and `--status-only` stays for `check` mode). Call `unwatch_pull_request` before handing work back.
 
 ## Transcripts and state
 
@@ -216,6 +216,6 @@ Anything that isn't one paragraph is a change in `changes/<name>/CHANGE.md`, app
 
 - **pstack-support-skill**: the subagent briefs and the LICENSE ship in a `pstack` support skill, since the `skills` CLI installs skill folders only.
 - **bun-gitignore**: `node_modules/` is gitignored beside `scripts/package.json`.
-- **worktree-audit-t3-chats**: a whole-file edit to upstream's script. When upstream changes the script, sync merges it with ours; a conflict is resolved from the change's intent.
+- **worktree-audit-t3-chats** and **watch-pr-once**: whole-file edits to upstream's scripts (`worktree-audit.sh` reads Claude Code and Codex transcripts instead of Cursor's; `watch-pr` adds `--once` for non-blocking wake checks). When upstream changes a script, sync merges it with ours; a conflict is resolved from the change's intent.
 
 Only `skills/` ships (`[output]` in `config.toml`). Upstream's `docs/`, `automations/`, `README.md`, and `plugin.json` are for Cursor users. `hooks.ts` holds the checks a pattern can't express: each skill's `name` must be its folder name, because the `skills` CLI names the install folder after it and Codex matches `$name` against it, and `node_modules/` must be gitignored beside each `scripts/package.json`.
