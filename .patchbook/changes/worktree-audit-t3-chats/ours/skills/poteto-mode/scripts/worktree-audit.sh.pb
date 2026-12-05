@@ -72,7 +72,9 @@ fi
 # Chat transcripts. Claude Code keeps one folder per working directory under
 # ~/.claude/projects, named after the path with every other character as "-".
 # Codex records each session's cwd in its rollout files. T3 sets CODEX_HOME for
-# its own Codex, so look in every ~/.codex* home as well.
+# its own Codex, so look in every ~/.codex* home as well. Only rollouts from
+# the last 30 days are scanned, which keeps the scan fast and still covers the
+# 4-day recent window; an older Codex chat shows as "-".
 claude_projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
 codex_rollouts=$(mktemp)
 for home in "${CODEX_HOME:-}" "$HOME"/.codex "$HOME"/.codex-*; do
@@ -118,8 +120,13 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 
 	# Most recent agent chat that ran in this worktree or below it.
 	last="-"; last_ts=0
+	# Claude Code names a session's folder after its starting directory, so a
+	# session started below the worktree is in a "<slug>-*" folder. That prefix
+	# also matches siblings such as glint-482-r37, so those count only when the
+	# transcript records a cwd inside this worktree.
 	slug=$(printf '%s' "$wt" | sed 's#[^A-Za-z0-9]#-#g')
 	for f in "$claude_projects/$slug"/*.jsonl \
+		$(for d in "$claude_projects/$slug"-*/; do [ -d "$d" ] && grep -l -F -e "\"cwd\":\"${wt}/" "$d"*.jsonl 2>/dev/null; done) \
 		$([ -s "$codex_rollouts" ] && xargs grep -l -F -e "\"cwd\":\"${wt}\"" -e "\"cwd\":\"${wt}/" < "$codex_rollouts" 2>/dev/null); do
 		[ -f "$f" ] || continue
 		ts=$(stat "${stat_fmt[@]}" "$f" 2>/dev/null | awk '{print $1}')
