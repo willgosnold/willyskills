@@ -39,3 +39,9 @@ name = "matt"
 remote = "https://github.com/mattpocock/skills.git"
 branch = "main"
 mount = "matt"
+
+[[upstream]]
+name = "janestreet"
+remote = "https://github.com/janestreet/agent_skills.git"
+branch = "master"
+mount = "janestreet"

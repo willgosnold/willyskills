@@ -49,7 +49,9 @@ export function check(outputs: ReadonlyMap<string, Uint8Array>): Problem[] {
     const parts = path.split("/");
     if (parts.length === 2 && parts[1] === "SKILL.md") {
       const m = /^name: (.*)$/m.exec(text(data));
-      if (!m || m[1]?.trim() !== parts[0])
+      // YAML may quote the name: `name: "x"` and `name: 'x'` both mean x.
+      const name = m?.[1]?.trim().replace(/^(["'])(.*)\1$/, "$2");
+      if (name !== parts[0])
         problems.push({ problem: "check", file: path,
           detail: "a skill's name must be its folder name (the skills CLI and Codex's $name use it)" });
     }

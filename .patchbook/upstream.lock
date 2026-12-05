@@ -2,6 +2,11 @@
   "version": 1,
   "upstreams": [
     {
+      "name": "janestreet",
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "tree": "ac885efd670351e2589c4ede04d75a014318d558"
+    },
+    {
       "name": "matt",
       "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
       "tree": "ed1f458ba0be4f331d22f2e4a8bd4dfb9847c7ab"
