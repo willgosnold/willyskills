@@ -1,11 +1,11 @@
 # Patchbook
 
-Every change willyskills makes to upstream pstack is recorded in `.patchbook/`, and the [patchbook](https://github.com/willgosnold/patchbook) CLI builds `skills/` from it. This file is the guide for writing and repairing those changes. Upstream is written for Cursor. willyskills ships it for agents running in T3 Code (Claude Code or Codex), so the build replaces each upstream block that needs a change with a patched version. Agents see only the result: never Cursor's names, an adapter, or a lookup table.
+Every change willyskills makes to upstream pstack is recorded in `.patchbook/`, and the [patchbook](https://github.com/willgosnold/patchbook) CLI builds `skills/` from it. This file is the guide for writing and repairing those changes. To make a new change, edit the built skill under `skills/` and commit: the pre-commit hook (or `patchbook record`) writes the entry and its intent, and you set its kind and add any reason the diff can't show. `AGENTS.md` has the steps. Write entries by hand only to repair one after a sync, or for copy and move edits, which `record` can't make. Upstream is written for Cursor. willyskills ships it for agents running in T3 Code (Claude Code or Codex), so the build replaces each upstream block that needs a change with a patched version. Agents see only the result: never Cursor's names, an adapter, or a lookup table.
 
 Most changes are block entries, one per upstream paragraph. Each entry has a kind:
 
 - **translation**: says in T3's terms what upstream says in Cursor's. The rules below define these.
-- **policy**: changes what pstack does. Its intent says why, and how to tell whether it still applies.
+- **policy**: changes what pstack does. Its intent says what the change does, plus any reason the diff can't show, such as a choice the user made.
 - **keep**: a block that matches a Cursor term but needs no change (such as the word "Task" in a heading). Its intent says why.
 
 ## Entries

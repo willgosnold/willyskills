@@ -12,7 +12,7 @@ Created in [T3 Code](https://t3.codes).
 | --- | --- |
 | `.patchbook/` | Every change to upstream, for the [patchbook](https://github.com/willgosnold/patchbook) CLI: `config.toml` (the upstreams and their mounts), `upstream.lock` (the pins), `blocks/` (paragraph edits, one file per upstream file), `changes/` (file edits and moves), `patch.md` (the rules for writing them), `hooks.ts`, `testing.md`. |
 | `models.json` | The default model for each pstack role. A project's `.agents/pstack-models.md` overrides it line by line (`/setup-pstack` writes that file). |
-| `skills/` | Build output, one folder per skill, plus a `pstack` folder holding the subagent briefs. Never edit it. |
+| `skills/` | Build output, one folder per skill, plus a `pstack` folder holding the subagent briefs. To change a skill, edit it here and commit: the pre-commit hook records the edit in `.patchbook/`. See `AGENTS.md`. |
 | `tools/update-projects.sh` | Runs `npx skills update` in every project under `~/Projects` that installed willyskills, then commits and pushes the result. |
 
 ## Use
