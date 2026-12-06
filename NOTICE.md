@@ -6,6 +6,10 @@
 
 The changes are recorded in `.patchbook/`. The patchbook's rules started from upstream's `docs/harness/claude-code.md`.
 
+## Jane Street agent skills
+
+`skills/socratic-tutor/` is an unmodified copy of `socratic-tutor/` from https://github.com/janestreet/agent_skills, by Jane Street Group, LLC, at the commit pinned in `.patchbook/upstream.lock`. MIT License. See `skills/socratic-tutor/LICENSE.md`.
+
 ## Ports
 
 The T3 mappings in `.patchbook/patch.md` drew on these ports. Both are MIT licensed.

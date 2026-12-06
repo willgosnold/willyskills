@@ -151,6 +151,8 @@
 100644 47b30b2394c88e6d8e9647fda7e10012e817ce82 show-me-your-work/SKILL.md
 100644 db220376ecb8c582a6a4f6575a8f26469603a38d show-me-your-work/references/decision-log-template.tsv
 100755 052e53b7e1090579eaec1d3d59f7a1cd2f2e452a show-me-your-work/scripts/log.sh
+100644 cb7afe58fa6a98b61f7a572e3318b98c28f91955 socratic-tutor/LICENSE.md
+100644 93bb7befeb73c41b4354175f9ef765547d4f3506 socratic-tutor/SKILL.md
 100644 a39fdae3c2f7247c5778ad5e6079cd6e52225e17 statechart/SKILL.md
 100644 e7174ac7f68659caa1a0934010e4185d2f8af257 statechart/references/render.md
 100644 c2658d7d1b31848c3b71960543cb0368e56cd4c7 statechart/scripts/.gitignore
