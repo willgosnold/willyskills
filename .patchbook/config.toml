@@ -45,3 +45,9 @@ name = "janestreet"
 remote = "https://github.com/janestreet/agent_skills.git"
 branch = "master"
 mount = "janestreet"
+
+[[upstream]]
+name = "tstack"
+remote = "https://github.com/t3dotgg/tstack.git"
+branch = "main"
+mount = "tstack"
