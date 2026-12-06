@@ -8,11 +8,11 @@ By <change>, we will <increase/decrease> <primary metric> among <trigger populat
 Trigger condition: <event, logged in both arms>
 
 ## Metrics
-| Role | Metric | Type | Definition (per unit, window) | Harm direction |
-| --- | --- | --- | --- | --- |
-| Primary | | | | n/a |
-| Secondary | | | | n/a |
-| Guardrail | | | | up / down |
+| Role | Metric | Type | Definition (per unit, window) | Harm direction | Margin |
+| --- | --- | --- | --- | --- | --- |
+| Primary | | | | n/a | n/a |
+| Secondary | | | | n/a | n/a |
+| Guardrail | | | | up / down | |
 
 Segments. Always reported: <…>. Must not break: <…>. Exploratory: <…>.
 

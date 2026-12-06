@@ -1,6 +1,6 @@
 # ab-testing-skills
 
-intent: Adds our own A/B testing skills, condensed from the private abmarks wiki at 34938da with no upstream behind them. Two playbooks, design-ab-test and analyse-ab-test, compose seven step skills covering hypotheses and metrics, design choice, sample size, pre-launch checks, trust checks, estimation, and the ship decision, and a pre-registration plan template supports them. Every deterministic calculation is a uv script rather than prose, at the user's request, and nothing syncs these skills, so they must be updated by hand when the wiki changes.
+intent: Adds our own A/B testing skills, condensed from the private abmarks wiki at 34938da with no upstream behind them: two playbooks, design-ab-test and analyse-ab-test, that compose seven step skills covering hypotheses and metrics, design choice, sample size and variance reduction, pre-launch checks, trust checks, effect estimation, and the ship decision, supported by a pre-registration plan template. Every deterministic calculation is a uv script rather than prose, at the user's request, and because nothing syncs these skills, they must be updated by hand when the wiki changes.
 
 edits:
 - add skills/ab-choose-design/SKILL.md

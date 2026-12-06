@@ -38,9 +38,24 @@ else:
 rho_plan = max(0.0, a.rho - 0.05) if a.rho else 0.0
 var_adj = var * (1 - rho_plan**2)
 deff = 1 + (a.cluster_size - 1) * a.icc if a.icc is not None and a.cluster_size else 1.0
-z = norm.ppf(1 - a.alpha / (1 if a.one_sided else 2)) + norm.ppf(a.power)
+inflate = (1 - rho_plan**2) * deff
+za = norm.ppf(1 - a.alpha / (1 if a.one_sided else 2))
+zb = norm.ppf(a.power)
+z = za + zb
 q = a.treat_share if a.arms == 2 else 0.5
 daily = a.daily_units * a.traffic_share if a.daily_units else None
+
+
+def n_pair_for(delta):
+    """Units in one treatment-vs-control comparison needed to detect delta."""
+    if a.baseline is None:
+        return z**2 * var * inflate / (q * (1 - q) * delta**2)
+    pc, pt = base, base + delta  # proportions: pooled variance under H0, unpooled under H1
+    pbar = (1 - q) * pc + q * pt
+    v0 = pbar * (1 - pbar) * (1 / (1 - q) + 1 / q)
+    v1 = pc * (1 - pc) / (1 - q) + pt * (1 - pt) / q
+    return inflate * (za * math.sqrt(v0) + zb * math.sqrt(v1)) ** 2 / delta**2
+
 
 out = {"variance": var, "rho_plan": rho_plan, "variance_adjusted": var_adj, "deff": deff, "z_sum": z}
 notes = []
@@ -50,7 +65,11 @@ if a.days is not None:
         p.error("--days needs --daily-units")
     total = a.days * daily
     n_pair = total * (1 if a.arms == 2 else 2 / a.arms)  # units in one treatment-vs-control comparison
-    delta = z * math.sqrt(var_adj * deff / (q * (1 - q) * n_pair))
+    lo, hi = 1e-12, (1 - base - 1e-9) if a.baseline is not None else 1e12
+    for _ in range(200):  # n_pair_for falls as delta grows: bisect for the delta this traffic detects
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if n_pair_for(mid) > n_pair else (lo, mid)
+    delta = hi
     out.update(days=a.days, n_total=total, detectable_mde_abs=delta)
     if base:
         out["detectable_mde_rel"] = delta / base
@@ -63,7 +82,7 @@ else:
         delta = a.mde * base
     else:
         delta = a.mde
-    n_pair = z**2 * var_adj * deff / (q * (1 - q) * delta**2)
+    n_pair = n_pair_for(delta)
     if a.arms == 2:
         arms = {"control": math.ceil((1 - q) * n_pair), "treatment": math.ceil(q * n_pair)}
         total = sum(arms.values())

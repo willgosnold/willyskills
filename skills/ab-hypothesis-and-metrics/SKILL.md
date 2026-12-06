@@ -17,7 +17,7 @@ Each part must be concrete: one change someone else could build, a metric you ca
 | --- | --- |
 | Primary | Exactly one, the metric the change moves most directly. It alone decides the ship call. |
 | Secondary | Explains the mechanism. |
-| Guardrail | Must not get worse. Find them by asking what could rise while hurting the business: latency (p50, p95), errors, crashes, unsubscribes, refunds, support tickets, effect by segment. Record each one's harm direction, up or down. |
+| Guardrail | Must not get worse. Find them by asking what could rise while hurting the business: latency (p50, p95), errors, crashes, unsubscribes, refunds, support tickets, effect by segment. Record each one's harm direction (up or down) and its margin, the largest harm you would accept. Without a margin, an underpowered guardrail passes. |
 
 Leave out any metric with no causal path from the change.
 

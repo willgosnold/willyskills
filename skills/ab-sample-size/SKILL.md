@@ -14,6 +14,7 @@ Use the last 4 to 8 weeks of the exact metric definition, summed per randomisati
 ```sh
 uv run <skill dir>/scripts/inputs.py hist.parquet --metric revenue --unit user_id \
   --pre revenue_prev_period --winsorize 0.99 [--cluster team_id]
+uv run <skill dir>/scripts/inputs.py hist.parquet --ratio revenue orders --unit user_id
 ```
 
 ## 2. Choose variance reduction

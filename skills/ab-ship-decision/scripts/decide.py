@@ -13,7 +13,8 @@ p.add_argument("--mde", type=float, required=True, help="pre-registered MDE, in 
 p.add_argument("--relative", action="store_true", help="--mde is relative: compare the relative CI")
 p.add_argument("--lower-is-better", action="store_true", help="the primary improves when it falls")
 p.add_argument("--trust", nargs="*", default=[], help="trust.py JSON outputs")
-p.add_argument("--guardrail", nargs="*", default=[], metavar="FILE:up|down", help="estimate JSON and the direction that is harm")
+p.add_argument("--guardrail", nargs="*", default=[], metavar="FILE:up|down[:MARGIN]",
+               help="estimate JSON, the direction that is harm, and an optional non-inferiority margin in the metric's units")
 p.add_argument("--secondary", nargs="*", default=[], help="estimate JSON outputs for secondary metrics")
 p.add_argument("--fdr", type=float, default=0.05)
 a = p.parse_args()
@@ -28,14 +29,24 @@ def fmt(x):
     return f"{x:.4g}"
 
 
+BLOCKING = {"covariate_imbalance"}  # estimate.py flags that make the data untrustworthy
+
 out = {"reasons": []}
-bad = [t for t in map(load, a.trust) if not t.get("ok", False)]
+pr = load(a.primary)
+guard_specs = []
+for g in a.guardrail:
+    path, harm, *margin = g.split(":")
+    if harm not in ("up", "down") or len(margin) > 1:
+        p.error(f"guardrail {g!r} must be FILE:up|down[:MARGIN]")
+    guard_specs.append((load(path), harm, float(margin[0]) if margin else None))
+estimates = [pr] + [r for r, _, _ in guard_specs] + [load(s) for s in a.secondary]
+bad = [t.get("action", t["check"]) for t in map(load, a.trust) if not t.get("ok", False)]
+bad += [f"{e['metric']}: {f}" for e in estimates for f in e.get("flags", []) if f in BLOCKING]
 if bad:
-    out.update(verdict="invalid", reasons=[t.get("action", t["check"]) for t in bad])
+    out.update(verdict="invalid", reasons=bad)
     print(json.dumps(out, indent=2))
     raise SystemExit
 
-pr = load(a.primary)
 key, cikey = ("relative", "relative_ci") if a.relative else ("diff", "ci")
 est, (lo, hi) = pr[key], pr[cikey]
 sign = -1 if a.lower_is_better else 1
@@ -58,21 +69,27 @@ else:
     verdict = "stop_no_meaningful_effect"
 
 guards = []
-for g in a.guardrail:
-    path, _, harm = g.rpartition(":")
-    if harm not in ("up", "down"):
-        p.error(f"guardrail {g!r} needs :up or :down")
-    r = load(path)
+for r, harm, margin in guard_specs:
     glo, ghi = r["ci"]
+    worst = ghi if harm == "up" else -glo  # harm-side CI bound, as a positive number when harmful
     harmed = glo > 0 if harm == "up" else ghi < 0
-    leaning = (r["diff"] > 0) == (harm == "up")
-    guards.append({"metric": r["metric"], "diff": r["diff"], "ci": r["ci"], "p": r["p"],
-                   "status": "harmed" if harmed else "leaning_harm" if leaning else "ok"})
-if verdict == "ship" and any(g["status"] == "harmed" for g in guards):
+    if harmed:
+        status = "harmed"
+    elif margin is not None and worst >= abs(margin):
+        status = "not_shown_safe"  # non-inferiority fails: harm up to the CI bound is still plausible
+    elif (r["diff"] > 0) == (harm == "up"):
+        status = "leaning_harm"
+    else:
+        status = "ok"
+    guards.append({"metric": r["metric"], "diff": r["diff"], "ci": r["ci"], "p": r["p"], "margin": margin, "status": status})
+if verdict == "ship" and any(g["status"] in ("harmed", "not_shown_safe") for g in guards):
     verdict = "blocked_by_guardrail"
-    out["reasons"].append("a guardrail degraded significantly: ship only if its owner accepts the trade-off")
+    out["reasons"].append("a guardrail degraded significantly or could not be shown within its margin: "
+                          "ship only if its owner accepts the trade-off")
+if any(g["status"] == "leaning_harm" and g["margin"] is None for g in guards):
+    out["reasons"].append("a guardrail without a margin leans toward harm: without a margin, an underpowered guardrail passes")
 
-secs = [load(s) for s in a.secondary]
+secs = estimates[1 + len(guard_specs):]
 tested = [(i, s["p"]) for i, s in enumerate(secs) if s.get("p") is not None]
 order = sorted(tested, key=lambda t: t[1])
 k = len(order)

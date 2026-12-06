@@ -26,7 +26,7 @@ $E --metric converted --by platform                       # per segment, BH-adju
 | Cluster-randomised | `--metric --cluster` |
 
 - Pass only the adjustments and `--alpha` from the plan.
-- Resolve each warning in `notes` before using the number, or report it next to the number.
+- Resolve each warning in `notes` before using the number, or report it next to the number. `decide.py` stops on the blocking codes in `flags`.
 - When `variance_reduction` falls well short of the planned ρ², report it.
 - Check for novelty with `--by` on a days-since-first-exposure bucket, or on new versus returning users. An effect that fades over time is novelty. An effect that grows over time is change aversion wearing off.
 - With more than two arms, run once per `--treatment`.

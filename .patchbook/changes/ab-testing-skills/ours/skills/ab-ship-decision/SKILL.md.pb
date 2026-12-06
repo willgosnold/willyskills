@@ -8,11 +8,11 @@ description: Decide whether to ship a tested change from its primary metric's CI
 ```sh
 uv run <skill dir>/scripts/decide.py --primary primary.json --mde 0.5 [--relative] [--lower-is-better] \
   --trust srm.json balance.json \
-  --guardrail latency.json:up refunds.json:up revenue.json:down \
+  --guardrail latency.json:up:20 refunds.json:up:0.002 revenue.json:down:0.5 \
   --secondary aov.json items.json
 ```
 
-Take the MDE from the plan. Report `verdict` and `reasons` as the script prints them. A `blocked_by_guardrail` result needs the guardrail owner to accept the trade-off before shipping.
+Take the MDE and each guardrail's margin from the plan. Report `verdict` and `reasons` as the script prints them. A blocking flag from `estimate.py` makes the verdict `invalid`. A `blocked_by_guardrail` result means a guardrail got significantly worse or couldn't be shown within its margin, and it needs the guardrail owner to accept the trade-off before shipping.
 
 Before signing off:
 

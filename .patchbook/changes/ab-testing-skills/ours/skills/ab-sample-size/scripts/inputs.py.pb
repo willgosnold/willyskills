@@ -13,7 +13,9 @@ import pandas as pd
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("file", help="CSV or Parquet of historical data")
-p.add_argument("--metric", required=True, help="metric column, over a window as long as the planned test")
+m = p.add_mutually_exclusive_group(required=True)
+m.add_argument("--metric", help="metric column, over a window as long as the planned test")
+m.add_argument("--ratio", nargs=2, metavar=("NUM", "DEN"), help="ratio metric: reports the ratio and its per-unit SD for sample_size.py")
 p.add_argument("--unit", help="randomisation-unit column; rows are summed per unit first")
 p.add_argument("--pre", help="pre-period covariate column (same metric, earlier window) for CUPED")
 p.add_argument("--winsorize", type=float, help="cap quantile to evaluate, e.g. 0.99")
@@ -22,11 +24,18 @@ a = p.parse_args()
 
 df = pd.read_parquet(a.file) if a.file.endswith((".parquet", ".pq")) else pd.read_csv(a.file)
 if a.unit:
-    agg = {c: "sum" for c in [a.metric, a.pre] if c}
+    agg = {c: "sum" for c in [a.metric, a.pre, *(a.ratio or [])] if c}
     if a.cluster:
         agg[a.cluster] = "first"
     df = df.groupby(a.unit, as_index=False).agg(agg)
 
+if a.ratio:
+    num, den = (df[c].astype(float).to_numpy() for c in a.ratio)
+    r = num.sum() / den.sum()
+    lin = (num - r * den) / den.mean()  # delta-method linearisation: Var(ratio) ~ Var(lin) / n
+    print(json.dumps({"n": len(num), "mean": r, "sd": lin.std(ddof=1), "ratio": True,
+                      "denominator_mean": den.mean(), "note": "pass mean and sd to sample_size.py --mean --sd"}, indent=2, default=float))
+    raise SystemExit
 y = df[a.metric].astype(float).to_numpy()
 binary = set(np.unique(y)) <= {0.0, 1.0}
 out = {"n": len(y), "mean": y.mean(), "sd": y.std(ddof=1), "binary": binary}

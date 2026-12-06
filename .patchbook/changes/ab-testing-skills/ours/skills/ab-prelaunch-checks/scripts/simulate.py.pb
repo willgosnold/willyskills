@@ -32,6 +32,17 @@ def cap(v):
     return np.minimum(v, np.quantile(v, a.winsorize)) if a.winsorize else v
 
 
+def ratio_var(x, y):
+    n, mx, my = len(x), x.mean(), y.mean()
+    cxy = np.cov(x, y, ddof=1)[0, 1] / n
+    return x.var(ddof=1) / n / my**2 + mx**2 * y.var(ddof=1) / n / my**4 - 2 * mx * cxy / my**3
+
+
+def delta_p(xt, yt, xc, yc):
+    d = xt.sum() / yt.sum() - xc.sum() / yc.sum()
+    return 2 * stats.norm.sf(abs(d) / np.sqrt(ratio_var(xt, yt) + ratio_var(xc, yc)))
+
+
 def welch_p(t, c):
     return stats.ttest_ind(t, c, equal_var=False).pvalue
 
@@ -47,13 +58,12 @@ if a.mode == "aa":
     for i in range(a.runs):
         idx = rng.permutation(n)
         t, c = idx[: n // 2], idx[n // 2 :]
-        if a.ratio:  # linearisation: same p as the delta method
-            k = num[c].sum() / den[c].sum()
-            ps[i] = welch_p(num[t] - k * den[t], num[c] - k * den[c])
+        if a.ratio:
+            ps[i] = delta_p(num[t], den[t], num[c], den[c])
         else:
             ps[i] = welch_p(y[t], y[c])
     fpr = float((ps < a.alpha).mean())
-    se = (fpr * (1 - fpr) / a.runs) ** 0.5 or (a.alpha * (1 - a.alpha) / a.runs) ** 0.5
+    se = (a.alpha * (1 - a.alpha) / a.runs) ** 0.5  # SE of the false-positive rate if the system is healthy
     ks = float(stats.kstest(ps, "uniform").pvalue)
     high = float((ps > 1 - a.alpha).mean())
     if ks <= 0.05 or abs(fpr - a.alpha) > 2 * se:

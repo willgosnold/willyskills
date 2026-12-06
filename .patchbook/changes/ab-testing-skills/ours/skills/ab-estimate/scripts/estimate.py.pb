@@ -53,7 +53,15 @@ if treat is None or (a.treatment is None and len(arms) > 2):
 df = df[df[a.arm].isin([a.control, treat])].copy()
 df["_T"] = (df[a.arm] == treat).astype(int)
 crit = stats.norm.ppf(1 - a.alpha / 2)
-notes = []
+notes, flags = [], []
+BCA_MAX_N = 20000  # BCa's jackknife is O(n^2); above this per arm use percentile intervals
+
+
+def flag(code, message):
+    """Record a warning; decide.py stops on the codes in its BLOCKING set."""
+    if code not in flags:
+        flags.append(code)
+    notes.append(message)
 
 
 def rel(diff, mt, mc, vt, vc):
@@ -105,24 +113,26 @@ def ratio(d):
     out["numerator_per_unit"] = welch(t[num].to_numpy(float), c[num].to_numpy(float))
     out["denominator_per_unit"] = welch(t[den].to_numpy(float), c[den].to_numpy(float))
     if out["denominator_per_unit"]["p"] < a.alpha:
-        notes.append("denominator moved: read the ratio with its numerator and denominator, not alone")
+        flag("denominator_moved", "denominator moved: read the ratio with its numerator and denominator, not alone")
     return out
 
 
 def quantile(yt, yc):
     q = a.quantile
     stat = lambda t, c, axis=-1: np.quantile(t, q, axis=axis) - np.quantile(c, q, axis=axis)
-    res = stats.bootstrap((yt, yc), stat, method="BCa", n_resamples=a.resamples, confidence_level=1 - a.alpha,
+    method = "BCa" if max(len(yt), len(yc)) <= BCA_MAX_N else "percentile"
+    res = stats.bootstrap((yt, yc), stat, method=method, n_resamples=a.resamples, confidence_level=1 - a.alpha,
                           batch=100, rng=np.random.default_rng(a.seed))
     qt, qc = np.quantile(yt, q), np.quantile(yc, q)
     lo, hi = res.confidence_interval
-    return dict(method=f"bootstrap_bca_q{q}", control_value=qc, treatment_value=qt, diff=qt - qc,
+    return dict(method=f"bootstrap_{method.lower()}_q{q}", control_value=qc, treatment_value=qt, diff=qt - qc,
                 se=res.standard_error, ci=[lo, hi], p=None, relative=(qt - qc) / qc,
                 relative_ci=[lo / qc, hi / qc], resamples=a.resamples, seed=a.seed)
 
 
 def adjusted(d, y):
     x = d[a.covariate].astype(float)
+    miss = x.isna().to_numpy().astype(float)
     x = x.fillna(x.mean())  # new units: adjustment term 0, same rule in both arms
     if a.covariate_cap is not None:
         x = np.minimum(x, a.covariate_cap)
@@ -133,29 +143,36 @@ def adjusted(d, y):
     rho = np.corrcoef(x, y)[0, 1]
     imb = stats.ttest_ind(x[T == 1], x[T == 0], equal_var=False).pvalue
     if imb < 0.001:
-        notes.append(f"covariate imbalanced between arms (p={imb:.2g}): suspect randomisation before trusting any adjustment")
+        flag("covariate_imbalance", f"covariate imbalanced between arms (p={imb:.2g}): suspect randomisation before trusting any result")
     if a.cuped:
-        theta = np.cov(y, x, ddof=1)[0, 1] / x.var(ddof=1)
+        yw, xw = y.copy(), x.copy()  # pooled within-arm slope: demean by arm so the effect can't leak into theta
+        for arm in (0, 1):
+            yw[T == arm] -= y[T == arm].mean()
+            xw[T == arm] -= x[T == arm].mean()
+        theta = (yw @ xw) / (xw @ xw)
         ya = y - theta * (x - x.mean())
         out = welch(ya[T == 1], ya[T == 0])
         out.update(method="cuped_welch", theta=theta)
         raw_c = y[T == 0].mean()
     else:
         import statsmodels.api as sm
-        xd = x - x.mean()
-        fit = sm.OLS(y, sm.add_constant(np.column_stack([T, xd, T * xd]))).fit(cov_type="HC2")
+        cols = [x - x.mean()]
+        if miss.any() and not miss.all():  # missingness indicator as a second covariate
+            cols.append(miss - miss.mean())
+        Z = np.column_stack(cols)
+        fit = sm.OLS(y, sm.add_constant(np.column_stack([T, Z, T[:, None] * Z]))).fit(cov_type="HC2")
         d_, se = fit.params[1], fit.bse[1]
         raw_c = y[T == 0].mean()
         r = d_ / raw_c
         out = dict(method="lin_regression_hc2", control_value=raw_c, treatment_value=raw_c + d_, diff=d_, se=se,
                    ci=[d_ - crit * se, d_ + crit * se], p=fit.pvalues[1], relative=r,
                    relative_ci=[(d_ - crit * se) / raw_c, (d_ + crit * se) / raw_c],
-                   slopes={"control": fit.params[2], "treatment": fit.params[2] + fit.params[3]})
+                   slopes={"control": fit.params[2], "treatment": fit.params[2] + fit.params[2 + Z.shape[1]]})
     raw = welch(y[T == 1], y[T == 0])
-    out.update(rho=rho, unadjusted={"diff": raw["diff"], "se": raw["se"]}, variance_reduction=1 - (out["se"] / raw["se"]) ** 2)
+    out.update(rho=rho, missing_covariate_share=float(miss.mean()), unadjusted={"diff": raw["diff"], "se": raw["se"]}, variance_reduction=1 - (out["se"] / raw["se"]) ** 2)
     out["control_value"] = raw_c
     if abs(out["diff"] - raw["diff"]) > 2 * raw["se"]:
-        notes.append("adjusted estimate far from unadjusted: check the covariate is pre-period and leak-free")
+        flag("adjustment_shift", "adjusted estimate far from unadjusted: check the covariate is pre-period and leak-free")
     return out
 
 
@@ -175,9 +192,9 @@ def cluster(d, y):
     out["mixed_effects"] = {"diff": mix.params["_T"], "se": mix.bse["_T"], "p": mix.pvalues["_T"]}
     sig = {name: v["p"] < a.alpha for name, v in [("means", out), ("robust", out["cluster_robust_ols"]), ("mixed", out["mixed_effects"])]}
     if len(set(sig.values())) > 1:
-        notes.append(f"cluster methods disagree on significance {sig}: trust mixed_effects")
+        flag("cluster_methods_disagree", f"cluster methods disagree on significance {sig}: trust mixed_effects")
     if min(k.values()) < 30:
-        notes.append("fewer than 30 clusters per arm: cluster-robust SEs are biased; prefer cluster means or mixed effects")
+        flag("few_clusters", "fewer than 30 clusters per arm: cluster-robust SEs are biased; prefer cluster means or mixed effects")
     return out
 
 
@@ -238,6 +255,6 @@ if a.by:
     notes.append("segment effects are for explanation and follow-ups; never a ship reason unless pre-registered as must-not-break")
 else:
     result = {**head, **analyse(df)}
-result["notes"] = notes
+result["notes"], result["flags"] = notes, flags
 json.dump(result, sys.stdout, indent=2, default=lambda o: o.item() if hasattr(o, "item") else float(o))
 print()
