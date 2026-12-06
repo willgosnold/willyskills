@@ -1,0 +1,84 @@
+=== entry a41a4e0839d9
+kind: policy
+intent: willyskills ships neither tstack's file-pr nor its babysit-pr, so the steps that call them use what does ship. Filing follows poteto-mode's opening-a-pr playbook, whose `## Verification` section carries the proof. Babysitting follows poteto-mode's babysit playbook in drive mode, and because that playbook stops at a conflict, the step says this grant covers the rebase and `--force-with-lease` push. Steps 1, 2, 3, 6, and 7 are upstream's. Drop this entry if those tstack skills ship.
+--- upstream
+1. **Finish the change.** Complete the goal from the user's request with the
+   smallest change that works. Fix the case that happened, not every case
+   that could. If you are on the default branch, create a branch first.
+2. **Prove it.** Get proof for every change you made. See "Proof".
+3. **Get feedback.** Use the `sol-loop` skill to verify changes.
+4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
+   branch first. Include a brief Verification note showing how you proved the
+   change (`Tests kept: none` is fine when no permanent test cleared the bar).
+5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
+   failures. Get proof for each fix before you push it.
+6. **Merge** when the merge gate passes.
+7. **Report** in your final message: the PR link, the merge commit, your proof,
+   and each decision you made for the user.
+--- patched
+1. **Finish the change.** Complete the goal from the user's request with the
+   smallest change that works. Fix the case that happened, not every case
+   that could. If you are on the default branch, create a branch first.
+2. **Prove it.** Get proof for every change you made. See "Proof".
+3. **Get feedback.** Use the `sol-loop` skill to verify changes.
+4. **File the PR** per the poteto-mode skill's opening-a-pr playbook
+   (`../poteto-mode/playbooks/opening-a-pr.md`). Rebase onto the latest
+   default branch first. Its `## Verification` section shows how you proved
+   the change (`Tests kept: none` is fine when no permanent test cleared the
+   bar).
+5. **Babysit the PR** per the poteto-mode skill's babysit playbook
+   (`../poteto-mode/playbooks/babysit.md`) in `drive` mode. Fix real findings
+   and CI failures. Get proof for each fix before you push it. This grant
+   covers the rebase that playbook leaves to the owner: when the branch
+   conflicts or falls behind, rebase it onto the default branch, prove the
+   change again, and push with `--force-with-lease`.
+6. **Merge** when the merge gate passes.
+7. **Report** in your final message: the PR link, the merge commit, your proof,
+   and each decision you made for the user.
+
+=== entry 51c802bceab3
+kind: policy
+rules: pr-wait
+intent: The wait follows poteto-mode's babysit playbook, since tstack's babysit-pr and its pr-wait script do not ship: watch_pull_request plus a schedule_task heartbeat, because a merge ends the watch without a wake. Stopping early removes both. Keep the rule that ending the turn while anything is pending stops the work. Drop this entry if tstack's babysit-pr ships.
+--- upstream
+Stay active from step 1 to step 7. If you end your turn while checks or bots are
+pending, the work stops, because nobody will prompt you again. Wait with the
+watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
+Code that is `watch_pull_request`. If you stop before the merge, call
+`unwatch_pull_request` first.
+--- patched
+Stay active from step 1 to step 7. If you end your turn while checks or bots are
+pending, the work stops, because nobody will prompt you again. Wait the way the
+babysit playbook says, with `watch_pull_request` and a `schedule_task`
+heartbeat, so something wakes you when the PR changes or merges. If you stop
+before the merge, call `unwatch_pull_request` and `delete_scheduled_task` first.
+
+=== entry 030ba188dde7
+kind: policy
+intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the work safe (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet) and drops the watch and heartbeat so the thread shows as waiting. An answer that changes the code sends the run back through proof and review. Keep the question tool as the first choice and the PR open and unmerged while waiting. The user chose resuming after an answer over upstream's stop-and-leave-it, so this applies whenever the fallback runs, not only while AskUserQuestion is denied.
+--- upstream
+If no question tool is available, or the tool returns no answer, take the safe
+path: leave the PR open and unmerged, and start your final message with the
+question.
+--- patched
+If no question tool is available, or the tool returns no answer, ask in plain
+text. First leave the work safe: any PR open and unmerged, your branch pushed, nothing
+half-applied. Call `unwatch_pull_request` and `delete_scheduled_task` so the
+thread shows that it is waiting. Then make the question your whole final
+message, in this shape:
+
+```markdown
+**Waiting on you:** <the question, in one line>
+
+- **PR:** <link> (head `<sha>`), or the branch and head before a PR exists
+- **Blocked by:** <what stops you, and what you tried>
+- **Options:**
+  1. <option> (recommended): <what happens next>
+  2. <option>: <what happens next>
+- **Reply** with a number, or tell me what to do instead.
+```
+
+The user's answer is the confirmation. The grant above still holds, so carry
+out the answer and continue the steps from where you stopped through merge and
+report. If the answer changes the code, prove and review the change again
+(steps 2 and 3) before you continue.

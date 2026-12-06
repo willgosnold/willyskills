@@ -1,0 +1,13 @@
+=== entry 101460e68644
+kind: policy
+intent: willyskills ships neither file-pr nor babysit-pr, so filing and babysitting follow poteto-mode's opening-a-pr and babysit playbooks. Keep babysitting past creation, leaving-pr-comments for replies, and touching the original PR only when authorized. Drop this entry if those tstack skills ship.
+--- upstream
+When the requested finish includes a PR, use `file-pr` to file or update it,
+then `babysit-pr` rather than stopping at creation. Use `leaving-pr-comments`
+for replies. Merge or close the original PR only when authorized.
+--- patched
+When the requested finish includes a PR, file or update it per the poteto-mode
+skill's opening-a-pr playbook (`../poteto-mode/playbooks/opening-a-pr.md`),
+then babysit it per its babysit playbook (`../poteto-mode/playbooks/babysit.md`)
+rather than stopping at creation. Use `leaving-pr-comments` for replies. Merge
+or close the original PR only when authorized.

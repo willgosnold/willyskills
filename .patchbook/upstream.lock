@@ -15,6 +15,11 @@
       "name": "pstack",
       "commit": "a19705b938adff9da71d626b13e8c7901370f8ef",
       "tree": "defc4895e1ba72b7192d051a9560ee9d0c6ad363"
+    },
+    {
+      "name": "tstack",
+      "commit": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+      "tree": "b8b7d436381a00391a401562e230138dee5ed598"
     }
   ]
 }

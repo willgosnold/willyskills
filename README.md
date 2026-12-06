@@ -4,7 +4,7 @@
 
 Created in [T3 Code](https://t3.codes).
 
-[pstack](https://github.com/cursor/plugins/tree/main/pstack), Lauren Tan's skills for Cursor, rewritten for Claude Code and Codex running in T3 Code. The build replaces each upstream paragraph that uses Cursor's names with one that uses T3's, so agents read only the finished skills. Every change, and the intent behind it, is recorded in `patchbook/`.
+[pstack](https://github.com/cursor/plugins/tree/main/pstack), Lauren Tan's skills for Cursor, rewritten for Claude Code and Codex running in T3 Code. The build replaces each upstream paragraph that uses Cursor's names with one that uses T3's, so agents read only the finished skills. Every change, and the intent behind it, is recorded in `patchbook/`. It also ships some of [Matt Pocock's skills](https://github.com/mattpocock/skills), [Theo Browne's tstack](https://github.com/t3dotgg/tstack) (full-send, full-stop, leaving-pr-comments, modernize, sol-loop, takeover), and [Jane Street's socratic-tutor](https://github.com/janestreet/agent_skills).
 
 ## Layout
 

@@ -28,6 +28,12 @@
 100644 310b16e0b7147a1f566921273829574c11e02b39 domain-modeling/SKILL.md
 100644 7f1522d2f11506ee205275ab7c282aa52366ecf6 domain-modeling/agents/openai.yaml
 100644 362221a3362943b2cd94b8c74f27623fd8d4cf8f figure-it-out/SKILL.md
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 full-send/LICENSE
+100644 18d94ecc3f3290949befa341c41960bb0f5375f2 full-send/SKILL.md
+100644 93a19aae4e566b531b95b7aed37df7c3d5c8313e full-send/agents/openai.yaml
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 full-stop/LICENSE
+100644 ce0b06130bcea547fc166055a3382cf08ed84981 full-stop/SKILL.md
+100644 fe4b5e7605ef9f69690fcaee2018b593de734a30 full-stop/agents/openai.yaml
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 grill-me/LICENSE
 100644 16863dc6ccfc9d38a5a5219d33ab6b1b9a99f41b grill-me/SKILL.md
 100644 4d6fb0c746c5d21364dce5d0cf8c51eab9712e7b grill-me/agents/openai.yaml
@@ -45,6 +51,9 @@
 100644 6652868f628174637dab7dff630cd320326e268e interrogate/SKILL.md
 100644 7fabadaddc1c39d45ba3fa56334366e7f92b18f3 ketchup-video/SKILL.md
 100644 184ddc145086f10ae4eefd48f79524af2fcc0701 ketchup/SKILL.md
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 leaving-pr-comments/LICENSE
+100644 f3caed6ee01270cb15be17c113c034545c20aba3 leaving-pr-comments/SKILL.md
+100644 aea24ef867ffc43b64141740dc1a0e2afd74e17c leaving-pr-comments/agents/openai.yaml
 100644 8346e37cf3988ad52b86583c611fa6de3cde4bd3 maintain-formal-verification-skill/SKILL.md
 100644 a9257bfd97ea94db4fcf8a490e8f9fd5b716c6c0 maintain-verification-skill/SKILL.md
 100644 cb5934e0b224c725eef6f35645285d72cbbb0d2f make-bot-ui/SKILL.md
@@ -53,6 +62,9 @@
 100644 651b838a7663e027b1b8884491e867f26bb9a021 matt-tdd/agents/openai.yaml
 100644 71cbfee674d93244ce81d1830b930ca9a69200bd matt-tdd/mocking.md
 100644 7ab86479f925a1f9e8ba680af33cb3b12e015381 matt-tdd/tests.md
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 modernize/LICENSE
+100644 3ace16d4629f936a83a2ec359ac5dc7b0bf318c0 modernize/SKILL.md
+100644 c2e52704b2365490c491fdb023baec20aa7e9d36 modernize/agents/openai.yaml
 100644 40dc491aa967bc501adc671c2821e8a61da98d79 no-comments/SKILL.md
 100644 a7e286ebb7b9afb6f068974e84211482a1cbd556 no-prose/SKILL.md
 100644 c875df5e824d4c4426b64d1f3d49410ebf636269 poteto-help/SKILL.md
@@ -63,14 +75,14 @@
 100644 83ef6a99c5bd18ae5383203333ffc34882e63e94 poteto-mode/playbooks/autonomous-run.md
 100644 1feed1df8d202d923b9a05a57042ce0df10ce00e poteto-mode/playbooks/autopilot-full.md
 100644 2cca41205ce59089b2a61f9691e0f46c572a0e04 poteto-mode/playbooks/autopilot-stack.md
-100644 12600d9d6c18e36c9146685f6dd204d7586508d2 poteto-mode/playbooks/babysit.md
+100644 3f0a1939e052d55004f5358b5a76c1855e46a4f0 poteto-mode/playbooks/babysit.md
 100644 84205e74a639d9e461ed4a52e6ad6fa9018d466b poteto-mode/playbooks/bug-fix.md
 100644 9ae12eb92b6bdaa76443c56260d0c85849ef3908 poteto-mode/playbooks/eval.md
 100644 2dd9b51a2227d8636a9da5e2f9ebec6b6aad556f poteto-mode/playbooks/feature.md
 100644 691a33f6c7155f178f21ba2143298aca00837cf1 poteto-mode/playbooks/hillclimb.md
 100644 854d56f69388e24d0d9262cb6b545e1484873ca1 poteto-mode/playbooks/investigation.md
 100644 8ddcfc7aec9ab5fc5962b1037d58880e09ca7307 poteto-mode/playbooks/multi-phase-plan.md
-100644 32e7d661faa2ef630fef795c971f54a019de7d40 poteto-mode/playbooks/opening-a-pr.md
+100644 93b80a056b6df9d48b193c6be3d58d1ef6d40b9a poteto-mode/playbooks/opening-a-pr.md
 100644 9d1c5f8303976fff40de099f7f28185909430c11 poteto-mode/playbooks/pause-safely.md
 100644 144023ef1d28b8a14269c4ba29127d8dca7f569b poteto-mode/playbooks/perf-issue.md
 100644 18bedc7e9249d180f9198d5b4b13e3817d41d281 poteto-mode/playbooks/prototype.md
@@ -153,6 +165,8 @@
 100755 052e53b7e1090579eaec1d3d59f7a1cd2f2e452a show-me-your-work/scripts/log.sh
 100644 cb7afe58fa6a98b61f7a572e3318b98c28f91955 socratic-tutor/LICENSE.md
 100644 93bb7befeb73c41b4354175f9ef765547d4f3506 socratic-tutor/SKILL.md
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 sol-loop/LICENSE
+100644 dd77915ae8845e3313a09d66d79ad8161a0a9049 sol-loop/SKILL.md
 100644 a39fdae3c2f7247c5778ad5e6079cd6e52225e17 statechart/SKILL.md
 100644 e7174ac7f68659caa1a0934010e4185d2f8af257 statechart/references/render.md
 100644 c2658d7d1b31848c3b71960543cb0368e56cd4c7 statechart/scripts/.gitignore
@@ -653,6 +667,8 @@
 100644 9b16905d0a049715f942bdbe4bf3a3a80be02bad statechart/scripts/tsconfig.json
 100644 1d5a1a66ae7080f9ebf81b0f84718c654f4b6061 statechart/scripts/worker.ts
 100644 bfcf364d61729ef54e2824feaa3af4df888d4277 swarm/SKILL.md
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 takeover/LICENSE
+100644 e8325a20877763cf3d72a6e4d383bc57b4e17006 takeover/SKILL.md
 100644 6146b65c4543af52c2693e844fc0ac4e4c010fae teach/SKILL.md
 100644 6977dd29c5d19e4cdc988e5c99a7127e45c2435b technical-writing/SKILL.md
 100644 e1e5aa7c97ed39c425d60d933a96424a3f14539e typescript-best-practices/SKILL.md
