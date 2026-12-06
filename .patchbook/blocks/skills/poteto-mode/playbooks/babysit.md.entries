@@ -19,7 +19,7 @@ intent: drive waits on wakes instead of looping: watch_pull_request on the PR pl
 
 === entry cb5e0846a997
 kind: policy
-intent: Adds what tstack's babysit-pr does better, since babysit-pr itself does not ship: act only on what is newer than the latest push and stay silent on wakes that need nothing; keep the PR the size its goal needs by declining scope-growing findings as follow-ups; never wait on CodeRabbit; attribute every reply with the leaving-pr-comments skill; and read through REST, then wait for the reset, when GitHub's GraphQL limit is spent. The rules sit under the headline so the translated bullets below stay upstream's.
+intent: Adds what tstack's babysit-pr does better, since babysit-pr itself does not ship: act only on what is newer than the latest push and stay silent on wakes that need nothing; keep the PR the size its goal needs by declining scope-growing findings as follow-ups; never wait on CodeRabbit; attribute every reply with the leaving-pr-comments skill; and read through REST, then wait for the reset, when GitHub's GraphQL limit is spent. The rules sit under the headline so the translated bullets below stay upstream's. Still applies while upstream's babysit lacks each rule: drop a rule once upstream says the same, and drop the leaving-pr-comments bullet if that skill stops shipping.
 --- upstream
 **You own the merge frontier. Declare a mode, clear one PR at a time, stop where the human's call begins.**
 --- patched

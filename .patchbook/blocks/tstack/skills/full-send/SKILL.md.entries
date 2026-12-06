@@ -39,7 +39,7 @@ intent: willyskills ships neither tstack's file-pr nor its babysit-pr, so the st
 === entry 51c802bceab3
 kind: policy
 rules: pr-wait
-intent: The wait follows poteto-mode's babysit playbook, since tstack's babysit-pr and its pr-wait script do not ship: watch_pull_request plus a schedule_task heartbeat, because a merge ends the watch without a wake. Stopping early removes both. Keep the rule that ending the turn while anything is pending stops the work.
+intent: The wait follows poteto-mode's babysit playbook, since tstack's babysit-pr and its pr-wait script do not ship: watch_pull_request plus a schedule_task heartbeat, because a merge ends the watch without a wake. Stopping early removes both. Keep the rule that ending the turn while anything is pending stops the work. Drop this entry if tstack's babysit-pr ships.
 --- upstream
 Stay active from step 1 to step 7. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
@@ -55,7 +55,7 @@ before the merge, call `unwatch_pull_request` and `delete_scheduled_task` first.
 
 === entry 030ba188dde7
 kind: policy
-intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the PR safe and drops the watch and heartbeat so the thread shows as waiting. An answer that changes the code sends the run back through proof and review. Keep the question tool as the first choice and the PR open and unmerged while waiting.
+intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the work safe (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet) and drops the watch and heartbeat so the thread shows as waiting. An answer that changes the code sends the run back through proof and review. Keep the question tool as the first choice and the PR open and unmerged while waiting. The user chose resuming after an answer over upstream's stop-and-leave-it, so this applies whenever the fallback runs, not only while AskUserQuestion is denied.
 --- upstream
 If no question tool is available, or the tool returns no answer, take the safe
 path: leave the PR open and unmerged, and start your final message with the
