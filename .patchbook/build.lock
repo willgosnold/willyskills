@@ -82,7 +82,7 @@
 100644 691a33f6c7155f178f21ba2143298aca00837cf1 poteto-mode/playbooks/hillclimb.md
 100644 854d56f69388e24d0d9262cb6b545e1484873ca1 poteto-mode/playbooks/investigation.md
 100644 8ddcfc7aec9ab5fc5962b1037d58880e09ca7307 poteto-mode/playbooks/multi-phase-plan.md
-100644 3682dc2cb7fd9e5551a926dcfb0e52fdd6fe76ce poteto-mode/playbooks/opening-a-pr.md
+100644 93b80a056b6df9d48b193c6be3d58d1ef6d40b9a poteto-mode/playbooks/opening-a-pr.md
 100644 9d1c5f8303976fff40de099f7f28185909430c11 poteto-mode/playbooks/pause-safely.md
 100644 144023ef1d28b8a14269c4ba29127d8dca7f569b poteto-mode/playbooks/perf-issue.md
 100644 18bedc7e9249d180f9198d5b4b13e3817d41d281 poteto-mode/playbooks/prototype.md
@@ -166,7 +166,7 @@
 100644 cb7afe58fa6a98b61f7a572e3318b98c28f91955 socratic-tutor/LICENSE.md
 100644 93bb7befeb73c41b4354175f9ef765547d4f3506 socratic-tutor/SKILL.md
 100644 eccbd9f1c676d8cbb191a5064c48118492b74125 sol-loop/LICENSE
-100644 b9ee3a31887a90494b9fa8fbc1b043fc9e960e75 sol-loop/SKILL.md
+100644 dd77915ae8845e3313a09d66d79ad8161a0a9049 sol-loop/SKILL.md
 100644 a39fdae3c2f7247c5778ad5e6079cd6e52225e17 statechart/SKILL.md
 100644 e7174ac7f68659caa1a0934010e4185d2f8af257 statechart/references/render.md
 100644 c2658d7d1b31848c3b71960543cb0368e56cd4c7 statechart/scripts/.gitignore
