@@ -29,7 +29,7 @@
 100644 7f1522d2f11506ee205275ab7c282aa52366ecf6 domain-modeling/agents/openai.yaml
 100644 362221a3362943b2cd94b8c74f27623fd8d4cf8f figure-it-out/SKILL.md
 100644 eccbd9f1c676d8cbb191a5064c48118492b74125 full-send/LICENSE
-100644 a065749eb0ada2b1aed6b6f805e3b342899d64ec full-send/SKILL.md
+100644 b74c64e7354090097715e1300256f7ea4f0a8e56 full-send/SKILL.md
 100644 93a19aae4e566b531b95b7aed37df7c3d5c8313e full-send/agents/openai.yaml
 100644 eccbd9f1c676d8cbb191a5064c48118492b74125 full-stop/LICENSE
 100644 ce0b06130bcea547fc166055a3382cf08ed84981 full-stop/SKILL.md
@@ -165,6 +165,8 @@
 100755 052e53b7e1090579eaec1d3d59f7a1cd2f2e452a show-me-your-work/scripts/log.sh
 100644 cb7afe58fa6a98b61f7a572e3318b98c28f91955 socratic-tutor/LICENSE.md
 100644 93bb7befeb73c41b4354175f9ef765547d4f3506 socratic-tutor/SKILL.md
+100644 eccbd9f1c676d8cbb191a5064c48118492b74125 sol-loop/LICENSE
+100644 b9ee3a31887a90494b9fa8fbc1b043fc9e960e75 sol-loop/SKILL.md
 100644 a39fdae3c2f7247c5778ad5e6079cd6e52225e17 statechart/SKILL.md
 100644 e7174ac7f68659caa1a0934010e4185d2f8af257 statechart/references/render.md
 100644 c2658d7d1b31848c3b71960543cb0368e56cd4c7 statechart/scripts/.gitignore

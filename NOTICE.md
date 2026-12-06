@@ -12,7 +12,7 @@ The changes are recorded in `.patchbook/`. The patchbook's rules started from up
 
 ## tstack
 
-`skills/full-send`, `skills/full-stop`, `skills/leaving-pr-comments`, `skills/modernize`, and `skills/takeover` are modified copies of skills from https://github.com/t3dotgg/tstack, by Theo Browne, at the commit pinned in `.patchbook/upstream.lock`. MIT License. Each folder carries a copy of the license.
+`skills/full-send`, `skills/full-stop`, `skills/leaving-pr-comments`, `skills/modernize`, `skills/sol-loop`, and `skills/takeover` are modified copies of skills from https://github.com/t3dotgg/tstack, by Theo Browne, at the commit pinned in `.patchbook/upstream.lock`. MIT License. Each folder carries a copy of the license.
 
 ## Ports
 

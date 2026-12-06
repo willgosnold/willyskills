@@ -47,10 +47,7 @@ one appears.
    smallest change that works. Fix the case that happened, not every case
    that could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Run the **interrogate** skill on the change. Fix each
-   verified finding the intended case needs with the smallest fix, and prove
-   it. Decline the rest in one line each and list them as follow-ups. Do not
-   grow the change to end the review.
+3. **Get feedback.** Use the `sol-loop` skill to verify changes.
 4. **File the PR** per the poteto-mode skill's opening-a-pr playbook
    (`../poteto-mode/playbooks/opening-a-pr.md`). Rebase onto the latest
    default branch first. Its `## Verification` section shows how you proved
