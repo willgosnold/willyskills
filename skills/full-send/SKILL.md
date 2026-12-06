@@ -129,6 +129,24 @@ Ask only when you cannot continue alone:
 Decide everything else yourself with sensible defaults, and list those decisions
 in the report.
 
-If no question tool is available, or the tool returns no answer, take the safe
-path: leave the PR open and unmerged, and start your final message with the
-question.
+If no question tool is available, or the tool returns no answer, ask in plain
+text. First leave the work safe: any PR open and unmerged, your branch pushed, nothing
+half-applied. Call `unwatch_pull_request` and `delete_scheduled_task` so the
+thread shows that it is waiting. Then make the question your whole final
+message, in this shape:
+
+```markdown
+**Waiting on you:** <the question, in one line>
+
+- **PR:** <link> (head `<sha>`), or the branch and head before a PR exists
+- **Blocked by:** <what stops you, and what you tried>
+- **Options:**
+  1. <option> (recommended): <what happens next>
+  2. <option>: <what happens next>
+- **Reply** with a number, or tell me what to do instead.
+```
+
+The user's answer is the confirmation. The grant above still holds, so carry
+out the answer and continue the steps from where you stopped through merge and
+report. If the answer changes the code, prove and review the change again
+(steps 2 and 3) before you continue.
