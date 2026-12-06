@@ -1,6 +1,6 @@
 === entry a41a4e0839d9
 kind: policy
-intent: willyskills ships neither tstack's file-pr nor its babysit-pr, so the steps that call them use what does ship. Step 3 keeps sol-loop, which ships. Filing follows poteto-mode's opening-a-pr playbook, whose `## Verification` section carries the proof. Babysitting follows poteto-mode's babysit playbook in drive mode, and because that playbook stops at a conflict, the step says this grant covers the rebase and `--force-with-lease` push. Steps 1, 2, 3, 6, and 7 are upstream's. Drop this entry if those tstack skills ship.
+intent: willyskills ships neither tstack's file-pr nor its babysit-pr, so the steps that call them use what does ship. Filing follows poteto-mode's opening-a-pr playbook, whose `## Verification` section carries the proof. Babysitting follows poteto-mode's babysit playbook in drive mode, and because that playbook stops at a conflict, the step says this grant covers the rebase and `--force-with-lease` push. Steps 1, 2, 3, 6, and 7 are upstream's. Drop this entry if those tstack skills ship.
 --- upstream
 1. **Finish the change.** Complete the goal from the user's request with the
    smallest change that works. Fix the case that happened, not every case
