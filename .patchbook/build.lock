@@ -1,3 +1,17 @@
+100644 292010a91ddb0a80721fcc2645861a27f7631670 ab-choose-design/SKILL.md
+100644 2bed3a3f27fe2a3efaa4d25aa99a5bef63991513 ab-estimate/SKILL.md
+100755 e6f6e06410bddd3d928e45c42a65b1151c0f63b6 ab-estimate/scripts/estimate.py
+100644 610447872100d5ce474c5a669829cd1fc4d5bc01 ab-hypothesis-and-metrics/SKILL.md
+100644 33cdd80243f2b55786a78fef368ed9566718f40c ab-prelaunch-checks/SKILL.md
+100755 1cce06dd1b506054a445cb4a53743e4db5a25f4c ab-prelaunch-checks/scripts/simulate.py
+100644 3b085fcbcf30ecb5693eef30ec2ab8b6ed346c13 ab-sample-size/SKILL.md
+100755 0751224d76648dec867042447e2f3f71d55641c6 ab-sample-size/scripts/inputs.py
+100755 c6f44cebde764b099c489757e0e9c6f55bad9f81 ab-sample-size/scripts/sample_size.py
+100644 92fef030ab6b08e084f97c768d49ad0386a06363 ab-ship-decision/SKILL.md
+100755 6417247101eec7f08e8083cf0a713feb3fccf34b ab-ship-decision/scripts/decide.py
+100644 9499f1c4c84769047572d0a953415333b9d44be8 ab-trust-checks/SKILL.md
+100755 4dfe5faca7a577833de543fb3819f7ff9c24ea4a ab-trust-checks/scripts/trust.py
+100644 57bc115256e5a7fe8338cf2a4dff12ef2cb57311 analyse-ab-test/SKILL.md
 100644 c0c25e967ef8b1a5261e9b1a313a2c01904913b4 architect/SKILL.md
 100644 22e96ef8b014c939a3973a1cab4dbd6cce76bdfa arena/SKILL.md
 100644 669e40d7ffdb9b2cdd2dc7de909f3846ba4659be automate-me/SKILL.md
@@ -18,6 +32,8 @@
 100644 fb64570cfab3bbe672fe80925651933ebd57aa33 create-verification-skill/references/feature-map-example/README.md
 100644 21357566b69223a503d6780a04fb90ce540eae22 create-verification-skill/references/feature-map-example/create-note.md
 100644 1f8e57d3aaf19cf27a9464d55fa72e46bcbc8b0f create-verification-skill/references/feature-map-example/search.md
+100644 09bc7b6e7a8aa03d90db359b69c2b38d5963003d design-ab-test/SKILL.md
+100644 f024a6eda1f122781f1edc3156949cac3c1e911c design-ab-test/plan-template.md
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 diagnosing-bugs/LICENSE
 100644 d039541ddd1c46e6ddbd662fe99d49b686fc5e12 diagnosing-bugs/SKILL.md
 100644 a13a755a77634ce61a649a3a0d905a66d3865b35 diagnosing-bugs/agents/openai.yaml
