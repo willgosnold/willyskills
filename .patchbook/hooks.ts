@@ -31,7 +31,7 @@ export function blockTerms(path: string, block: string, outputs: ReadonlySet<str
   const key = [...outputs].sort().join("\0");
   let re = slash.get(key);
   if (!re) {
-    const names = [...new Set([...outputs].filter((p) => p.endsWith("/SKILL.md")).map((p) => p.slice(0, p.indexOf("/"))))]
+    const names = [...new Set([...outputs].filter((p) => p.endsWith("/SKILL.md")).map((p) => p.split("/").at(-2)!))]
       .sort((a, b) => b.length - a.length);
     re = slashSkill(names.map(escape).join("|"));
     slash.set(key, re);
@@ -45,16 +45,30 @@ export function blockTerms(path: string, block: string, outputs: ReadonlySet<str
 export function check(outputs: ReadonlyMap<string, Uint8Array>): Problem[] {
   const text = (b: Uint8Array) => new TextDecoder().decode(b);
   const problems: Problem[] = [];
+  // Skills sit in one folder per source, `<group>/<skill>/SKILL.md`, and install flat by name.
+  const seen = new Map<string, string>();
   for (const [path, data] of outputs) {
     const parts = path.split("/");
-    if (parts.length === 2 && parts[1] === "SKILL.md") {
-      const m = /^name: (.*)$/m.exec(text(data));
-      // YAML may quote the name: `name: "x"` and `name: 'x'` both mean x.
-      const name = m?.[1]?.trim().replace(/^(["'])(.*)\1$/, "$2");
-      if (name !== parts[0])
-        problems.push({ problem: "check", file: path,
-          detail: "a skill's name must be its folder name (the skills CLI and Codex's $name use it)" });
+    if (parts.at(-1) !== "SKILL.md") continue;
+    if (parts.length === 2) {
+      problems.push({ problem: "check", file: path,
+        detail: "a skill must sit in a group folder, skills/<group>/<skill>/ (move it there in a change)" });
+      continue;
     }
+    if (parts.length !== 3) continue;
+    const m = /^name: (.*)$/m.exec(text(data));
+    // YAML may quote the name: `name: "x"` and `name: 'x'` both mean x.
+    const name = m?.[1]?.trim().replace(/^(["'])(.*)\1$/, "$2");
+    if (name !== parts[1])
+      problems.push({ problem: "check", file: path,
+        detail: "a skill's name must be its folder name (the skills CLI and Codex's $name use it)" });
+    const other = seen.get(parts[1]!);
+    if (other)
+      problems.push({ problem: "check", file: path,
+        detail: `${other} has the same name; skills install flat by name, so one would shadow the other` });
+    else seen.set(parts[1]!, path);
+  }
+  for (const [path, data] of outputs) {
     if (path.endsWith("/scripts/package.json")) {
       const ignore = outputs.get(path.slice(0, path.lastIndexOf("/")) + "/.gitignore");
       if (!ignore || !text(ignore).includes("node_modules/"))

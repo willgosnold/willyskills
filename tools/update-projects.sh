@@ -44,7 +44,7 @@ while IFS= read -r lock; do
   fi
   # Skills upstream dropped: installed from willyskills before, no longer in its skills/.
   for name in $names; do
-    if [ ! -d "$WILLYSKILLS/skills/$name" ]; then
+    if ! compgen -G "$WILLYSKILLS/skills/*/$name/SKILL.md" >/dev/null; then
       (cd "$repo" && "${SKILLS[@]}" remove "$name" -y >/dev/null 2>&1) || skip "couldn't remove $name"
     fi
   done
