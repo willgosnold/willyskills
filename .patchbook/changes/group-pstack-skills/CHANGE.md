@@ -1,0 +1,66 @@
+# group-pstack-skills
+
+intent: Puts every pstack skill, the pstack support skill included, in skills/poteto/, so skills/ has one folder per source (poteto, matt-pocock, theo, janestreet, ab-testing) instead of 90 skills side by side. The skills CLI finds skills nested this way and installs them flat under their names, so installed paths, $name, and the ../pstack/agents/ sibling path are unchanged. A skill upstream adds later lands at skills/<name> and fails the group check in hooks.ts until a move here puts it in skills/poteto/.
+
+edits:
+- move skills/architect -> skills/poteto/architect
+- move skills/arena -> skills/poteto/arena
+- move skills/automate-me -> skills/poteto/automate-me
+- move skills/benchmark-checklist -> skills/poteto/benchmark-checklist
+- move skills/blast-radius -> skills/poteto/blast-radius
+- move skills/bro -> skills/poteto/bro
+- move skills/correct -> skills/poteto/correct
+- move skills/create-formal-verification-skill -> skills/poteto/create-formal-verification-skill
+- move skills/create-verification-skill -> skills/poteto/create-verification-skill
+- move skills/figure-it-out -> skills/poteto/figure-it-out
+- move skills/how -> skills/poteto/how
+- move skills/in-your-own-words -> skills/poteto/in-your-own-words
+- move skills/interrogate -> skills/poteto/interrogate
+- move skills/ketchup -> skills/poteto/ketchup
+- move skills/ketchup-video -> skills/poteto/ketchup-video
+- move skills/maintain-formal-verification-skill -> skills/poteto/maintain-formal-verification-skill
+- move skills/maintain-verification-skill -> skills/poteto/maintain-verification-skill
+- move skills/make-bot-ui -> skills/poteto/make-bot-ui
+- move skills/no-comments -> skills/poteto/no-comments
+- move skills/no-prose -> skills/poteto/no-prose
+- move skills/poteto-help -> skills/poteto/poteto-help
+- move skills/poteto-mode -> skills/poteto/poteto-mode
+- move skills/poteto-tdd -> skills/poteto/poteto-tdd
+- move skills/principle-attack-the-premise -> skills/poteto/principle-attack-the-premise
+- move skills/principle-boundary-discipline -> skills/poteto/principle-boundary-discipline
+- move skills/principle-build-the-lever -> skills/poteto/principle-build-the-lever
+- move skills/principle-encode-lessons-in-structure -> skills/poteto/principle-encode-lessons-in-structure
+- move skills/principle-exhaust-the-design-space -> skills/poteto/principle-exhaust-the-design-space
+- move skills/principle-experience-first -> skills/poteto/principle-experience-first
+- move skills/principle-explain-the-number -> skills/poteto/principle-explain-the-number
+- move skills/principle-fix-root-causes -> skills/poteto/principle-fix-root-causes
+- move skills/principle-foundational-thinking -> skills/poteto/principle-foundational-thinking
+- move skills/principle-guard-the-context-window -> skills/poteto/principle-guard-the-context-window
+- move skills/principle-laziness-protocol -> skills/poteto/principle-laziness-protocol
+- move skills/principle-make-operations-idempotent -> skills/poteto/principle-make-operations-idempotent
+- move skills/principle-migrate-callers-then-delete-legacy-apis -> skills/poteto/principle-migrate-callers-then-delete-legacy-apis
+- move skills/principle-minimize-reader-load -> skills/poteto/principle-minimize-reader-load
+- move skills/principle-model-the-domain -> skills/poteto/principle-model-the-domain
+- move skills/principle-never-block-on-the-human -> skills/poteto/principle-never-block-on-the-human
+- move skills/principle-outcome-oriented-execution -> skills/poteto/principle-outcome-oriented-execution
+- move skills/principle-prove-it-works -> skills/poteto/principle-prove-it-works
+- move skills/principle-redesign-from-first-principles -> skills/poteto/principle-redesign-from-first-principles
+- move skills/principle-separate-before-serializing-shared-state -> skills/poteto/principle-separate-before-serializing-shared-state
+- move skills/principle-sequence-verifiable-units -> skills/poteto/principle-sequence-verifiable-units
+- move skills/principle-subtract-before-you-add -> skills/poteto/principle-subtract-before-you-add
+- move skills/principle-test-behavior-not-implementation -> skills/poteto/principle-test-behavior-not-implementation
+- move skills/principle-type-system-discipline -> skills/poteto/principle-type-system-discipline
+- move skills/pstack -> skills/poteto/pstack
+- move skills/recall -> skills/poteto/recall
+- move skills/reflect -> skills/poteto/reflect
+- move skills/reframe -> skills/poteto/reframe
+- move skills/setup-pstack -> skills/poteto/setup-pstack
+- move skills/sharpen -> skills/poteto/sharpen
+- move skills/show-me-your-work -> skills/poteto/show-me-your-work
+- move skills/statechart -> skills/poteto/statechart
+- move skills/swarm -> skills/poteto/swarm
+- move skills/teach -> skills/poteto/teach
+- move skills/technical-writing -> skills/poteto/technical-writing
+- move skills/typescript-best-practices -> skills/poteto/typescript-best-practices
+- move skills/unslop -> skills/poteto/unslop
+- move skills/why -> skills/poteto/why
