@@ -2,17 +2,17 @@
 
 ## pstack
 
-`skills/` is a modified copy of pstack from https://github.com/cursor/plugins (path `pstack/`), by Lauren Tan (@poteto), at the commit pinned in `.patchbook/upstream.lock`. MIT License. See `skills/pstack/LICENSE`.
+`skills/poteto/` is a modified copy of pstack from https://github.com/cursor/plugins (path `pstack/`), by Lauren Tan (@poteto), at the commit pinned in `.patchbook/upstream.lock`. MIT License. See `skills/poteto/pstack/LICENSE`.
 
 The changes are recorded in `.patchbook/`. The patchbook's rules started from upstream's `docs/harness/claude-code.md`.
 
 ## Jane Street agent skills
 
-`skills/socratic-tutor/` is an unmodified copy of `socratic-tutor/` from https://github.com/janestreet/agent_skills, by Jane Street Group, LLC, at the commit pinned in `.patchbook/upstream.lock`. MIT License. See `skills/socratic-tutor/LICENSE.md`.
+`skills/janestreet/socratic-tutor/` is an unmodified copy of `socratic-tutor/` from https://github.com/janestreet/agent_skills, by Jane Street Group, LLC, at the commit pinned in `.patchbook/upstream.lock`. MIT License. See `skills/janestreet/socratic-tutor/LICENSE.md`.
 
 ## tstack
 
-`skills/full-send`, `skills/full-stop`, `skills/leaving-pr-comments`, `skills/modernize`, `skills/sol-loop`, and `skills/takeover` are modified copies of skills from https://github.com/t3dotgg/tstack, by Theo Browne, at the commit pinned in `.patchbook/upstream.lock`. MIT License. Each folder carries a copy of the license.
+`skills/theo/` (full-send, full-stop, leaving-pr-comments, modernize, sol-loop, and takeover) holds modified copies of skills from https://github.com/t3dotgg/tstack, by Theo Browne, at the commit pinned in `.patchbook/upstream.lock`. MIT License. Each folder carries a copy of the license.
 
 ## Ports
 
