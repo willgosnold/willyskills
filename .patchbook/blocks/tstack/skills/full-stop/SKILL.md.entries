@@ -1,13 +1,14 @@
-=== entry 2349199d9d69
+=== entry 917daf981017
 kind: policy
 rules: pr-wait
-intent: full-send's wait now arms a schedule_task heartbeat beside the PR watch, so the handoff removes both. Keep the report's contents and the statement that the PR is still open and unmerged. Still applies while full-send's wait arms a heartbeat (its entry 51c802bceab3).
+intent: full-send's wait now arms a schedule_task heartbeat beside the PR watch, so the handoff removes both. Keep the report's contents and the statement that the PR is still open and unmerged, and whether it is in draft/WIP. Still applies while full-send's wait arms a heartbeat (its entry 51c802bceab3).
 --- upstream
 In T3 Code, call `unwatch_pull_request` before the handoff or a question.
 Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
-risks. State whether the PR is still open and unmerged.
+risks. State whether the PR is still open and unmerged, and whether it is in
+draft/WIP.
 --- patched
 Call `unwatch_pull_request` and remove the heartbeat with
 `delete_scheduled_task` before the handoff or a question. Report the PR link,
 final head, verdict, proof, reviewer outcome, and remaining risks. State
-whether the PR is still open and unmerged.
+whether the PR is still open and unmerged, and whether it is in draft/WIP.
