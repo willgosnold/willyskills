@@ -28,9 +28,6 @@ name = "cursor-terms"
 files = ["**/*.md"]
 pattern = '''\bCursor\b|\.cursor\b|cursor-(?:team-kit|grok)|\bTask\b|subagent_type|\breadonly\b|run_in_background|is_background|cloud_base_branch|environment: ?"|AskQuestion|\.mdc\b|\b[Gg]rok\b|\bcomposer-|\bComposer\b|claude-opus-\d+-\d+-|agent-transcripts|/loop\b|[Cc]loud agent|control-(?:ui|cli)|mcps/|[Tt]odo ?list|generalPurpose|\bcreate-skill\b|fast or standard|\bVMs?\b|allow_multiple|workspace-scoped|docs/guide/|\.\./README\.md'''
 
-[test]
-instructions = ".patchbook/testing.md"
-
 [deploy]
 command = "tools/update-projects.sh"
 

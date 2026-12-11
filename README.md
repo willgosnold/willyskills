@@ -10,7 +10,7 @@ Created in [T3 Code](https://t3.codes).
 
 | Path | What it is |
 | --- | --- |
-| `.patchbook/` | Every change to upstream, for the [patchbook](https://github.com/willgosnold/patchbook) CLI: `config.toml` (the upstreams and their mounts), `upstream.lock` (the pins), `blocks/` (paragraph edits, one file per upstream file), `changes/` (file edits and moves), `patch.md` (the rules for writing them), `hooks.ts`, `testing.md`. |
+| `.patchbook/` | Every change to upstream, for the [patchbook](https://github.com/willgosnold/patchbook) CLI: `config.toml` (the upstreams and their mounts), `upstream.lock` (the pins), `blocks/` (paragraph edits, one file per upstream file), `changes/` (file edits and moves), `patch.md` (the rules for writing them), `hooks.ts`. |
 | `models.json` | The default model for each pstack role. A project's `.agents/pstack-models.md` overrides it line by line (`/setup-pstack` writes that file). |
 | `skills/` | Build output, one folder per source, each holding one folder per skill: `poteto/` (pstack, plus the `pstack` support skill holding the subagent briefs), `matt-pocock/`, `theo/` (tstack), `janestreet/`, and `ab-testing/` (our own). The `skills` CLI installs them flat, by name. To change a skill, edit it here and commit: the pre-commit hook records the edit in `.patchbook/`. See `AGENTS.md`. |
 | `tools/update-projects.sh` | Runs `npx skills update` in every project under `~/Projects` that installed willyskills, then commits and pushes the result. |
@@ -40,4 +40,4 @@ patchbook build              # pinned pstack + .patchbook/ + models.json -> skil
 
 `build` fails if `status` reports any problem, or if a conflict marker reaches `skills/`. A build at an unchanged pin leaves `git status` clean. After a sync, resolve what `status` lists as `.patchbook/patch.md` describes.
 
-A daily T3 scheduled task does this on its own with the `patchbook-update` skill: it syncs, repairs, builds, tests (`.patchbook/testing.md`), reviews, merges, and runs `tools/update-projects.sh`. It asks you only when it can't decide.
+A daily T3 scheduled task does this on its own with the repo's `willyskills-update` skill (`.agents/skills/willyskills-update/`, its own copy of patchbook's `patchbook-update` with a different name so the global one doesn't shadow it): it syncs, repairs, builds, has a reviewer check every change against its intent, merges once the review passes, and runs `tools/update-projects.sh`. There is no test. It asks you only when the review fails twice or an intent needs a choice it can't make.

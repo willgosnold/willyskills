@@ -1,9 +1,11 @@
 ---
-name: patchbook-update
-description: Pull upstreams into a repo that keeps its changes in a patchbook (.patchbook/), repair what broke from each change's intent, test and review, then merge and deploy only when the sync was clean or the test command passes, and otherwise ask, opening a pull request when there are commits to push. Use when a scheduled task or the user says to update a patchbook repo, or for /patchbook-update or $patchbook-update.
+name: willyskills-update
+description: Pull upstreams into willyskills's patchbook (.patchbook/), repair what broke from each change's intent, review that the result still matches each intent, then merge and deploy when the sync was clean or the review passes, and otherwise ask, opening a pull request when there are commits to push. Use when a scheduled task or the user says to update willyskills, or for /willyskills-update or $willyskills-update.
 ---
 
-# Patchbook update
+# willyskills update
+
+This is willyskills's own copy of the patchbook-update skill, with a different merge rule. willyskills has no test: a sync merges once a review confirms that every change still does what its intent says. Use this skill, not the global patchbook-update, for this repo.
 
 This repo keeps its changes to one or more upstream repos in `.patchbook/`. Read `.patchbook/config.toml` and the guide it names (`guide`) before you change anything. `patchbook --help` lists the commands. The `patchbook` repo's `DESIGN.md` explains the model.
 
@@ -84,13 +86,13 @@ To retire a change, remove it from `series` and its folder, and add it to `retir
 
 Commit each change you repair or retire on its own with `PATCHBOOK_HOOK=0 git commit`, as "Carry <change> to upstream <short sha>" or "Retire <change>". Handle each `replacedUpstreamChanged` entry in such a commit, whose message names the file and says what you carried over, or what you left out and why. If you carried over nothing, commit with `PATCHBOOK_HOOK=0 git commit --allow-empty`.
 
-## 4. Test
+## 4. Build
 
-Before you build, run `git status --porcelain`. Delete anything you or a test wrote that doesn't belong in the repo, such as an export or notes. If it then lists a file in the build output (the config's `[output] to` folder, or in a fork everything outside `.patchbook/` and the vendored copies) or in a vendored copy (the folder an upstream's `vendor` names, wherever it is), that is a hand edit: don't commit it, and ask (step 6). Commit each other change or fix it lists on its own with `PATCHBOOK_HOOK=0 git commit` and a message that says what it is. If you can't say what something is, ask (step 6).
+Before you build, run `git status --porcelain`. Delete anything you wrote that doesn't belong in the repo, such as an export or notes. If it then lists a file in the build output (the config's `[output] to` folder, or in a fork everything outside `.patchbook/` and the vendored copies) or in a vendored copy (the folder an upstream's `vendor` names, wherever it is), that is a hand edit: don't commit it, and ask (step 6). Commit each other change or fix it lists on its own with `PATCHBOOK_HOOK=0 git commit` and a message that says what it is. If you can't say what something is, ask (step 6).
 
 Run `patchbook build`. Since no commit runs the hook, this is the run's only build. If it fails, quote its message and ask (step 6). If `git status --porcelain` then lists anything, commit it as one build commit (`git add -A`, then `PATCHBOOK_HOOK=0 git commit`). It holds only what `patchbook build` wrote: output files and `.patchbook/build.lock`.
 
-Then run the `[test]` from the config on `origin/$MAIN_BRANCH` (`git show origin/$MAIN_BRANCH:.patchbook/config.toml`), not the branch's copy, from the worktree's root: a `command` must exit 0, and an `instructions` file, also read from `origin/$MAIN_BRANCH` (`git show origin/$MAIN_BRANCH:<file>`), is a procedure to follow. If that `git show` fails, ask (step 6). After each test run, delete each file that `git ls-files --others --exclude-standard` lists. The pre-build check left no other untracked file, and the build commit holds what the build wrote, so each one is the test's output. Then, if `git status --porcelain --untracked-files=no` prints anything, ask (step 6), even if the test passed. Fix a failure if you can, with at most two attempts. A fix changes what the test checks, never the test, its scripts or its fixtures. If the only fix you can find changes one of those, ask (step 6). Commit each fix on its own with `PATCHBOOK_HOOK=0 git commit`, as "Fix test: <what>", then do step 4 again.
+willyskills has no `[test]`. Don't run or write one.
 
 ## 5. Review
 
@@ -114,8 +116,7 @@ Its brief holds:
 - the guide's path;
 - each repaired or retired change, with its intent;
 - the upstream changes from the sync report;
-- `git diff origin/$MAIN_BRANCH...HEAD -- .patchbook`;
-- the test results.
+- `git diff origin/$MAIN_BRANCH...HEAD -- .patchbook`.
 
 Ask it, per change: does the result meet the intent on upstream's new text, and does it change anything beyond the intent. Ask it once: did upstream add anything that should have been handled. It answers each pass or fail, with reasons, without asking questions. A change or question it gives no pass or fail counts as a fail. On a fail, fix what it found, commit the fix on its own with `PATCHBOOK_HOOK=0 git commit` as "Fix review: <what>", do step 4 again, and start a new review round, with the earlier findings in the brief. A pending question or a missing verdict fails the round but finds nothing to fix, so it adds no commit: start the next round. Stop after two rounds.
 
@@ -123,23 +124,19 @@ Ask it, per change: does the result meet the intent on upstream's new text, and 
 
 Merge only when, on the commit you push, `patchbook status` exits 0, `patchbook build` exits 0 and `git status --porcelain --untracked-files=no` then prints nothing, and one of these signals holds:
 
-- **Clean.** In `.patchbook/last-sync.json`, the report of each upstream `patchbook sync` printed `pinned` for has an empty `replacedUpstreamChanged` list. Step 3 found nothing to handle, from a check or from reading upstream's changes. The only commit after the sync commit, if any, is step 4's build commit, and the rebase below brings in no commits. A repair, a retirement, a test fix or a review fix voids it.
-- **Tested.** The `[test]` on `origin/$MAIN_BRANCH` has a `command`, and it exited 0 on the commit you push. After any later commit, a review fix included, do step 4 again.
+- **Clean.** In `.patchbook/last-sync.json`, the report of each upstream `patchbook sync` printed `pinned` for has an empty `replacedUpstreamChanged` list. Step 3 found nothing to handle, from a check or from reading upstream's changes. The only commit after the sync commit, if any, is step 4's build commit.
+- **Reviewed.** The last review round in step 5 passed every change and the question about what upstream added, on the commit you push, with no commit after it except step 4's build commit.
 
-An `instructions` test and the review are not signals, since an agent grades both.
-
-Ask the user instead of merging when that doesn't hold, or when:
+Ask the user instead of merging when neither holds, or when:
 
 - `patchbook sync` exits non-zero;
 - upstream removed or reworked something an intent depends on, and retiring the change would lose something the user wanted;
 - meeting an intent needs a choice that the intents and the guide don't settle;
 - the second review round returns any fail;
-- a test fails and you can't fix it. A failing `instructions` test counts, even though a passing one is not a signal, and so does an `instructions` file you can't read from `origin/$MAIN_BRANCH`;
-- a test leaves tracked files changed (`git status --porcelain --untracked-files=no` prints something), even if it passed;
 - step 4's pre-build check lists a hand edit to the output or a vendored copy;
-- a `replacedUpstreamChanged` entry in the report of an upstream `patchbook sync` printed `pinned` for has no step 3 commit that names its file;
-- the branch changes `[test]` in `.patchbook/config.toml` (see `git diff origin/$MAIN_BRANCH...HEAD -- .patchbook/config.toml`);
-- the only fix you can find for a failing test changes the test, its scripts or its fixtures.
+- a `replacedUpstreamChanged` entry in the report of an upstream `patchbook sync` printed `pinned` for has no step 3 commit that names its file.
+
+Something in upstream's new text that you or the reviewer would word differently, but that no intent or guide rule covers, is not a reason to ask. Carry it as upstream wrote it, and mention it in one line in the reply.
 
 To ask, push the branch (`git push -u origin HEAD`) and open a pull request against `$MAIN_BRANCH` with the `patchbook-update` label, which step 1 of later runs waits on. Make sure the label exists, then pass it to `gh pr create`:
 
@@ -152,7 +149,7 @@ If `gh pr create` fails with the label, run it again without `--label`. The bran
 
 Otherwise:
 
-1. Run `git fetch origin && git rebase origin/$MAIN_BRANCH`. If the rebase fails, run `git rebase --abort` and ask. If it brought in new commits, Clean no longer holds, so do step 4 again and merge only if the condition above holds with Tested, or ask.
+1. Run `git fetch origin && git rebase origin/$MAIN_BRANCH`. If the rebase fails, run `git rebase --abort` and ask. If it brought in new commits, do step 4 again, and merge only if `patchbook status` and `patchbook build` still exit 0 and `git status --porcelain --untracked-files=no` prints nothing. Otherwise ask.
 2. Push to the main branch: `git push origin HEAD:$MAIN_BRANCH`.
 3. Fast-forward the main checkout, only if it is on `$MAIN_BRANCH` and has no changes to tracked files:
 
@@ -160,7 +157,7 @@ Otherwise:
    if [ "$(git -C "$MAIN_CHECKOUT" symbolic-ref -q --short HEAD)" = "$MAIN_BRANCH" ] && [ -z "$(git -C "$MAIN_CHECKOUT" status --porcelain --untracked-files=no)" ]; then git -C "$MAIN_CHECKOUT" pull --ff-only; fi
    ```
 4. Run the config's `[deploy]` command from this worktree's root, and report its output.
-5. Reply in a few lines: each upstream's range, what merged on its own, what you repaired and how, what you retired, and the test, review and deploy results.
+5. Reply in a few lines: each upstream's range, what merged on its own, what you repaired and how, what you retired, and the review and deploy results.
 6. Clean up (below), and settle the thread with `t3_thread_organize` (`settle`) if you have it. End with `patchbook-update: merged`, or with `patchbook-update: failed: deploy: <the error>` if `[deploy]` exited non-zero.
 
 ## Clean up

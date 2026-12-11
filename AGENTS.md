@@ -15,4 +15,4 @@ To add an upstream, use `patchbook track`, then record the copies with a change 
 
 ## Syncing upstreams
 
-A sync follows the **patchbook-update** skill. It repairs entries from their intents and makes every commit with `PATCHBOOK_HOOK=0`, so it never edits `skills/` by hand. That rule is for syncs only. To change what a skill says, use the steps above.
+A sync follows the **willyskills-update** skill (`.agents/skills/willyskills-update/`), the repo's own copy of patchbook-update. It repairs entries from their intents and makes every commit with `PATCHBOOK_HOOK=0`, so it never edits `skills/` by hand. That rule is for syncs only. To change what a skill says, use the steps above.
