@@ -66,7 +66,7 @@ someone else merged it, report that instead.
   needed. Keep the PR in draft with `WIP:` if pushback is unresolved. Follow
   full-send's rules for asking the user.
 
-Call `unwatch_pull_request` and remove the heartbeat with
+In T3 Code, call `unwatch_pull_request` and remove the heartbeat with
 `delete_scheduled_task` before the handoff or a question. Report the PR link,
 final head, verdict, proof, reviewer outcome, and remaining risks. State
 whether the PR is still open and unmerged, and whether it is in draft/WIP.
