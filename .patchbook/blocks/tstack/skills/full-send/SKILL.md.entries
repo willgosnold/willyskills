@@ -1,71 +1,71 @@
-=== entry a41a4e0839d9
-kind: policy
-intent: willyskills ships neither tstack's file-pr nor its babysit-pr, so the steps that call them use what does ship. Filing follows poteto-mode's opening-a-pr playbook, whose `## Verification` section carries the proof. Babysitting follows poteto-mode's babysit playbook in drive mode, and because that playbook stops at a conflict, the step says this grant covers the rebase and `--force-with-lease` push. Steps 1, 2, 3, 6, and 7 are upstream's. Drop this entry if those tstack skills ship.
---- upstream
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes.
-4. **File the PR** with the `file-pr` skill. Rebase onto the latest default
-   branch first. Include a brief Verification note showing how you proved the
-   change (`Tests kept: none` is fine when no permanent test cleared the bar).
-5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
-6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
-   and each decision you made for the user.
---- patched
-1. **Finish the change.** Complete the goal from the user's request with the
-   smallest change that works. Fix the case that happened, not every case
-   that could. If you are on the default branch, create a branch first.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Use the `sol-loop` skill to verify changes.
-4. **File the PR** per the poteto-mode skill's opening-a-pr playbook
-   (`../poteto-mode/playbooks/opening-a-pr.md`). Rebase onto the latest
-   default branch first. Its `## Verification` section shows how you proved
-   the change (`Tests kept: none` is fine when no permanent test cleared the
-   bar).
-5. **Babysit the PR** per the poteto-mode skill's babysit playbook
-   (`../poteto-mode/playbooks/babysit.md`) in `drive` mode. Fix real findings
-   and CI failures. Get proof for each fix before you push it. This grant
-   covers the rebase that playbook leaves to the owner: when the branch
-   conflicts or falls behind, rebase it onto the default branch, prove the
-   change again, and push with `--force-with-lease`.
-6. **Merge** when the merge gate passes.
-7. **Report** in your final message: the PR link, the merge commit, your proof,
-   and each decision you made for the user.
-
-=== entry 51c802bceab3
+=== entry 0b3c92604379
 kind: policy
 rules: pr-wait
-intent: The wait follows poteto-mode's babysit playbook, since tstack's babysit-pr and its pr-wait script do not ship: watch_pull_request plus a schedule_task heartbeat, because a merge ends the watch without a wake. Stopping early removes both. Keep the rule that ending the turn while anything is pending stops the work. Drop this entry if tstack's babysit-pr ships.
+intent: willyskills does not ship tstack's babysit-pr or its pr-wait script, so step 4 babysits per poteto-mode's babysit playbook in drive mode. That playbook stops at a conflict, so the step says this grant covers the rebase and `--force-with-lease` push. The wait is the playbook's: watch_pull_request plus a schedule_task heartbeat, because a merge ends the watch without a wake, and the step keeps the rule that ending the turn while anything is pending stops the work. Steps 1, 2, 3, 5, and 6 are upstream's. Drop this entry if tstack's babysit-pr ships.
 --- upstream
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`. If you stop before the merge, call
-`unwatch_pull_request` first.
+1. **Finish the change:** Create a branch if on the default branch. Make the
+   smallest change that solves the goal.
+2. **Prove it:** Verify every change directly (repro before/after, repo checks,
+   or running the app for UI/runtime work). Delete temporary repro tests unless
+   they clear the repo's testing bar.
+3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+   (not a draft) with a short problem/fix summary, a Verification note
+   (`Tests kept: none` is fine), and your model/harness blurb. Attach
+   screenshots when they help and you have a way to upload them.
+4. **Babysit to green:** Once the PR is filed, use `babysit-pr`
+   (`watch_pull_request` in T3 Code) to stay active through CI and review bots.
+   Prove any fixes before pushing.
+5. **Merge:** When the merge gate passes, merge via the repo's normal method
+   (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
+   shows the PR as merged.
+6. **Report:** Share the PR link, merge commit, proof, and decisions made.
 --- patched
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
-pending, the work stops, because nobody will prompt you again. Wait the way the
-babysit playbook says, with `watch_pull_request` and a `schedule_task`
-heartbeat, so something wakes you when the PR changes or merges. If you stop
-before the merge, call `unwatch_pull_request` and `delete_scheduled_task` first.
+1. **Finish the change:** Create a branch if on the default branch. Make the
+   smallest change that solves the goal.
+2. **Prove it:** Verify every change directly (repro before/after, repo checks,
+   or running the app for UI/runtime work). Delete temporary repro tests unless
+   they clear the repo's testing bar.
+3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+   (not a draft) with a short problem/fix summary, a Verification note
+   (`Tests kept: none` is fine), and your model/harness blurb. Attach
+   screenshots when they help and you have a way to upload them.
+4. **Babysit to green:** Once the PR is filed, follow the poteto-mode skill's
+   babysit playbook (`../poteto-mode/playbooks/babysit.md`) in `drive` mode to
+   stay active through CI and review bots. Prove any fixes before pushing. This
+   grant covers the rebase that playbook leaves to the owner: when the branch
+   conflicts or falls behind, rebase it onto the default branch, prove the
+   change again, and push with `--force-with-lease`. Wait the way the playbook
+   says, with `watch_pull_request` and a `schedule_task` heartbeat, so something
+   wakes you when the PR changes or merges. If you end your turn while checks or
+   bots are pending without them, the work stops, because nobody will prompt
+   you again.
+5. **Merge:** When the merge gate passes, merge via the repo's normal method
+   (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
+   shows the PR as merged.
+6. **Report:** Share the PR link, merge commit, proof, and decisions made.
 
-=== entry 030ba188dde7
+=== entry 255c83e8d394
 kind: policy
-intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the work safe (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet) and drops the watch and heartbeat so the thread shows as waiting. An answer that changes the code sends the run back through proof and review. Keep the question tool as the first choice and the PR open and unmerged while waiting. The user chose resuming after an answer over upstream's stop-and-leave-it, so this applies whenever the fallback runs, not only while AskUserQuestion is denied.
+intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the work safe (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet) and drops the watch and heartbeat so the thread shows as waiting; the question-tool path drops the heartbeat too, since step 4 arms one. An answer that changes the code sends the run back through proof before the push. Keep the question tool as the first choice and the PR open and unmerged while waiting. The user chose resuming after an answer over upstream's stop-and-leave-it, so this applies whenever the fallback runs, not only while AskUserQuestion is denied.
 --- upstream
-If no question tool is available, or the tool returns no answer, take the safe
-path: leave the PR open and unmerged, and start your final message with the
-question.
+If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
+obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
+PR and use the harness question tool with the PR link, blocker, and options
+(recommendation first). Decide everything else yourself and list those calls in
+the final report.
 --- patched
+If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
+obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
+PR (`unwatch_pull_request`, and remove the heartbeat with
+`delete_scheduled_task`) and use the harness question tool with the PR link,
+blocker, and options (recommendation first). Decide everything else yourself
+and list those calls in the final report.
+
 If no question tool is available, or the tool returns no answer, ask in plain
-text. First leave the work safe: any PR open and unmerged, your branch pushed, nothing
-half-applied. Call `unwatch_pull_request` and `delete_scheduled_task` so the
-thread shows that it is waiting. Then make the question your whole final
-message, in this shape:
+text. First leave the work safe: any PR open and unmerged, your branch pushed,
+nothing half-applied, and the watch and heartbeat removed so the thread shows
+that it is waiting. Then make the question your whole final message, in this
+shape:
 
 ```markdown
 **Waiting on you:** <the question, in one line>
@@ -80,5 +80,5 @@ message, in this shape:
 
 The user's answer is the confirmation. The grant above still holds, so carry
 out the answer and continue the steps from where you stopped through merge and
-report. If the answer changes the code, prove and review the change again
-(steps 2 and 3) before you continue.
+report. If the answer changes the code, prove the change again (step 2) before
+you push it.
