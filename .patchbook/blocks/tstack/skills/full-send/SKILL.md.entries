@@ -46,7 +46,7 @@ intent: willyskills does not ship tstack's babysit-pr or its pr-wait script, so 
 
 === entry 255c83e8d394
 kind: policy
-intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the work safe (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet) and drops the watch and heartbeat so the thread shows as waiting; the question-tool path drops the heartbeat too, since step 4 arms one. An answer that changes the code sends the run back through proof before the push. Keep the question tool as the first choice and the PR open and unmerged while waiting. The user chose resuming after an answer over upstream's stop-and-leave-it, so this applies whenever the fallback runs, not only while AskUserQuestion is denied.
+intent: When no question tool works (the user's Claude Code settings deny AskUserQuestion), full-send asks in a fixed plain-text shape and ends the turn instead of stopping for good, and the user's answer resumes the run under the same grant through merge and report. Before asking it leaves the work safe (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet) and drops the watch and heartbeat so the thread shows as waiting; the question-tool path drops the heartbeat too, since step 4 arms one. An answer that changes the code sends the run back through proof and review: step 2's proof before the push, then step 4's CI and review bots on the new head (upstream dropped full-send's separate review step, so this does not bring one back). Keep the question tool as the first choice and the PR open and unmerged while waiting. The user chose resuming after an answer over upstream's stop-and-leave-it, so this applies whenever the fallback runs, not only while AskUserQuestion is denied.
 --- upstream
 If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
 obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
@@ -81,4 +81,5 @@ shape:
 The user's answer is the confirmation. The grant above still holds, so carry
 out the answer and continue the steps from where you stopped through merge and
 report. If the answer changes the code, prove the change again (step 2) before
-you push it.
+you push it, and babysit the new head (step 4) so CI and the review bots review
+it again.
