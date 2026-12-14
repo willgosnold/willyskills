@@ -1,14 +1,64 @@
-=== entry 917daf981017
+=== entry dc3ed1d14b29
 kind: policy
 rules: pr-wait
-intent: full-send's wait now arms a schedule_task heartbeat beside the PR watch, so the handoff removes both. Keep the report's contents and the statement that the PR is still open and unmerged, and whether it is in draft/WIP. Still applies while full-send's wait arms a heartbeat (its entry 51c802bceab3).
+intent: willyskills does not ship tstack's babysit-pr, so step 4 babysits per poteto-mode's babysit playbook in drive mode, waiting the playbook's way with watch_pull_request plus a schedule_task heartbeat. That playbook stops at a conflict, so the step says full-stop's own permissions cover the rebase and `--force-with-lease` push. Because the wait arms a heartbeat, step 5's handoff removes both. Steps 1, 2, and 3 are upstream's. Drop this entry if tstack's babysit-pr ships.
 --- upstream
-In T3 Code, call `unwatch_pull_request` before the handoff or a question.
-Report the PR link, final head, verdict, proof, reviewer outcome, and remaining
-risks. State whether the PR is still open and unmerged, and whether it is in
-draft/WIP.
+1. **Finish the change:** Create a branch if on the default branch. Make the
+   smallest change that solves the goal.
+2. **Prove it:** Verify every change directly (repro before/after, repo checks,
+   or running the app for UI/runtime work). Delete temporary repro tests unless
+   they clear the repo's testing bar.
+3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+   (not a draft) with a short problem/fix summary, a Verification note
+   (`Tests kept: none` is fine), and your model/harness blurb. Attach
+   screenshots when they help and you have a way to upload them.
+4. **Babysit to ready:** Once the PR is filed, use `babysit-pr`
+   (`watch_pull_request` in T3 Code) to monitor CI and review bots. Prove any
+   fixes before pushing.
+5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
+   with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
+   required checks are green, and review bots/human requests are resolved. Stop
+   watching and hand off.
 --- patched
-In T3 Code, call `unwatch_pull_request` and remove the heartbeat with
-`delete_scheduled_task` before the handoff or a question. Report the PR link,
-final head, verdict, proof, reviewer outcome, and remaining risks. State
-whether the PR is still open and unmerged, and whether it is in draft/WIP.
+1. **Finish the change:** Create a branch if on the default branch. Make the
+   smallest change that solves the goal.
+2. **Prove it:** Verify every change directly (repro before/after, repo checks,
+   or running the app for UI/runtime work). Delete temporary repro tests unless
+   they clear the repo's testing bar.
+3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+   (not a draft) with a short problem/fix summary, a Verification note
+   (`Tests kept: none` is fine), and your model/harness blurb. Attach
+   screenshots when they help and you have a way to upload them.
+4. **Babysit to ready:** Once the PR is filed, follow the poteto-mode skill's
+   babysit playbook (`../poteto-mode/playbooks/babysit.md`) in `drive` mode to
+   monitor CI and review bots, waiting with `watch_pull_request` and a
+   `schedule_task` heartbeat as it says. Prove any fixes before pushing. The
+   permissions above cover the rebase that playbook leaves to the owner: when
+   the branch conflicts or falls behind, rebase it onto the base branch, prove
+   the change again, and push with `--force-with-lease`.
+5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
+   with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
+   required checks are green, and review bots/human requests are resolved. Stop
+   watching (`unwatch_pull_request`, and remove the heartbeat with
+   `delete_scheduled_task`) and hand off.
+
+=== entry c28da8c124a5
+kind: policy
+rules: pr-wait
+intent: The wait arms a schedule_task heartbeat beside the PR watch (step 4), so stopping to ask removes both. Keep the report's contents and the explicit confirmation that the PR is open, unmerged, and whether it is draft/WIP. When no question tool works, full-stop asks in full-send's plain-text shape and resumes on the answer, as it did when it followed full-send's rules for asking the user; upstream made full-stop standalone, and the user chose resuming after an answer for full-send's fallback. Never merging still holds.
+--- upstream
+Report: PR link, head SHA, readiness state (ready / waiting on human approval /
+blocked), proof, review outcome, risks, and explicit confirmation that the PR
+is open, unmerged, and whether it is draft/WIP. If blocked (cannot prove,
+ambiguous goal, obsolete PR, or out-of-scope action), stop watching and ask the
+user with the question tool (recommendation first).
+--- patched
+Report: PR link, head SHA, readiness state (ready / waiting on human approval /
+blocked), proof, review outcome, risks, and explicit confirmation that the PR
+is open, unmerged, and whether it is draft/WIP. If blocked (cannot prove,
+ambiguous goal, obsolete PR, or out-of-scope action), stop watching
+(`unwatch_pull_request` and `delete_scheduled_task`) and ask the user with the
+question tool (recommendation first). If no question tool is available, or it
+returns no answer, ask in plain text in the shape the full-send skill's
+"Asking the user" section gives (`../full-send/SKILL.md`), then carry out the
+answer and continue the steps to the gate, never merging.
