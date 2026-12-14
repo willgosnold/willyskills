@@ -45,7 +45,7 @@ intent: willyskills does not ship tstack's babysit-pr, so step 4 babysits per po
 === entry c28da8c124a5
 kind: policy
 rules: pr-wait
-intent: The wait arms a schedule_task heartbeat beside the PR watch (step 4), so stopping to ask removes both. Keep the report's contents and the explicit confirmation that the PR is open, unmerged, and whether it is draft/WIP. When no question tool works, full-stop follows full-send's whole plain-text fallback (leave the work safe with the PR open and unmerged and the branch pushed, drop the watch and heartbeat, make the question the whole final message in full-send's shape) and resumes on the answer under full-stop's own permissions, as it did when it followed full-send's rules for asking the user; upstream made full-stop standalone, and the user chose resuming after an answer for full-send's fallback. Never merging still holds.
+intent: The wait arms a schedule_task heartbeat beside the PR watch (step 4), so stopping to ask removes both. Keep the report's contents and the explicit confirmation that the PR is open, unmerged, and whether it is draft/WIP. When no question tool works, full-stop follows full-send's whole plain-text fallback (leave the work safe with any existing PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet, drop the watch and heartbeat, make the question the whole final message in full-send's shape) and resumes on the answer under full-stop's own permissions, as it did when it followed full-send's rules for asking the user; upstream made full-stop standalone, and the user chose resuming after an answer for full-send's fallback. Never merging still holds.
 --- upstream
 Report: PR link, head SHA, readiness state (ready / waiting on human approval /
 blocked), proof, review outcome, risks, and explicit confirmation that the PR
@@ -60,8 +60,8 @@ ambiguous goal, obsolete PR, or out-of-scope action), stop watching
 (`unwatch_pull_request` and `delete_scheduled_task`) and ask the user with the
 question tool (recommendation first). If no question tool is available, or it
 returns no answer, follow the plain-text fallback in the full-send skill's
-"Asking the user" section (`../full-send/SKILL.md`): leave the work safe (the
+"Asking the user" section (`../full-send/SKILL.md`): leave the work safe (any
 PR open and unmerged, your branch pushed, nothing half-applied), remove the
 watch and heartbeat, and make the question in its shape your whole final
-message. Then carry out the answer under the permissions above and continue the
+message, naming the branch and head if no PR exists yet. Then carry out the answer under the permissions above and continue the
 steps to the gate. Never merge.
