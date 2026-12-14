@@ -63,8 +63,8 @@ ambiguous goal, obsolete PR, or out-of-scope action), stop watching
 (`unwatch_pull_request` and `delete_scheduled_task`) and ask the user with the
 question tool (recommendation first). If no question tool is available, or it
 returns no answer, follow the plain-text fallback in the full-send skill's
-"Asking the user" section (`../full-send/SKILL.md`): leave the work safe (the
+"Asking the user" section (`../full-send/SKILL.md`): leave the work safe (any
 PR open and unmerged, your branch pushed, nothing half-applied), remove the
 watch and heartbeat, and make the question in its shape your whole final
-message. Then carry out the answer under the permissions above and continue the
+message, naming the branch and head if no PR exists yet. Then carry out the answer under the permissions above and continue the
 steps to the gate. Never merge.
