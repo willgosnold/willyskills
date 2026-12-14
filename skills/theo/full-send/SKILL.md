@@ -83,4 +83,5 @@ shape:
 The user's answer is the confirmation. The grant above still holds, so carry
 out the answer and continue the steps from where you stopped through merge and
 report. If the answer changes the code, prove the change again (step 2) before
-you push it.
+you push it, and babysit the new head (step 4) so CI and the review bots review
+it again.
