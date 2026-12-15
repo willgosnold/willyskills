@@ -45,7 +45,8 @@ Only assume this autonomy when the user explicitly says "full send".
    you again.
 6. **Merge:** When the merge gate passes, merge via the repo's normal method
    (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
-   shows the PR as merged.
+   shows the PR as merged, with the watch and heartbeat from step 5 armed, and
+   check the PR on each wake.
 7. **Report:** Share the PR link, merge commit, proof, and decisions made.
 
 ## Merge gate

@@ -1,7 +1,7 @@
 === entry dc3ed1d14b29
 kind: policy
 rules: pr-wait
-intent: Adds an optional interrogate pass that runs before the PR is opened, only when the user asks for an adversarial review, and points the babysit step at the poteto-mode babysit playbook in drive mode, with permission to rebase and force-push a conflicting branch. Stopping the watch now also unwatches the PR and removes its heartbeat, so no monitoring is left running after handoff. The user chose interrogate on request in place of sol-loop and Council; the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
+intent: Adds an optional interrogate pass that runs before the PR is opened, only when the user asks for an adversarial review, and points the babysit step at the poteto-mode babysit playbook in drive mode, with full-stop's permissions covering a rebase, a fresh proof, and a force-push with lease when the branch conflicts or falls behind. Stopping at the gate also unwatches the PR and removes its heartbeat, so no monitoring is left running after handoff. The user chose interrogate on request in place of sol-loop and Council; the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
 --- upstream
 1. **Finish the change:** Create a branch if on the default branch. Make the
    smallest change that solves the goal.

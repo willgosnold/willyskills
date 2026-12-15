@@ -1,7 +1,7 @@
 === entry 0b3c92604379
 kind: policy
 rules: pr-wait
-intent: Lets the full-send workflow run an adversarial interrogate pass on the branch before the PR is opened, when the request asks for one, and has the babysit step follow the poteto-mode babysit playbook in drive mode, including authority to rebase and force-push with lease and to keep waiting on watch and heartbeat until the PR merges. It also makes the blocked path unwatch the PR and remove its heartbeat before asking, and gives a plain-text fallback question format for when no question tool is available, with the user's answer treated as confirmation to resume the steps. The user chose interrogate on request as full-send's only added review, in place of sol-loop (dropped, as tstack did) and Council (not shipped); the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
+intent: Lets the full-send workflow run an adversarial interrogate pass on the branch before the PR is opened, but only when the request asks for one, and has the babysit step follow the poteto-mode babysit playbook in drive mode, with authority to rebase, prove again, and force-push with lease when the branch conflicts or falls behind, and to keep waiting on watch and heartbeat until the PR merges, including through a merge queue or auto-merge. The user chose interrogate on request in place of sol-loop (dropped, as tstack did) and Council (not shipped); the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
 --- upstream
 1. **Finish the change:** Create a branch if on the default branch. Make the
    smallest change that solves the goal.
@@ -46,13 +46,14 @@ intent: Lets the full-send workflow run an adversarial interrogate pass on the b
    you again.
 6. **Merge:** When the merge gate passes, merge via the repo's normal method
    (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
-   shows the PR as merged.
+   shows the PR as merged, with the watch and heartbeat from step 5 armed, and
+   check the PR on each wake.
 7. **Report:** Share the PR link, merge commit, proof, and decisions made.
 
 === entry 255c83e8d394
 kind: policy
 rules: 
-intent: Lets the full-send workflow run an adversarial interrogate pass on the branch before the PR is opened, when the request asks for one, and has the babysit step follow the poteto-mode babysit playbook in drive mode, including authority to rebase and force-push with lease and to keep waiting on watch and heartbeat until the PR merges. It also makes the blocked path unwatch the PR and remove its heartbeat before asking, and gives a plain-text fallback question format for when no question tool is available, with the user's answer treated as confirmation to resume the steps. The user chose resuming after an answer over stopping, and chose no always-on review: an answer that changes the code is proven again, and interrogated again only if the request asked for interrogate.
+intent: The blocked path unwatches the PR and removes its heartbeat before asking, and a plain-text fallback question format covers harnesses with no question tool: the work is left safe first (any PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet), and the user's answer is treated as confirmation to resume through merge and report. An answer that changes the code is proven again, and interrogated again only if the request asked for interrogate. The user chose resuming after an answer over stopping, and chose no always-on review.
 --- upstream
 If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
 obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
