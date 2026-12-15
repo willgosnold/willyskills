@@ -24,11 +24,16 @@ Only assume this autonomy when the user explicitly says "full send".
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+3. **Interrogate, if asked:** If the user's request asks for interrogate or an
+   adversarial review, read the **interrogate** skill
+   (`../interrogate/SKILL.md`) and run it on the branch diff, with the user's
+   request as the intent. Fix each verified finding, proving each fix, before
+   you open the PR. Skip this step when the request doesn't ask for it.
+4. **Open the PR:** Rebase onto the latest default branch and open a real PR
    (not a draft) with a short problem/fix summary, a Verification note
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
    screenshots when they help and you have a way to upload them.
-4. **Babysit to green:** Once the PR is filed, follow the poteto-mode skill's
+5. **Babysit to green:** Once the PR is filed, follow the poteto-mode skill's
    babysit playbook (`../poteto-mode/playbooks/babysit.md`) in `drive` mode to
    stay active through CI and review bots. Prove any fixes before pushing. This
    grant covers the rebase that playbook leaves to the owner: when the branch
@@ -38,10 +43,10 @@ Only assume this autonomy when the user explicitly says "full send".
    wakes you when the PR changes or merges. If you end your turn while checks or
    bots are pending without them, the work stops, because nobody will prompt
    you again.
-5. **Merge:** When the merge gate passes, merge via the repo's normal method
+6. **Merge:** When the merge gate passes, merge via the repo's normal method
    (never `--admin`). If a merge queue or auto-merge is used, wait until GitHub
    shows the PR as merged.
-6. **Report:** Share the PR link, merge commit, proof, and decisions made.
+7. **Report:** Share the PR link, merge commit, proof, and decisions made.
 
 ## Merge gate
 
@@ -82,6 +87,5 @@ shape:
 
 The user's answer is the confirmation. The grant above still holds, so carry
 out the answer and continue the steps from where you stopped through merge and
-report. If the answer changes the code, prove the change again (step 2) before
-you push it, and babysit the new head (step 4) so CI and the review bots review
-it again.
+report. If the answer changes the code, prove the change again (step 2), and
+interrogate it again (step 3) if the request asked for that, before you push it.

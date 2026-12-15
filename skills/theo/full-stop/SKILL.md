@@ -24,18 +24,23 @@ merge it.
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+3. **Interrogate, if asked:** If the user's request asks for interrogate or an
+   adversarial review, read the **interrogate** skill
+   (`../interrogate/SKILL.md`) and run it on the branch diff, with the user's
+   request as the intent. Fix each verified finding, proving each fix, before
+   you open the PR. Skip this step when the request doesn't ask for it.
+4. **Open the PR:** Rebase onto the latest default branch and open a real PR
    (not a draft) with a short problem/fix summary, a Verification note
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
    screenshots when they help and you have a way to upload them.
-4. **Babysit to ready:** Once the PR is filed, follow the poteto-mode skill's
+5. **Babysit to ready:** Once the PR is filed, follow the poteto-mode skill's
    babysit playbook (`../poteto-mode/playbooks/babysit.md`) in `drive` mode to
    monitor CI and review bots, waiting with `watch_pull_request` and a
    `schedule_task` heartbeat as it says. Prove any fixes before pushing. The
    permissions above cover the rebase that playbook leaves to the owner: when
    the branch conflicts or falls behind, rebase it onto the base branch, prove
    the change again, and push with `--force-with-lease`.
-5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
+6. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
    with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
    required checks are green, and review bots/human requests are resolved. Stop
    watching (`unwatch_pull_request`, and remove the heartbeat with

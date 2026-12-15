@@ -1,7 +1,7 @@
 === entry dc3ed1d14b29
 kind: policy
 rules: pr-wait
-intent: willyskills does not ship tstack's babysit-pr, so step 4 babysits per poteto-mode's babysit playbook in drive mode, waiting the playbook's way with watch_pull_request plus a schedule_task heartbeat. That playbook stops at a conflict, so the step says full-stop's own permissions cover the rebase and `--force-with-lease` push. Because the wait arms a heartbeat, step 5's handoff removes both. Steps 1, 2, and 3 are upstream's. Drop this entry if tstack's babysit-pr ships.
+intent: Adds an optional interrogate pass that runs before the PR is opened, only when the user asks for an adversarial review, and points the babysit step at the poteto-mode babysit playbook in drive mode, with permission to rebase and force-push a conflicting branch. Stopping the watch now also unwatches the PR and removes its heartbeat, so no monitoring is left running after handoff. The user chose interrogate on request in place of sol-loop and Council; the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
 --- upstream
 1. **Finish the change:** Create a branch if on the default branch. Make the
    smallest change that solves the goal.
@@ -25,18 +25,23 @@ intent: willyskills does not ship tstack's babysit-pr, so step 4 babysits per po
 2. **Prove it:** Verify every change directly (repro before/after, repo checks,
    or running the app for UI/runtime work). Delete temporary repro tests unless
    they clear the repo's testing bar.
-3. **Open the PR:** Rebase onto the latest default branch and open a real PR
+3. **Interrogate, if asked:** If the user's request asks for interrogate or an
+   adversarial review, read the **interrogate** skill
+   (`../interrogate/SKILL.md`) and run it on the branch diff, with the user's
+   request as the intent. Fix each verified finding, proving each fix, before
+   you open the PR. Skip this step when the request doesn't ask for it.
+4. **Open the PR:** Rebase onto the latest default branch and open a real PR
    (not a draft) with a short problem/fix summary, a Verification note
    (`Tests kept: none` is fine), and your model/harness blurb. Attach
    screenshots when they help and you have a way to upload them.
-4. **Babysit to ready:** Once the PR is filed, follow the poteto-mode skill's
+5. **Babysit to ready:** Once the PR is filed, follow the poteto-mode skill's
    babysit playbook (`../poteto-mode/playbooks/babysit.md`) in `drive` mode to
    monitor CI and review bots, waiting with `watch_pull_request` and a
    `schedule_task` heartbeat as it says. Prove any fixes before pushing. The
    permissions above cover the rebase that playbook leaves to the owner: when
    the branch conflicts or falls behind, rebase it onto the base branch, prove
    the change again, and push with `--force-with-lease`.
-5. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
+6. **Stop at the gate:** Confirm on live GitHub that the PR is open, up to date
    with the base branch, mergeable, not draft/`WIP:`, auto-merge is off,
    required checks are green, and review bots/human requests are resolved. Stop
    watching (`unwatch_pull_request`, and remove the heartbeat with
@@ -45,7 +50,7 @@ intent: willyskills does not ship tstack's babysit-pr, so step 4 babysits per po
 === entry c28da8c124a5
 kind: policy
 rules: pr-wait
-intent: The wait arms a schedule_task heartbeat beside the PR watch (step 4), so stopping to ask removes both. Keep the report's contents and the explicit confirmation that the PR is open, unmerged, and whether it is draft/WIP. When no question tool works, full-stop follows full-send's whole plain-text fallback (leave the work safe with any existing PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet, drop the watch and heartbeat, make the question the whole final message in full-send's shape) and resumes on the answer under full-stop's own permissions, as it did when it followed full-send's rules for asking the user; upstream made full-stop standalone, and the user chose resuming after an answer for full-send's fallback. Never merging still holds.
+intent: The wait arms a schedule_task heartbeat beside the PR watch (step 5), so stopping to ask removes both. Keep the report's contents and the explicit confirmation that the PR is open, unmerged, and whether it is draft/WIP. When no question tool works, full-stop follows full-send's whole plain-text fallback (leave the work safe with any existing PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet, drop the watch and heartbeat, make the question the whole final message in full-send's shape) and resumes on the answer under full-stop's own permissions, as it did when it followed full-send's rules for asking the user; upstream made full-stop standalone, and the user chose resuming after an answer for full-send's fallback. Never merging still holds.
 --- upstream
 Report: PR link, head SHA, readiness state (ready / waiting on human approval /
 blocked), proof, review outcome, risks, and explicit confirmation that the PR
