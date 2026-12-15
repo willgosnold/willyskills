@@ -1,7 +1,7 @@
 === entry dc3ed1d14b29
 kind: policy
 rules: pr-wait
-intent: Adds an optional interrogate pass that runs before the PR is opened, only when the user asks for an adversarial review, and points the babysit step at the poteto-mode babysit playbook in drive mode, with full-stop's permissions covering a rebase, a fresh proof, and a force-push with lease when the branch conflicts or falls behind. Stopping at the gate also unwatches the PR and removes its heartbeat, so no monitoring is left running after handoff. The user chose interrogate on request in place of sol-loop and Council; the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
+intent: Adds an optional interrogate pass that runs before the PR is opened, only when the user asks for an adversarial review, fixing and proving each verified finding (interrogate itself only reports), and points the babysit step at the poteto-mode babysit playbook in drive mode, with full-stop's permissions covering a rebase, a fresh proof, and a force-push with lease when the branch conflicts or falls behind. Stopping at the gate also unwatches the PR and removes its heartbeat, so no monitoring is left running after handoff. The user chose interrogate on request in place of sol-loop and Council; the step reads it by path because it is user-invoke only. Drop the babysit part if tstack's babysit-pr ships.
 --- upstream
 1. **Finish the change:** Create a branch if on the default branch. Make the
    smallest change that solves the goal.
@@ -50,7 +50,7 @@ intent: Adds an optional interrogate pass that runs before the PR is opened, onl
 === entry c28da8c124a5
 kind: policy
 rules: pr-wait
-intent: The wait arms a schedule_task heartbeat beside the PR watch (step 5), so stopping to ask removes both. Keep the report's contents and the explicit confirmation that the PR is open, unmerged, and whether it is draft/WIP. When no question tool works, full-stop follows full-send's whole plain-text fallback (leave the work safe with any existing PR open and unmerged, the branch pushed, or the branch and head named when no PR exists yet, drop the watch and heartbeat, make the question the whole final message in full-send's shape) and resumes on the answer under full-stop's own permissions, as it did when it followed full-send's rules for asking the user; upstream made full-stop standalone, and the user chose resuming after an answer for full-send's fallback. Never merging still holds.
+intent: The report keeps its contents, including explicit confirmation that the PR is open, unmerged, and whether it is draft or WIP, and when blocked the watch and heartbeat are removed before the user is asked through the question tool. When no question tool works or it returns no answer, the work is left safe as full-send's plain-text fallback describes, the question is asked in that shape, and the run resumes on the answer under full-stop's own permissions, never merging. However the answer arrives, a code change is proven again and interrogated again only if the request asked for it. full-stop used to inherit this fallback from full-send until upstream made it standalone, and the user chose resuming after an answer.
 --- upstream
 Report: PR link, head SHA, readiness state (ready / waiting on human approval /
 blocked), proof, review outcome, risks, and explicit confirmation that the PR
@@ -68,5 +68,8 @@ returns no answer, follow the plain-text fallback in the full-send skill's
 "Asking the user" section (`../full-send/SKILL.md`): leave the work safe (any
 PR open and unmerged, your branch pushed, nothing half-applied), remove the
 watch and heartbeat, and make the question in its shape your whole final
-message, naming the branch and head if no PR exists yet. Then carry out the answer under the permissions above and continue the
-steps to the gate. Never merge.
+message, naming the branch and head if no PR exists yet. Then carry out the
+answer under the permissions above and continue the steps to the gate. Never
+merge. However the answer arrives, if it changes the code, prove the change
+again (step 2), and interrogate it again (step 3) if the request asked for
+that, before you push it.

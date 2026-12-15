@@ -88,5 +88,8 @@ shape:
 
 The user's answer is the confirmation. The grant above still holds, so carry
 out the answer and continue the steps from where you stopped through merge and
-report. If the answer changes the code, prove the change again (step 2), and
-interrogate it again (step 3) if the request asked for that, before you push it.
+report.
+
+However the answer arrives, from the question tool or in plain text, if it
+changes the code, prove the change again (step 2), and interrogate it again
+(step 3) if the request asked for that, before you push it.

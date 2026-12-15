@@ -71,5 +71,8 @@ returns no answer, follow the plain-text fallback in the full-send skill's
 "Asking the user" section (`../full-send/SKILL.md`): leave the work safe (any
 PR open and unmerged, your branch pushed, nothing half-applied), remove the
 watch and heartbeat, and make the question in its shape your whole final
-message, naming the branch and head if no PR exists yet. Then carry out the answer under the permissions above and continue the
-steps to the gate. Never merge.
+message, naming the branch and head if no PR exists yet. Then carry out the
+answer under the permissions above and continue the steps to the gate. Never
+merge. However the answer arrives, if it changes the code, prove the change
+again (step 2), and interrogate it again (step 3) if the request asked for
+that, before you push it.
