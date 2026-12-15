@@ -52,8 +52,7 @@ intent: Lets the full-send workflow run an adversarial interrogate pass on the b
 
 === entry 255c83e8d394
 kind: policy
-rules: 
-intent: When blocked, the watch and heartbeat are removed before the user is asked, through the question tool or, when no such tool exists or it returns no answer, in plain text, with the work left safe first (the PR open and unmerged with its branch pushed, or the branch and head named before a PR exists) and the question as the whole final message. The user's answer counts as confirmation to resume through merge and report, and if it changes the code, the change is proven again, and interrogated again only if the request asked for that, before it is pushed. The user chose resuming after an answer over upstream's stopping, and chose no always-on review.
+intent: When blocked, the watch and heartbeat are removed before the user is asked through the question tool. When no such tool exists or it returns no answer, the user is asked in plain text instead, with the work left safe first (the PR open and unmerged with its branch pushed, or the branch and head named before a PR exists) and the question as the whole final message. The user's answer counts as confirmation to resume through merge and report, and if it changes the code, the change is proven again, and interrogated again only if the request asked for that, before it is pushed. The user chose resuming after an answer over upstream's stopping, and chose no always-on review.
 --- upstream
 If blocked (cannot prove the change, merge gate cannot pass, ambiguous goal,
 obsolete PR, or out-of-scope action like prod/data deletion), stop watching the
