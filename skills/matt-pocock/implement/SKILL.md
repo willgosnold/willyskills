@@ -14,4 +14,4 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 Once done, commit your work to the current branch.
 
-Then use the **code-review** skill to review the work. Commit any fixes on top.
+Then use the **code-review** skill to review all commits made in this session. Commit any fixes on top.

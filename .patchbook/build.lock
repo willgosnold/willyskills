@@ -43,7 +43,7 @@
 100644 d6c00cc4360a25d66f2699a875f1203e780ac020 matt-pocock/handoff/SKILL.md
 100644 6e1d8da121beceddc2f9ec7fa8714c1d914dd11a matt-pocock/handoff/agents/openai.yaml
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 matt-pocock/implement/LICENSE
-100644 ba275bea027582621b3c0795fb5022615de1b8db matt-pocock/implement/SKILL.md
+100644 498ff016c9f721f30f55d316834716d1aa50abb9 matt-pocock/implement/SKILL.md
 100644 f8794dc153b409052a9167baf10858cf01b36175 matt-pocock/implement/agents/openai.yaml
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 matt-pocock/matt-tdd/LICENSE
 100644 2d5bc0e9dbe38f55123576071cc64b628fc3c7e3 matt-pocock/matt-tdd/SKILL.md
@@ -57,7 +57,7 @@
 100644 bfb7e5606e231e6808979f623fce76a9aad4b71c matt-pocock/resolving-merge-conflicts/SKILL.md
 100644 331ffb9d38937877f51a5f867a66dc61eee259ae matt-pocock/resolving-merge-conflicts/agents/openai.yaml
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 matt-pocock/setup-matt-pocock-skills/LICENSE
-100644 abea3e8d98f559c3ec8b436bbf1d9fa848f1da78 matt-pocock/setup-matt-pocock-skills/SKILL.md
+100644 13895e3e466d750c350a666ed24097c7ffd74bdd matt-pocock/setup-matt-pocock-skills/SKILL.md
 100644 65a0da8128c98051183235e490767a8065310868 matt-pocock/setup-matt-pocock-skills/agents/openai.yaml
 100644 2c666a379cca4552e08da6a125340a70726ce60e matt-pocock/setup-matt-pocock-skills/domain.md
 100644 46a25ac868f7d8e645022ac473ddb66cd82ddb77 matt-pocock/setup-matt-pocock-skills/issue-tracker-github.md
