@@ -61,7 +61,7 @@
 100644 65a0da8128c98051183235e490767a8065310868 matt-pocock/setup-matt-pocock-skills/agents/openai.yaml
 100644 2c666a379cca4552e08da6a125340a70726ce60e matt-pocock/setup-matt-pocock-skills/domain.md
 100644 46a25ac868f7d8e645022ac473ddb66cd82ddb77 matt-pocock/setup-matt-pocock-skills/issue-tracker-github.md
-100644 8a1195db864dbf6a8b2f32350a648c7c98916800 matt-pocock/setup-matt-pocock-skills/issue-tracker-gitlab.md
+100644 123519a61fd9ad278f899e8837aeb34618364ec1 matt-pocock/setup-matt-pocock-skills/issue-tracker-gitlab.md
 100644 8b26afbb7579a0cb7c63a84b21747b55e240a09b matt-pocock/setup-matt-pocock-skills/issue-tracker-local.md
 100644 5276464244857a3cc29890ff4a978a197b21f3fc matt-pocock/setup-matt-pocock-skills/triage-labels.md
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 matt-pocock/writing-for-agents/LICENSE
