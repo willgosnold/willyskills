@@ -57,12 +57,12 @@ The roles, in this order, with their defaults:
 - `bug-fix`: `claudeAgent/claude-sonnet-5-5 high`
 - `perf-issue`: `claudeAgent/claude-haiku-5-5 xhigh`
 - `hillclimb`: `claudeAgent/claude-sonnet-5-5 high`
-- `judgment and prose`: `claudeAgent/claude-opus-5-5 high`
+- `judgment and prose`: `claudeAgent/claude-opus-5-6 high`
 - `how explorer`: `claudeAgent/claude-haiku-5-5 xhigh`
-- `arena runners`: `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh`
-- `arena cross-judge pool`: `claudeAgent/claude-opus-5-5 high`
+- `arena runners`: `claudeAgent/claude-opus-5-6 high`, `codex/gpt-6.1-sol xhigh`
+- `arena cross-judge pool`: `claudeAgent/claude-opus-5-6 high`
 - `swarm workers`: `claudeAgent/claude-haiku-5-5 xhigh`
-- `interrogate reviewers`: `claudeAgent/claude-opus-5-5 high`, `codex/gpt-6.1-sol xhigh`
+- `interrogate reviewers`: `claudeAgent/claude-opus-5-6 high`, `codex/gpt-6.1-sol xhigh`
 
 ### 6. Confirm
 

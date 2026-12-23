@@ -55,7 +55,7 @@ while IFS= read -r lock; do
   if git -C "$repo" diff --cached --quiet; then echo "current  $repo"; continue; fi
   git -C "$repo" commit --quiet -m "Update willyskills to $VERSION
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "${paths[@]}"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -- "${paths[@]}"
   if [ -n "$default" ] && git -C "$repo" push --quiet; then
     echo "updated  $repo (pushed)"
   elif [ -n "$default" ]; then
