@@ -31,7 +31,7 @@
 100644 274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6 matt-pocock/domain-modeling/ADR-FORMAT.md
 100644 09f5f79d9f625304e51ee93a1940167a582360c1 matt-pocock/domain-modeling/GLOSSARY-FORMAT.md
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 matt-pocock/domain-modeling/LICENSE
-100644 310b16e0b7147a1f566921273829574c11e02b39 matt-pocock/domain-modeling/SKILL.md
+100644 bf06c98006c3f43b739b7ae0a16f7a427e789392 matt-pocock/domain-modeling/SKILL.md
 100644 7f1522d2f11506ee205275ab7c282aa52366ecf6 matt-pocock/domain-modeling/agents/openai.yaml
 100644 f1dd2c09108dde1a5f56097cee8461b3ea834499 matt-pocock/grill-me/LICENSE
 100644 16863dc6ccfc9d38a5a5219d33ab6b1b9a99f41b matt-pocock/grill-me/SKILL.md
